@@ -6,7 +6,7 @@
         <a-form layout="inline">
           <a-row :gutter="48">
             <a-col :md="8" :sm="24">
-              <a-form-item :label="$t('id.suffix', { content: this.$t('post') })">
+              <a-form-item :label="$t('security.post.post.code')">
                 <a-input v-model="queryParam.postCode" :placeholder="$t('please.input')" allow-clear />
               </a-form-item>
             </a-col>
