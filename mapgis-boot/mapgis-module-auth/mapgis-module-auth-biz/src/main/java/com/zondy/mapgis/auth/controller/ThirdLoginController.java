@@ -117,7 +117,7 @@ public class ThirdLoginController extends BaseController {
                 // 没有绑定用户，通过授权loginName去查找同名id
                 LoginUser loginUser = sysServiceProxy.getUserInfo(sysAuthUser.getLoginName());
 
-                if (!StringUtils.isNull(loginUser) && StringUtils.isNull(loginUser.getUser())) {
+                if (!StringUtils.isNull(loginUser) && !StringUtils.isNull(loginUser.getUser())) {
                     // 存在同名用户，将该用户ID跟第三方授权用户关联，前端提示用户绑定
                     SysUser sysUser = loginUser.getUser();
                     // 如果该用户没有被删除且没有被禁用才可以绑定
