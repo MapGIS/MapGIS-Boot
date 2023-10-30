@@ -1,23 +1,28 @@
 -- ----------------------------
 -- Table structure for file_storage
 -- ----------------------------
+DROP TABLE IF EXISTS "file_storage";
 CREATE TABLE "file_storage"
 (
     "file_id"     integer NOT NULL PRIMARY KEY AUTOINCREMENT,
-    "engine"      text(255) DEFAULT NULL,
-    "bucket"      text(255) DEFAULT NULL,
-    "name"        text DEFAULT NULL,
-    "suffix"      text(255) DEFAULT NULL,
+    "engine"      text(255)   DEFAULT NULL,
+    "bucket"      text(255)   DEFAULT NULL,
+    "name"        text        DEFAULT NULL,
+    "suffix"      text(255)   DEFAULT NULL,
     "size_kb"     integer(20) DEFAULT NULL,
-    "size"        text(255) DEFAULT NULL,
-    "url"         text DEFAULT NULL,
-    "thumbnail"   text DEFAULT NULL,
-    "create_by"   text(64) DEFAULT '',
-    "create_time" text DEFAULT NULL,
-    "update_by"   text(64) DEFAULT '',
-    "update_time" text DEFAULT NULL,
-    "remark"      text(500) DEFAULT NULL
+    "size"        text(255)   DEFAULT NULL,
+    "url"         text        DEFAULT NULL,
+    "thumbnail"   text        DEFAULT NULL,
+    "create_by"   text(64)    DEFAULT '',
+    "create_time" text        DEFAULT NULL,
+    "update_by"   text(64)    DEFAULT '',
+    "update_time" text        DEFAULT NULL,
+    "remark"      text(500)   DEFAULT NULL
 );
+
+-- ----------------------------
+-- Records of file_storage
+-- ----------------------------
 
 -- ----------------------------
 -- Records of sys_menu
