@@ -668,7 +668,7 @@ Mybatis 支持给每个 statement 添加属性`databaseId`，可根据 databaseI
         <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
         <choose>
             <when test="_databaseId == 'sqlite'">
-                update_time = (datetime(CURRENT_TIMESTAMP,'localtime'))
+                update_time = datetime(CURRENT_TIMESTAMP,'localtime')
             </when>
             <otherwise>
                 update_time = sysdate()

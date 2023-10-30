@@ -105,7 +105,7 @@
             <if test="createBy != null">#{createBy},</if>
             <choose>
                 <when test="_databaseId == 'sqlite'">
-                    (datetime(CURRENT_TIMESTAMP,'localtime'))
+                    datetime(CURRENT_TIMESTAMP,'localtime')
                 </when>
                 <when test="_databaseId == 'postgresql'">
                     current_timestamp
@@ -133,7 +133,7 @@
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <choose>
                 <when test="_databaseId == 'sqlite'">
-                    update_time = (datetime(CURRENT_TIMESTAMP,'localtime'))
+                    update_time = datetime(CURRENT_TIMESTAMP,'localtime')
                 </when>
                 <when test="_databaseId == 'postgresql'">
                     update_time = current_timestamp

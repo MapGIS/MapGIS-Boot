@@ -127,7 +127,7 @@
         <if test="exceptionInfo != null and exceptionInfo != ''">#{exceptionInfo},</if>
         <choose>
             <when test="_databaseId == 'sqlite'">
-                (datetime(CURRENT_TIMESTAMP,'localtime'))
+                datetime(CURRENT_TIMESTAMP,'localtime')
             </when>
             <when test="_databaseId == 'postgresql'">
                 current_timestamp
