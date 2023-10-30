@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author xiongbo
@@ -156,5 +157,27 @@ public class SysServiceApiController extends BaseController {
     @GetMapping("/users/{userId}/roles")
     public R<List<Long>> selectRolesByUserId(@PathVariable("userId") Long userId) {
         return sysServiceApi.selectRolesByUserId(userId, "");
+    }
+
+    /**
+     * 获取实时的监控信息
+     *
+     * @return 监控信息
+     */
+    @GetMapping("/system/api/monitor/server")
+    R<Map<String, Object>> getMonitorInfo() {
+        return sysServiceApi.getMonitorInfo("");
+    }
+
+    /**
+     * 获取指定时间周期内的监控信息
+     *
+     * @param beginTime 开始时间
+     * @param endTime   结束时间
+     * @return 监控信息
+     */
+    @GetMapping("/system/api/monitor/server/range")
+    R<Map<String, Object>> getMonitorInfoBetweenTime(@RequestParam("beginTime") String beginTime, @RequestParam("endTime") String endTime) {
+        return sysServiceApi.getMonitorInfoBetweenTime(beginTime, endTime, "");
     }
 }

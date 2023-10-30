@@ -160,7 +160,7 @@ public interface ISysServiceApi {
      * @param source 请求来源
      * @return 角色ID列表
      */
-    @GetMapping("/user/{userId}/roles")
+    @GetMapping("/system/api/user/{userId}/roles")
     public R<List<Long>> selectRolesByUserId(@PathVariable("userId") Long userId,
                                              @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 
@@ -169,7 +169,7 @@ public interface ISysServiceApi {
      *
      * @return 监控信息
      */
-    @GetMapping("/system/monitor/server")
+    @GetMapping("/system/api/monitor/server")
     R<Map<String, Object>> getMonitorInfo(@RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 
     /**
@@ -179,7 +179,7 @@ public interface ISysServiceApi {
      * @param endTime   结束时间
      * @return 监控信息
      */
-    @GetMapping("/system/monitor/server/range")
+    @GetMapping("/system/api/monitor/server/range")
     R<Map<String, Object>> getMonitorInfoBetweenTime(@RequestParam("beginTime") String beginTime, @RequestParam("endTime") String endTime,
                                                      @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 }
