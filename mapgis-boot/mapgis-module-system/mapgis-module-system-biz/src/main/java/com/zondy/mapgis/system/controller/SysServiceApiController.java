@@ -121,6 +121,7 @@ public class SysServiceApiController extends BaseController {
      * @param type 第三方登录平台
      * @return 结果
      */
+    @InnerAuth
     @GetMapping("/authConfig")
     public R<SysAuthConfig> selectAuthConfigByType(@RequestParam("type") String type) {
         return sysServiceApi.selectAuthConfigByType(type, "");
@@ -132,6 +133,7 @@ public class SysServiceApiController extends BaseController {
      * @param sysServerPerformanceData 服务性能数据
      * @return 结果
      */
+    @InnerAuth
     @PostMapping("/monitor/serverPerformance")
     public R<Boolean> savePerformanceMonitorRecord(@RequestBody SysServerPerformanceData sysServerPerformanceData) {
         return sysServiceApi.savePerformanceMonitorRecord(sysServerPerformanceData, "");
@@ -143,6 +145,7 @@ public class SysServiceApiController extends BaseController {
      * @param httpAccess 访问实体
      * @return 结果
      */
+    @InnerAuth
     @PostMapping("/assesslog")
     public R<Boolean> saveAccessLog(@RequestBody SysHttpAccess httpAccess) {
         return sysServiceApi.saveAccessLog(httpAccess, "");
@@ -154,6 +157,7 @@ public class SysServiceApiController extends BaseController {
      * @param userId 用户id
      * @return 角色ID列表
      */
+    @InnerAuth
     @GetMapping("/users/{userId}/roles")
     public R<List<Long>> selectRolesByUserId(@PathVariable("userId") Long userId) {
         return sysServiceApi.selectRolesByUserId(userId, "");
@@ -164,7 +168,8 @@ public class SysServiceApiController extends BaseController {
      *
      * @return 监控信息
      */
-    @GetMapping("/system/api/monitor/server")
+    @InnerAuth
+    @GetMapping("/monitor/server")
     R<Map<String, Object>> getMonitorInfo() {
         return sysServiceApi.getMonitorInfo("");
     }
@@ -176,7 +181,8 @@ public class SysServiceApiController extends BaseController {
      * @param endTime   结束时间
      * @return 监控信息
      */
-    @GetMapping("/system/api/monitor/server/range")
+    @InnerAuth
+    @GetMapping("/monitor/server/range")
     R<Map<String, Object>> getMonitorInfoBetweenTime(@RequestParam("beginTime") String beginTime, @RequestParam("endTime") String endTime) {
         return sysServiceApi.getMonitorInfoBetweenTime(beginTime, endTime, "");
     }
