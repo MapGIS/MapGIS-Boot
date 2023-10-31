@@ -110,6 +110,11 @@ public class RemoteSysServiceApiFallbackFactory implements FallbackFactory<ISysS
                                                                     @RequestHeader(SecurityConstants.FROM_SOURCE) String source) {
                 return R.fail("根据时间区间获取监控信息失败:" + throwable.getMessage());
             }
+
+            @Override
+            public R<SysTenant> getTenantInfo(Long tenantId, String source) {
+                return R.fail("获取租户信息失败:" + throwable.getMessage());
+            }
         };
     }
 }

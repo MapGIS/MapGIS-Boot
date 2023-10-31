@@ -1,5 +1,6 @@
 package com.zondy.mapgis.gen.mapper;
 
+import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.zondy.mapgis.gen.domain.GenTableColumn;
 
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.List;
  * @author xiongbo
  * @since 2022/8/21 15:52
  */
+@InterceptorIgnore(tenantLine = "1")
 public interface GenTableColumnMapper {
     /**
      * 根据表名称查询列信息

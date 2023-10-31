@@ -1,5 +1,6 @@
 package com.zondy.mapgis.system.mapper;
 
+import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.zondy.mapgis.system.api.domain.SysUser;
 import org.apache.ibatis.annotations.Param;
 
@@ -42,6 +43,7 @@ public interface SysUserMapper {
      * @param userName 用户名
      * @return 用户对象信息
      */
+    @InterceptorIgnore(tenantLine = "1")
     public SysUser selectUserByUserName(String userName);
 
     /**
@@ -108,6 +110,7 @@ public interface SysUserMapper {
      * @param userName 用户名称
      * @return 结果
      */
+    @InterceptorIgnore(tenantLine = "1")
     public SysUser checkUserNameUnique(String userName);
 
     /**
@@ -125,4 +128,13 @@ public interface SysUserMapper {
      * @return 结果
      */
     public SysUser checkEmailUnique(String email);
+
+    /**
+     * 批量删除用户信息-根据租户
+     *
+     * @param ids 需要删除的租户ID
+     * @return 结果
+     */
+    @InterceptorIgnore(tenantLine = "1")
+    public int deleteUserByTenantId(Long[] ids);
 }

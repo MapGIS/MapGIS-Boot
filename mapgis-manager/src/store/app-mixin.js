@@ -18,7 +18,8 @@ const baseMixin = {
       hideBreadcrumb: state => state.app.hideBreadcrumb,
 
       enableDepartment: state => state.app.enableDepartment,
-      enablePost: state => state.app.enablePost
+      enablePost: state => state.app.enablePost,
+      enableTenant: state => state.app.enableTenant
     }),
     isTopMenu() {
       return this.layout === 'topmenu' || this.layout === 'mixmenu' || this.layout === 'mixmenu-center'

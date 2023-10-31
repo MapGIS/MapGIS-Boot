@@ -1,5 +1,6 @@
 package com.zondy.mapgis.system.mapper;
 
+import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.zondy.mapgis.system.api.domain.SysDept;
 import org.apache.ibatis.annotations.Param;
 
@@ -101,4 +102,13 @@ public interface SysDeptMapper {
      * @return 结果
      */
     public int deleteDeptById(Long deptId);
+
+    /**
+     * 删除部门信息-根据租户ID
+     *
+     * @param ids 租户ID
+     * @return 结果
+     */
+    @InterceptorIgnore(tenantLine = "1")
+    public int deleteDeptByTenantId(Long[] ids);
 }

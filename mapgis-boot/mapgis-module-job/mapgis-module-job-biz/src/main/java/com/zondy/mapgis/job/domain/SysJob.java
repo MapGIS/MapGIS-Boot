@@ -5,7 +5,7 @@ import com.zondy.mapgis.common.core.annotation.Excel;
 import com.zondy.mapgis.common.core.annotation.Excel.ColumnType;
 import com.zondy.mapgis.common.core.constant.ScheduleConstants;
 import com.zondy.mapgis.common.core.utils.StringUtils;
-import com.zondy.mapgis.common.core.web.domain.BaseEntity;
+import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import com.zondy.mapgis.job.util.CronUtils;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -26,7 +26,7 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
 @Schema(name = "定时任务对象")
-public class SysJob extends BaseEntity {
+public class SysJob extends TenantEntity {
     private static final long serialVersionUID = 1L;
 
     /**

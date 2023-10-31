@@ -154,4 +154,13 @@ public interface ISysServiceApi {
      * @return 监控信息
      */
     R<Map<String, Object>> getMonitorInfoBetweenTime(String beginTime, String endTime, String source);
+
+    /**
+     * 根据租户ID获取租户信息
+     *
+     * @param tenantId 租户ID
+     * @param source   请求来源
+     * @return 租户信息
+     */
+    R<SysTenant> getTenantInfo(Long tenantId, String source);
 }

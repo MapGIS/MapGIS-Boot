@@ -1,6 +1,6 @@
 package com.zondy.mapgis.system.api.domain;
 
-import com.zondy.mapgis.common.core.web.domain.BaseEntity;
+import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -22,7 +22,7 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
 @Schema(name = "部门业务对象")
-public class SysDept extends BaseEntity {
+public class SysDept extends TenantEntity {
     private static final long serialVersionUID = 1L;
 
     /**

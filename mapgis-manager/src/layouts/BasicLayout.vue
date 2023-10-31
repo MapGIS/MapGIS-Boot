@@ -77,7 +77,8 @@ import {
   HIDE_BREADCRUMB,
   FORM_MODE,
   ENABLE_DEPARTMENT,
-  ENABLE_POST
+  ENABLE_POST,
+  ENABLE_TENANT
 } from '@/store/mutation-types'
 
 import defaultSettings from '@/config/defaultSettings'
@@ -297,6 +298,9 @@ export default {
           break
         case 'enablePost':
           this.$store.commit(ENABLE_POST, value)
+          break
+        case 'enableTenant':
+          this.$store.commit(ENABLE_TENANT, value)
           break
       }
     }

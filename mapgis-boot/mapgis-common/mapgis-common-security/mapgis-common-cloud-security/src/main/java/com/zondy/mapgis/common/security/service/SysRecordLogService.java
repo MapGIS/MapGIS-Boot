@@ -5,6 +5,7 @@ import com.zondy.mapgis.common.core.constant.SecurityConstants;
 import com.zondy.mapgis.common.core.utils.ServletUtils;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.utils.ip.IpUtils;
+import com.zondy.mapgis.common.security.utils.SecurityUtils;
 import com.zondy.mapgis.system.api.ISysServiceApi;
 import com.zondy.mapgis.system.api.domain.SysLogininfor;
 import eu.bitwalker.useragentutils.UserAgent;
@@ -45,6 +46,8 @@ public class SysRecordLogService implements ISysRecordLogService {
         logininfor.setBrowser(browser);
         logininfor.setOs(os);
         logininfor.setMsg(message);
+        // 租户ID，在token还未开始传递时，没办法在远程服务内部拿到正确的租户ID，只能先手动设置
+        logininfor.setTenantId(SecurityUtils.getTenantId());
         // 日志状态
         if (StringUtils.equalsAny(status, Constants.LOGIN_SUCCESS, Constants.LOGOUT, Constants.REGISTER)) {
             logininfor.setStatus(Constants.LOGIN_SUCCESS_STATUS);

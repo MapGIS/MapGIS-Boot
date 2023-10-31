@@ -134,6 +134,7 @@
         <if test="dataScope != null and dataScope != ''">data_scope,</if>
         <if test="menuCheckStrictly != null">menu_check_strictly,</if>
         <if test="deptCheckStrictly != null">dept_check_strictly,</if>
+        <if test="isSys != null">is_sys,</if>
         <if test="remark != null and remark != ''">remark,</if>
         <if test="createBy != null and createBy != ''">create_by,</if>
         create_time
@@ -145,6 +146,7 @@
         <if test="dataScope != null and dataScope != ''">#{dataScope},</if>
         <if test="menuCheckStrictly != null">#{menuCheckStrictly},</if>
         <if test="deptCheckStrictly != null">#{deptCheckStrictly},</if>
+        <if test="isSys != null">#{isSys},</if>
         <if test="remark != null and remark != ''">#{remark},</if>
         <if test="createBy != null and createBy != ''">#{createBy},</if>
         <choose>
@@ -217,5 +219,20 @@
                  left join sys_user_group ug on ug.user_group_id = ugr.user_group_id
         where r.del_flag = '0'
           and ug.user_group_id = #{userGroupId}
+    </select>
+
+    <delete id="deleteRoleByTenantId" parameterType="Long">
+        update sys_role set del_flag = '2' where tenant_id in
+        <foreach collection="array" item="tenantId" open="(" separator="," close=")">
+            #{tenantId}
+        </foreach>
+    </delete>
+
+    <select id="selectTenantAdminRoleByTenantId" parameterType="Long" resultMap="SysRoleResult">
+        select role_id
+        from sys_role
+        where del_flag = '0'
+          and tenant_id = #{tenantid}
+          and role_key = 'tenant_admin'
     </select>
 </mapper> 

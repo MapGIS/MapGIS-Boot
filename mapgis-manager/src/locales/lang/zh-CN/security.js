@@ -8,5 +8,20 @@ import post from './security/post'
 import oauth from './security/oauth'
 import cas from './security/cas'
 import ldap from './security/ldap'
+import tenant from './security/tenant'
+import tenantPackage from './security/tenantPackage'
 
-export default { ...config, ...user, ...role, ...usergroup, ...menu, ...dept, ...post, ...oauth, ...cas, ...ldap }
+export default {
+  ...config,
+  ...user,
+  ...role,
+  ...usergroup,
+  ...menu,
+  ...dept,
+  ...post,
+  ...oauth,
+  ...cas,
+  ...ldap,
+  ...tenant,
+  ...tenantPackage
+}

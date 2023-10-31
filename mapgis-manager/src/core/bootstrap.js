@@ -18,7 +18,8 @@ import {
   HIDE_BREADCRUMB,
   FORM_MODE,
   ENABLE_DEPARTMENT,
-  ENABLE_POST
+  ENABLE_POST,
+  ENABLE_TENANT
 } from '@/store/mutation-types'
 import defaultSettings from '@/config/defaultSettings'
 
@@ -43,5 +44,6 @@ export default function Initializer() {
   store.commit(FORM_MODE, storage.get(FORM_MODE, defaultSettings.formMode))
   store.commit(ENABLE_DEPARTMENT, storage.get(ENABLE_DEPARTMENT, defaultSettings.enableDepartment))
   store.commit(ENABLE_POST, storage.get(ENABLE_POST, defaultSettings.enablePost))
+  store.commit(ENABLE_TENANT, storage.get(ENABLE_TENANT, defaultSettings.enableTenant))
   // last step
 }

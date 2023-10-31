@@ -2,7 +2,6 @@ package com.zondy.mapgis.auth.api.service;
 
 import com.zondy.mapgis.common.core.constant.Constants;
 import com.zondy.mapgis.common.core.utils.MessageUtils;
-import com.zondy.mapgis.common.core.utils.ServletUtils;
 import com.zondy.mapgis.common.core.utils.ip.IpUtils;
 import com.zondy.mapgis.common.security.service.SysRecordLogService;
 import com.zondy.mapgis.common.security.service.TokenService;
@@ -60,10 +59,12 @@ public class SysLoginService extends BaseLoginService {
      */
     @Override
     public void afterSuccessLogin(LoginUser loginUser, String username) {
+        // 设置当前租户ID
+        SecurityUtils.setTenantId(loginUser.getUser().getTenantId().toString());
         // 记录成功登录日志
         recordLogService.recordLogininfor(username, Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success"));
         // 记录用户登录信息
-        recordLoginInfo(loginUser.getUserId(), IpUtils.getIpAddr());
+        recordLoginInfo(loginUser.getUserId(), IpUtils.getIpAddr(), SecurityUtils.getTenantId());
         // 踢人
         tokenService.kickoutLoginUser(loginUser.getUserId());
     }

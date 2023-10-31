@@ -9,6 +9,12 @@
           :model="user"
           ref="form"
         >
+          <a-form-model-item v-if="enableTenant" :label="$t('tenant')" ref="tenantName">
+            <span>{{ tenant.tenantName }}</span>
+          </a-form-model-item>
+          <a-form-model-item v-if="enableTenant" :label="$t('security.tenant.tenant.end.time')" ref="tenantTime">
+            <span>{{ tenant.tenantTime }}</span>
+          </a-form-model-item>
           <a-form-model-item :label="$t('username')" ref="userName" prop="userName">
             <span>{{ user.userName }}</span>
           </a-form-model-item>
@@ -79,6 +85,7 @@ export default {
         men: '0',
         women: '1'
       },
+      tenant: {},
       user: {},
       roleGroup: '',
       userGroup: '',
@@ -119,7 +126,7 @@ export default {
     }
   },
   computed: {
-    ...mapGetters(['nickname', 'avatar', 'enableDepartment', 'enablePost'])
+    ...mapGetters(['nickname', 'avatar', 'enableDepartment', 'enablePost', 'enableTenant'])
   },
   mounted() {
     this.getUser()
@@ -131,6 +138,7 @@ export default {
         this.roleGroup = response.roleGroup
         this.userGroup = response.userGroup
         this.postGroup = response.postGroup
+        this.tenant = response.tenant
       })
     },
     setavatar(url) {

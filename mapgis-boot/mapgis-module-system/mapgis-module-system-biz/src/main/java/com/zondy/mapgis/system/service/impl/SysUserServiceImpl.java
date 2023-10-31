@@ -8,10 +8,7 @@ import com.zondy.mapgis.common.core.utils.bean.BeanValidators;
 import com.zondy.mapgis.common.core.utils.spring.SpringUtils;
 import com.zondy.mapgis.common.datascope.annotation.DataScope;
 import com.zondy.mapgis.common.security.utils.SecurityUtils;
-import com.zondy.mapgis.system.api.domain.SysRole;
-import com.zondy.mapgis.system.api.domain.SysUser;
-import com.zondy.mapgis.system.api.domain.SysUserGroup;
-import com.zondy.mapgis.system.api.domain.SysUserRole;
+import com.zondy.mapgis.system.api.domain.*;
 import com.zondy.mapgis.system.api.service.ISysUserService;
 import com.zondy.mapgis.system.domain.SysPost;
 import com.zondy.mapgis.system.domain.SysUserGroupUser;
@@ -63,6 +60,9 @@ public class SysUserServiceImpl implements ISysUserService {
 
     @Autowired
     private SysUserGroupUserMapper userGroupUserMapper;
+
+    @Autowired
+    private SysTenantMapper tenantMapper;
 
     @Autowired
     protected Validator validator;
@@ -228,6 +228,16 @@ public class SysUserServiceImpl implements ISysUserService {
         if (StringUtils.isNotNull(user.getUserId()) && 1L == user.getUserId()) {
             throw new ServiceException("不允许操作超级管理员用户");
         }
+
+        // 租户管理员同样不允许操作
+        // 根据用户ID获取用户名和租户ID，根据租户ID获取租户信息，对比租户的管理员名称跟用户名是否一致，如果一致，则不能操作该用户
+        final SysUser sysUser = userMapper.selectUserById(user.getUserId());
+        if (StringUtils.isNotNull(sysUser)) {
+            final SysTenant sysTenant = tenantMapper.selectSysTenantByTenantId(sysUser.getTenantId());
+            if (StringUtils.isNotNull(sysTenant) && sysTenant.getUserName().equals(sysUser.getUserName())) {
+                throw new ServiceException("不允许操作租户管理员用户");
+            }
+        }
     }
 
     /**
@@ -350,6 +360,10 @@ public class SysUserServiceImpl implements ISysUserService {
      */
     @Override
     public int updateUserProfile(SysUser user) {
+        // 修改前检查是否自带了租户ID，是则自动添加
+        if (user.getTenantId() != null) {
+            SecurityUtils.setTenantId(String.valueOf(user.getTenantId()));
+        }
         return userMapper.updateUser(user);
     }
 

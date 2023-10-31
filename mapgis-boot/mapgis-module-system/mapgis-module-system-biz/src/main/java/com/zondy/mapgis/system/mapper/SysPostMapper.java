@@ -1,5 +1,6 @@
 package com.zondy.mapgis.system.mapper;
 
+import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.zondy.mapgis.system.domain.SysPost;
 
 import java.util.List;
@@ -97,4 +98,13 @@ public interface SysPostMapper {
      * @return 结果
      */
     public SysPost checkPostCodeUnique(String postCode);
+
+    /**
+     * 批量删除岗位信息-根据租户
+     *
+     * @param ids 需要删除的租户ID
+     * @return 结果
+     */
+    @InterceptorIgnore(tenantLine = "1")
+    public int deletePostByTenantId(Long[] ids);
 }

@@ -6,9 +6,11 @@ import com.zondy.mapgis.common.core.exception.ServiceException;
 import com.zondy.mapgis.common.core.utils.MessageUtils;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.security.context.AuthenticationContextHolder;
+import com.zondy.mapgis.system.api.domain.SysTenant;
 import com.zondy.mapgis.system.api.domain.SysUser;
 import com.zondy.mapgis.system.api.model.LoginUser;
 import com.zondy.mapgis.system.api.service.ISysPermissionService;
+import com.zondy.mapgis.system.api.service.ISysTenantService;
 import com.zondy.mapgis.system.api.service.ISysUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -16,6 +18,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+import java.util.Date;
 
 /**
  * 用户验证处理
@@ -37,6 +41,9 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Autowired
     private ISysPermissionService permissionService;
 
+    @Autowired
+    private ISysTenantService tenantService;
+
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         // 查询用户信息
@@ -50,6 +57,22 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         } else if (UserStatus.DISABLE.getCode().equals(user.getStatus())) {
             recordLogService.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.blocked"));
             throw new ServiceException("对不起，您的账号：" + username + " 已停用");
+        }
+
+        // 查询租户信息
+        SysTenant tenant = tenantService.selectSysTenantByTenantId(user.getTenantId());
+        if (StringUtils.isNull(tenant)) {
+            recordLogService.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.tenant.not.exists"));
+            throw new ServiceException("登录用户：" + username + " 所属的租户：" + tenant.getTenantName() + " 不存在");
+        } else if (UserStatus.DELETED.getCode().equals(tenant.getDelFlag())) {
+            recordLogService.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.tenant.delete"));
+            throw new ServiceException("对不起，您的账号：" + username + " 所属的租户：" + tenant.getTenantName() + " 已被删除");
+        } else if (UserStatus.DISABLE.getCode().equals(tenant.getStatus())) {
+            recordLogService.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.tenant.blocked"));
+            throw new ServiceException("对不起，您的账号：" + username + " 所属的租户：" + tenant.getTenantName() + " 已停用");
+        } else if (tenant.getTenantTime() != null && tenant.getTenantTime().compareTo(new Date()) < 0) {
+            recordLogService.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.tenant.expire"));
+            throw new ServiceException("对不起，您的账号：" + username + " 所属的租户：" + tenant.getTenantName() + " 已过期");
         }
 
         Authentication usernamePasswordAuthenticationToken = AuthenticationContextHolder.getContext();

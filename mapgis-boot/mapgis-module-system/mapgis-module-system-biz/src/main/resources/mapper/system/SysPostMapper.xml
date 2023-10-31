@@ -142,4 +142,10 @@
         </foreach>
     </delete>
 
+    <delete id="deletePostByTenantId" parameterType="Long">
+        delete from sys_post where tenant_id in
+        <foreach collection="array" item="tenantId" open="(" separator="," close=")">
+            #{tenantId}
+        </foreach>
+    </delete>
 </mapper> 

@@ -182,4 +182,15 @@ public interface ISysServiceApi {
     @GetMapping("/system/api/monitor/server/range")
     R<Map<String, Object>> getMonitorInfoBetweenTime(@RequestParam("beginTime") String beginTime, @RequestParam("endTime") String endTime,
                                                      @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
+
+    /**
+     * 根据租户ID获取租户信息
+     *
+     * @param tenantId 租户ID
+     * @param source   请求来源
+     * @return 租户信息
+     */
+    @GetMapping("/system/api/tenant/{tenantId}")
+    R<SysTenant> getTenantInfo(@PathVariable("tenantId") Long tenantId,
+                               @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 }

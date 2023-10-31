@@ -173,7 +173,8 @@ import {
   HIDE_BREADCRUMB,
   FORM_MODE,
   ENABLE_DEPARTMENT,
-  ENABLE_POST
+  ENABLE_POST,
+  ENABLE_TENANT
 } from '@/store/mutation-types'
 import { baseMixin } from '@/store/app-mixin'
 import { tableMixin } from '@/store/table-mixin'
@@ -208,7 +209,8 @@ export default {
         formMode: defaultSettings.formMode,
 
         enableDepartment: defaultSettings.enableDepartment,
-        enablePost: defaultSettings.enablePost
+        enablePost: defaultSettings.enablePost,
+        enableTenant: defaultSettings.enableTenant
       }
     }
   },
@@ -289,6 +291,9 @@ export default {
         case 'enablePost':
           this.$store.commit(ENABLE_POST, value)
           break
+        case 'enableTenant':
+          this.$store.commit(ENABLE_TENANT, value)
+          break
       }
     },
     reset() {
@@ -307,6 +312,7 @@ export default {
       this.handleChange('formMode', this.settings.formMode)
       this.handleChange('enableDepartment', this.settings.enableDepartment)
       this.handleChange('enablePost', this.settings.enablePost)
+      this.handleChange('enableTenant', this.settings.enableTenant)
     }
   }
 }

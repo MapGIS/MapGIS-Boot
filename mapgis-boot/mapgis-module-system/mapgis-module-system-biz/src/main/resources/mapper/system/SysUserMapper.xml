@@ -6,6 +6,7 @@
 
     <resultMap type="SysUser" id="SysUserResult">
         <id property="userId" column="user_id"/>
+        <id property="tenantId" column="tenant_id"/>
         <result property="deptId" column="dept_id"/>
         <result property="userName" column="user_name"/>
         <result property="nickName" column="nick_name"/>
@@ -93,6 +94,7 @@
                u.create_by,
                u.create_time,
                u.remark,
+               u.tenant_id,
                d.dept_id,
                d.parent_id,
                d.ancestors,
@@ -372,4 +374,11 @@
         where u.del_flag = '0'
           and ug.user_group_id = #{userGroupId}
     </select>
+
+    <delete id="deleteUserByTenantId" parameterType="Long">
+        update sys_user set del_flag = '2' where tenant_id in
+        <foreach collection="array" item="tenantId" open="(" separator="," close=")">
+            #{tenantId}
+        </foreach>
+    </delete>
 </mapper> 

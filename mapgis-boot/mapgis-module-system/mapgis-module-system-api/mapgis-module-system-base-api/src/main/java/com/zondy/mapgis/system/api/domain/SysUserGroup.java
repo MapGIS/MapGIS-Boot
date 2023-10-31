@@ -2,7 +2,7 @@ package com.zondy.mapgis.system.api.domain;
 
 import com.zondy.mapgis.common.core.annotation.Excel;
 import com.zondy.mapgis.common.core.annotation.Excel.ColumnType;
-import com.zondy.mapgis.common.core.web.domain.BaseEntity;
+import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import com.zondy.mapgis.common.core.xss.Xss;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -23,7 +23,7 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
 @Schema(name = "用户组对象")
-public class SysUserGroup extends BaseEntity {
+public class SysUserGroup extends TenantEntity {
     private static final long serialVersionUID = 1L;
 
     /**

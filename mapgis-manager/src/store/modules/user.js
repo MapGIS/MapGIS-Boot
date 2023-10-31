@@ -9,7 +9,8 @@ const user = {
     welcome: '',
     avatar: '',
     roles: [],
-    info: {}
+    info: {},
+    tenant: {}
   },
   mutations: {
     SET_TOKEN: (state, token) => {
@@ -29,6 +30,9 @@ const user = {
     },
     SET_PERMISSIONS: (state, permissions) => {
       state.permissions = permissions
+    },
+    SET_TENANT: (state, tenant) => {
+      state.tenant = tenant
     }
   },
   actions: {
@@ -66,6 +70,7 @@ const user = {
             }
             commit('SET_NAME', user.nickName)
             commit('SET_AVATAR', avatar)
+            commit('SET_TENANT', res.tenant)
             resolve(res)
           })
           .catch(error => {

@@ -41,6 +41,10 @@ public class FeignRequestInterceptor implements RequestInterceptor {
             if (StringUtils.isNotEmpty(authentication)) {
                 requestTemplate.header(SecurityConstants.AUTHORIZATION_HEADER, authentication);
             }
+            String tenantId = headers.get(SecurityConstants.DETAILS_TENANT_ID);
+            if (StringUtils.isNotEmpty(tenantId)) {
+                requestTemplate.header(SecurityConstants.DETAILS_TENANT_ID, tenantId);
+            }
 
             // 配置客户端IP
             requestTemplate.header("X-Forwarded-For", IpUtils.getIpAddr());

@@ -3,9 +3,13 @@ package com.zondy.mapgis.common.mybatis.config;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.OptimisticLockerInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
+import com.baomidou.mybatisplus.extension.plugins.inner.TenantLineInnerInterceptor;
+import com.zondy.mapgis.common.mybatis.config.properties.TenantProperties;
+import com.zondy.mapgis.common.mybatis.handler.AppTenantLineHandler;
 import org.apache.ibatis.mapping.DatabaseIdProvider;
 import org.apache.ibatis.mapping.VendorDatabaseIdProvider;
 import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
@@ -22,10 +26,13 @@ import java.util.Properties;
 @Configuration
 // 指定要扫描的Mapper类的包的路径
 @MapperScan("com.zondy.mapgis.**.mapper")
+@EnableConfigurationProperties({TenantProperties.class})
 public class MybatisPlusConfig {
     @Bean
-    public MybatisPlusInterceptor mybatisPlusInterceptor() {
+    public MybatisPlusInterceptor mybatisPlusInterceptor(TenantProperties properties) {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
+        // 租户插件，必须在分页插件之前
+        interceptor.addInnerInterceptor(new TenantLineInnerInterceptor(new AppTenantLineHandler(properties)));
         // 分页插件
         interceptor.addInnerInterceptor(paginationInnerInterceptor());
         // 乐观锁插件

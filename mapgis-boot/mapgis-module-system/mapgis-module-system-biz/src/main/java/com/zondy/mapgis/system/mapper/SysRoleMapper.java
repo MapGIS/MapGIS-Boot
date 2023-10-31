@@ -1,5 +1,6 @@
 package com.zondy.mapgis.system.mapper;
 
+import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.zondy.mapgis.system.api.domain.SysRole;
 
 import java.util.List;
@@ -25,6 +26,7 @@ public interface SysRoleMapper {
      * @param userId 用户ID
      * @return 角色列表
      */
+    @InterceptorIgnore(tenantLine = "1")
     public List<SysRole> selectRolePermissionByUserId(Long userId);
 
     /**
@@ -105,4 +107,22 @@ public interface SysRoleMapper {
      * @return 结果
      */
     public int deleteRoleByIds(Long[] roleIds);
+
+    /**
+     * 批量删除角色信息-根据租户
+     *
+     * @param ids 需要删除的租户ID
+     * @return 结果
+     */
+    @InterceptorIgnore(tenantLine = "1")
+    public int deleteRoleByTenantId(Long[] ids);
+
+    /**
+     * 通过租户id查询当前租户的管理员角色
+     *
+     * @param tenantId 租户ID
+     * @return 角色对象信息
+     */
+    @InterceptorIgnore(tenantLine = "1")
+    public SysRole selectTenantAdminRoleByTenantId(Long tenantId);
 }

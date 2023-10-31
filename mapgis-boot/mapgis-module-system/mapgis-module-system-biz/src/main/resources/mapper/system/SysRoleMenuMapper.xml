@@ -35,4 +35,23 @@
         </foreach>
     </insert>
 
+    <delete id="deleteRoleMenuByTenantId" parameterType="Long">
+        delete
+        from sys_role_menu
+        where tenant_id = #{tenantId}
+    </delete>
+
+    <delete id="deleteRoleMenuByTenantIds" parameterType="Long">
+        delete from sys_role_menu where tenant_id in
+        <foreach collection="array" item="tenantId" open="(" separator="," close=")">
+            #{tenantId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteRoleMenuByTenantIdAndMenuIds">
+        delete from sys_role_menu where tenant_id = #{tenantId} and menu_id in
+        <foreach collection="menuIds" item="menuId" open="(" separator="," close=")">
+            #{menuId}
+        </foreach>
+    </delete>
 </mapper> 

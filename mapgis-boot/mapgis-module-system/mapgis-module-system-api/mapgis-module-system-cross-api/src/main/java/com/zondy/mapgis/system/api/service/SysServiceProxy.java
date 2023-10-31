@@ -245,4 +245,19 @@ public class SysServiceProxy {
         return parseConfigObject(ConfigConstants.CONFIG_KEY_LOG, SysLogConfig.class);
     }
 
+    /**
+     * 获取租户信息
+     *
+     * @param tenantId 租户ID
+     * @return 租户信息
+     */
+    public SysTenant getTenantInfo(Long tenantId) {
+        R<SysTenant> tenantResult = sysServiceApi.getTenantInfo(tenantId, SecurityConstants.INNER);
+
+        if (R.FAIL == tenantResult.getCode()) {
+            throw new ServiceException(tenantResult.getMsg());
+        }
+
+        return tenantResult.getData();
+    }
 }

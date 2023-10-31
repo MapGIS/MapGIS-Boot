@@ -1,7 +1,7 @@
 package com.zondy.mapgis.file.api.domain;
 
 import com.zondy.mapgis.common.core.annotation.Excel;
-import com.zondy.mapgis.common.core.web.domain.BaseEntity;
+import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,7 +17,7 @@ import lombok.experimental.Accessors;
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
 @Schema(name = "文件信息业务对象")
-public class FileStorage extends BaseEntity {
+public class FileStorage extends TenantEntity {
     private static final long serialVersionUID = 1L;
 
     /**

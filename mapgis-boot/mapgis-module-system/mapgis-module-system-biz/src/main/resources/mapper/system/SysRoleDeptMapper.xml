@@ -35,4 +35,10 @@
         </foreach>
     </insert>
 
+    <delete id="deleteRoleDeptByTenantId" parameterType="Long">
+        delete from sys_role_dept where tenant_id in
+        <foreach collection="array" item="tenantId" open="(" separator="," close=")">
+            #{tenantId}
+        </foreach>
+    </delete>
 </mapper> 

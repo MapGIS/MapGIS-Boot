@@ -1,5 +1,6 @@
 package com.zondy.mapgis.system.service.impl;
 
+import com.zondy.mapgis.common.security.utils.SecurityUtils;
 import com.zondy.mapgis.system.api.domain.SysOperLog;
 import com.zondy.mapgis.system.api.service.ISysOperLogService;
 import com.zondy.mapgis.system.mapper.SysOperLogMapper;
@@ -27,6 +28,10 @@ public class SysOperLogServiceImpl implements ISysOperLogService {
      */
     @Override
     public int insertOperlog(SysOperLog operLog) {
+        // 修改前检查是否自带了租户ID，是则自动添加
+        if (operLog.getTenantId() != null) {
+            SecurityUtils.setTenantId(String.valueOf(operLog.getTenantId()));
+        }
         return operLogMapper.insertOperlog(operLog);
     }
 

@@ -46,6 +46,8 @@ public class LogoutSuccessHandlerImpl implements LogoutSuccessHandler {
             throws IOException, ServletException {
         LoginUser loginUser = tokenService.getLoginUser(request);
         if (StringUtils.isNotNull(loginUser)) {
+            // 设置当前租户ID
+            SecurityUtils.setTenantId(loginUser.getUser().getTenantId().toString());
             String userName = loginUser.getUsername();
             // 删除用户缓存记录
             tokenService.delLoginUser(SecurityUtils.getToken(), loginUser.getUser().getUserId());

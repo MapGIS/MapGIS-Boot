@@ -1,7 +1,7 @@
 package com.zondy.mapgis.gen.domain;
 
 import com.zondy.mapgis.common.core.utils.StringUtils;
-import com.zondy.mapgis.common.core.web.domain.BaseEntity;
+import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -19,7 +19,7 @@ import javax.validation.constraints.NotBlank;
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
 @Schema(name = "代码生成业务字段表对象")
-public class GenTableColumn extends BaseEntity {
+public class GenTableColumn extends TenantEntity {
     private static final long serialVersionUID = 1L;
 
     /**

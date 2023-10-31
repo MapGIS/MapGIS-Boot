@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zondy.mapgis.system.mapper.SysTenantMapper">
+
+    <resultMap type="SysTenant" id="SysTenantResult">
+        <result property="tenantId" column="tenant_id"/>
+        <result property="tenantName" column="tenant_name"/>
+        <result property="userName" column="user_name"/>
+        <result property="tenantPackageId" column="tenant_package_id"/>
+        <result property="tenantTime" column="tenant_time"/>
+        <result property="status" column="status"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="remark" column="remark"/>
+    </resultMap>
+
+    <sql id="selectSysTenantVo">
+        select tenant_id,
+               tenant_name,
+               user_name,
+               tenant_package_id,
+               tenant_time,
+               status,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time,
+               remark
+        from sys_tenant
+    </sql>
+
+    <select id="selectSysTenantList" parameterType="SysTenant" resultMap="SysTenantResult">
+        <include refid="selectSysTenantVo"/>
+        <where>
+            del_flag = '0'
+            <if test="tenantName != null  and tenantName != ''">
+                <bind name="tenant_name_like" value="'%' + tenantName + '%'"/>
+                and tenant_name like #{tenant_name_like}
+            </if>
+            <if test="userName != null  and userName != ''">
+                <bind name="user_name_like" value="'%' + userName + '%'"/>
+                and user_name like #{user_name_like}
+            </if>
+            <if test="params.beginTime != null and params.beginTime != ''"><!-- 开始时间检索 -->
+                <choose>
+                    <when test="_databaseId == 'sqlite'">
+                        and create_time &gt;= #{params.beginTime}
+                    </when>
+                    <when test="_databaseId == 'postgresql'">
+                        and to_date(create_time::text,'YYYY-MM-DD') &gt;= to_date(#{params.beginTime},'YYYY-MM-DD')
+                    </when>
+                    <otherwise>
+                        and date_format(create_time,'%y%m%d') &gt;= date_format(#{params.beginTime},'%y%m%d')
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="params.endTime != null and params.endTime != ''"><!-- 结束时间检索 -->
+                <choose>
+                    <when test="_databaseId == 'sqlite'">
+                        and create_time &lt;= #{params.endTime}
+                    </when>
+                    <when test="_databaseId == 'postgresql'">
+                        and to_date(create_time::text,'YYYY-MM-DD') &lt;= to_date(#{params.endTime},'YYYY-MM-DD')
+                    </when>
+                    <otherwise>
+                        and date_format(create_time,'%y%m%d') &lt;= date_format(#{params.endTime},'%y%m%d')
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="status != null  and status != ''">
+                and status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectSysTenantByTenantId" parameterType="Long"
+            resultMap="SysTenantResult">
+        <include refid="selectSysTenantVo"/>
+        where tenant_id = #{tenantId}
+    </select>
+
+    <select id="selectSysTenantByTenantPackageId" resultMap="SysTenantResult">
+        select tenant_id, tenant_name
+        from sys_tenant
+        where del_flag = '0'
+          and tenant_package_id = #{tenantPackageId}
+    </select>
+
+    <select id="countTenantByTenantPackageId" resultType="Integer">
+        select count(1)
+        from sys_tenant
+        where del_flag = '0'
+          and tenant_package_id = #{tenantPackageId}
+    </select>
+
+    <insert id="insertSysTenant" parameterType="SysTenant" useGeneratedKeys="true" keyProperty="tenantId">
+        insert into sys_tenant
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="tenantName != null and tenantName != ''">tenant_name,</if>
+            <if test="userName != null and userName != ''">user_name,</if>
+            <if test="tenantPackageId != null">tenant_package_id,</if>
+            <if test="tenantTime != null">tenant_time,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            create_time
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="tenantName != null and tenantName != ''">#{tenantName},</if>
+            <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="tenantPackageId != null">#{tenantPackageId},</if>
+            <if test="tenantTime != null">#{tenantTime},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <choose>
+                <when test="_databaseId == 'sqlite'">
+                    datetime(CURRENT_TIMESTAMP,'localtime')
+                </when>
+                <when test="_databaseId == 'postgresql'">
+                    current_timestamp
+                </when>
+                <otherwise>
+                    sysdate()
+                </otherwise>
+            </choose>
+        </trim>
+    </insert>
+
+    <update id="updateSysTenant" parameterType="SysTenant">
+        update sys_tenant
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="tenantName != null and tenantName != ''">tenant_name = #{tenantName},</if>
+            <if test="userName != null and userName != ''">user_name = #{userName},</if>
+            <if test="tenantPackageId != null">tenant_package_id = #{tenantPackageId},</if>
+            <if test="tenantTime != null">tenant_time = #{tenantTime},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <choose>
+                <when test="_databaseId == 'sqlite'">
+                    update_time = datetime(CURRENT_TIMESTAMP,'localtime')
+                </when>
+                <when test="_databaseId == 'postgresql'">
+                    update_time = current_timestamp
+                </when>
+                <otherwise>
+                    update_time = sysdate()
+                </otherwise>
+            </choose>
+        </trim>
+        where tenant_id = #{tenantId}
+    </update>
+
+    <delete id="deleteSysTenantByTenantId" parameterType="Long">
+        update sys_tenant
+        set del_flag = '2'
+        where tenant_id = #{tenantId}
+    </delete>
+
+    <delete id="deleteSysTenantByTenantIds" parameterType="String">
+        update sys_tenant set del_flag = '2' where tenant_id in
+        <foreach item="tenantId" collection="array" open="(" separator="," close=")">
+            #{tenantId}
+        </foreach>
+    </delete>
+</mapper>

@@ -12,6 +12,24 @@ import com.zondy.mapgis.system.api.model.LoginUser;
  */
 public class SecurityUtils extends BaseSecurityUtils {
     /**
+     * 设置租户ID
+     *
+     * @param tenantId 租户ID
+     */
+    public static void setTenantId(String tenantId) {
+        SecurityContextHolder.setTenantId(tenantId);
+    }
+
+    /**
+     * 获取租户ID
+     *
+     * @return 租户ID
+     */
+    public static Long getTenantId() {
+        return SecurityContextHolder.getTenantId();
+    }
+
+    /**
      * 获取用户ID
      */
     public static Long getUserId() {

@@ -1,6 +1,8 @@
 package com.zondy.mapgis.system.mapper;
 
+import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.zondy.mapgis.system.domain.SysRoleMenu;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -42,4 +44,32 @@ public interface SysRoleMenuMapper {
      * @return 结果
      */
     public int batchRoleMenu(List<SysRoleMenu> roleMenuList);
+
+    /**
+     * 通过租户ID删除角色和菜单关联
+     *
+     * @param tenantId 租户ID
+     * @return 结果
+     */
+    @InterceptorIgnore(tenantLine = "1")
+    public int deleteRoleMenuByTenantId(Long tenantId);
+
+    /**
+     * 通过租户ID删除角色和菜单关联
+     *
+     * @param ids 租户ID
+     * @return 结果
+     */
+    @InterceptorIgnore(tenantLine = "1")
+    public int deleteRoleMenuByTenantIds(Long[] ids);
+
+    /**
+     * 通过租户ID和菜单ID列表删除角色和菜单关联
+     *
+     * @param tenantId 租户ID
+     * @param menuIds  菜单ID列表
+     * @return 结果
+     */
+    @InterceptorIgnore(tenantLine = "1")
+    public int deleteRoleMenuByTenantIdAndMenuIds(@Param("tenantId") Long tenantId, @Param("menuIds") Long[] menuIds);
 }

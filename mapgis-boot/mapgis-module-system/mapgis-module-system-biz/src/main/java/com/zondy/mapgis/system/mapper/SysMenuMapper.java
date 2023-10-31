@@ -1,5 +1,6 @@
 package com.zondy.mapgis.system.mapper;
 
+import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.zondy.mapgis.system.domain.SysMenu;
 import org.apache.ibatis.annotations.Param;
 
@@ -41,6 +42,7 @@ public interface SysMenuMapper {
      * @param roleId 角色ID
      * @return 权限列表
      */
+    @InterceptorIgnore(tenantLine = "1")
     public List<String> selectMenuPermsByRoleId(Long roleId);
 
     /**
@@ -49,6 +51,7 @@ public interface SysMenuMapper {
      * @param userId 用户ID
      * @return 权限列表
      */
+    @InterceptorIgnore(tenantLine = "1")
     public List<String> selectMenuPermsByUserId(Long userId);
 
     /**

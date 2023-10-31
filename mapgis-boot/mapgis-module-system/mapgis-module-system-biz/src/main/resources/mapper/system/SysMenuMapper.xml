@@ -96,7 +96,7 @@
         from sys_menu m
         where m.menu_type in ('M', 'C')
         and m.status = '0'
-        order by m.parent_id, m.order_num
+        order by m.parent_id, m.order_num, m.create_time
     </select>
 
     <select id="selectMenuListByUserId" parameterType="SysMenu" resultMap="SysMenuResult">
@@ -125,7 +125,7 @@
         <if test="status != null and status != ''">
             AND m.status = #{status}
         </if>
-        order by m.parent_id, m.order_num
+        order by m.parent_id, m.order_num, m.create_time
     </select>
 
     <select id="selectMenuTreeByUserId" parameterType="Long" resultMap="SysMenuResult">
@@ -162,7 +162,7 @@
         where (u.user_id = #{userId} or u1.user_id = #{userId})
         and m.menu_type in ('M', 'C')
         and m.status = '0'
-        order by m.parent_id, m.order_num
+        order by m.parent_id, m.order_num, m.create_time
     </select>
 
     <select id="selectMenuListByRoleId" resultType="Long">
@@ -174,7 +174,7 @@
             and m.menu_id not in (select m.parent_id from sys_menu m inner join sys_role_menu rm on m.menu_id =
             rm.menu_id and rm.role_id = #{roleId})
         </if>
-        order by m.parent_id, m.order_num
+        order by m.parent_id, m.order_num, m.create_time
     </select>
 
     <select id="selectMenuPerms" resultType="String">

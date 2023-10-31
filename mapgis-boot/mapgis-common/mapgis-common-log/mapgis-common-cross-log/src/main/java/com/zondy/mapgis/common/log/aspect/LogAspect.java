@@ -113,6 +113,8 @@ public class LogAspect {
             getControllerMethodDescription(joinPoint, controllerLog, operLog, jsonResult);
             // 设置消耗时间
             operLog.setCostTime(System.currentTimeMillis() - TIME_THREADLOCAL.get());
+            // 租户ID
+            operLog.setTenantId(SecurityUtils.getTenantId());
             // 保存数据库
             asyncLogService.saveSysLog(operLog);
         } catch (Exception exp) {

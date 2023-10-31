@@ -1,5 +1,6 @@
 package com.zondy.mapgis.system.service.impl;
 
+import com.zondy.mapgis.common.security.utils.SecurityUtils;
 import com.zondy.mapgis.system.api.domain.SysLogininfor;
 import com.zondy.mapgis.system.api.service.ISysLogininforService;
 import com.zondy.mapgis.system.mapper.SysLogininforMapper;
@@ -26,6 +27,10 @@ public class SysLogininforServiceImpl implements ISysLogininforService {
      */
     @Override
     public int insertLogininfor(SysLogininfor logininfor) {
+        // 新增前检查是否自带了租户ID，是则自动添加
+        if (logininfor.getTenantId() != null) {
+            SecurityUtils.setTenantId(String.valueOf(logininfor.getTenantId()));
+        }
         return logininforMapper.insertLogininfor(logininfor);
     }
 

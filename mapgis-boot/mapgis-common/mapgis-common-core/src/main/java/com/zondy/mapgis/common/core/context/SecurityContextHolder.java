@@ -2,6 +2,7 @@ package com.zondy.mapgis.common.core.context;
 
 import com.alibaba.ttl.TransmittableThreadLocal;
 import com.zondy.mapgis.common.core.constant.SecurityConstants;
+import com.zondy.mapgis.common.core.constant.UserConstants;
 import com.zondy.mapgis.common.core.text.Convert;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 
@@ -44,6 +45,14 @@ public class SecurityContextHolder {
 
     public static void setLocalMap(Map<String, Object> threadLocalMap) {
         THREAD_LOCAL.set(threadLocalMap);
+    }
+
+    public static Long getTenantId() {
+        return Convert.toLong(get(SecurityConstants.DETAILS_TENANT_ID), UserConstants.DEFAULT_TENANT_ID);
+    }
+
+    public static void setTenantId(String tenantId) {
+        set(SecurityConstants.DETAILS_TENANT_ID, tenantId);
     }
 
     public static Long getUserId() {

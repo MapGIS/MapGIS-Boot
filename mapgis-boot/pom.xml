@@ -59,7 +59,7 @@
         <velocity.version>2.3</velocity.version>
         <grok.version>0.1.9</grok.version>
         <guava.version>30.0-jre</guava.version>
-        <mybatis-plus.version>3.5.3</mybatis-plus.version>
+        <mybatis-plus.version>3.5.4</mybatis-plus.version>
         <xstream.version>1.4.17</xstream.version>
         <jts.version>1.18.2</jts.version>
         <geojson.version>27.2</geojson.version>
@@ -147,6 +147,10 @@
                     <exclusion>
                         <artifactId>mybatis</artifactId>
                         <groupId>org.mybatis</groupId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>com.github.jsqlparser</groupId>
+                        <artifactId>jsqlparser</artifactId>
                     </exclusion>
                 </exclusions>
             </dependency>

@@ -1,6 +1,6 @@
 package com.zondy.mapgis.system.domain;
 
-import com.zondy.mapgis.common.core.web.domain.BaseEntity;
+import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import com.zondy.mapgis.common.core.xss.Xss;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -20,7 +20,7 @@ import javax.validation.constraints.Size;
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
 @Schema(name = "通知公告业务对象")
-public class SysNotice extends BaseEntity {
+public class SysNotice extends TenantEntity {
     private static final long serialVersionUID = 1L;
 
     /**

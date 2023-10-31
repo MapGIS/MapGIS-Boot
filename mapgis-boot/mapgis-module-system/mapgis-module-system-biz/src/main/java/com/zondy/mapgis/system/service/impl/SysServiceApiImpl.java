@@ -58,6 +58,9 @@ public class SysServiceApiImpl implements ISysServiceApi {
     @Autowired
     private ISysServerMonitorService sysServerMonitorService;
 
+    @Autowired
+    private ISysTenantService tenantService;
+
     @Override
     public R<LoginUser> getUserInfo(String username, String source) {
         SysUser sysUser = userService.selectUserByUserName(username);
@@ -198,5 +201,11 @@ public class SysServiceApiImpl implements ISysServiceApi {
     @Override
     public R<Map<String, Object>> getMonitorInfoBetweenTime(String beginTime, String endTime, String source) {
         return R.ok(sysServerMonitorService.getMonitorInfoBetweenTime(beginTime, endTime));
+    }
+
+
+    @Override
+    public R<SysTenant> getTenantInfo(Long tenantId, String source) {
+        return R.ok(tenantService.selectSysTenantByTenantId(tenantId));
     }
 }

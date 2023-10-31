@@ -102,4 +102,9 @@ public class UserConstants {
     public static final int PASSWORD_MIN_LENGTH = 8;
 
     public static final int PASSWORD_MAX_LENGTH = 16;
+
+    /**
+     * 默认租户ID为1
+     */
+    public static final long DEFAULT_TENANT_ID = 1L;
 }

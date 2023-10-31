@@ -57,6 +57,7 @@ export default {
   'please.input.password.new': 'Please Input New Password',
   'password.confirm': 'Confirm Password',
   'please.password.confirm': 'Please Confirm Password',
+  tenant: 'Tenant',
   user: 'User',
   username: 'Usename',
   role: 'Role',

@@ -7,7 +7,7 @@ import com.zondy.mapgis.common.core.annotation.Excel.Type;
 import com.zondy.mapgis.common.core.annotation.Excels;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.utils.spring.SpringUtils;
-import com.zondy.mapgis.common.core.web.domain.BaseEntity;
+import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import com.zondy.mapgis.common.core.xss.Xss;
 import com.zondy.mapgis.system.api.service.ISysRoleService;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -33,7 +33,7 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
 @Schema(name = "用户信息业务对象")
-public class SysUser extends BaseEntity {
+public class SysUser extends TenantEntity {
     private static final long serialVersionUID = 1L;
 
     /**

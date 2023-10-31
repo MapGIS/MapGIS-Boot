@@ -15,6 +15,7 @@ import com.zondy.mapgis.file.api.IFileServiceApi;
 import com.zondy.mapgis.file.api.domain.FileStorage;
 import com.zondy.mapgis.system.api.domain.SysUser;
 import com.zondy.mapgis.system.api.model.LoginUser;
+import com.zondy.mapgis.system.api.service.ISysTenantService;
 import com.zondy.mapgis.system.api.service.ISysUserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -42,6 +43,8 @@ public class SysProfileController extends BaseController {
 
     private final IFileServiceApi fileServiceApi;
 
+    private final ISysTenantService tenantService;
+
     /**
      * 个人信息
      */
@@ -54,6 +57,7 @@ public class SysProfileController extends BaseController {
         ajax.put("roleGroup", userService.selectUserRoleGroup(loginUser.getUsername()));
         ajax.put("postGroup", userService.selectUserPostGroup(loginUser.getUsername()));
         ajax.put("userGroup", userService.selectUserUserGroup(loginUser.getUsername()));
+        ajax.put("tenant", tenantService.selectSysTenantByTenantId(user.getTenantId()));
         return ajax;
     }
 

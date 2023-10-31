@@ -178,6 +178,25 @@ security:
     # 只读开关
     readonlyEnabled: false
 
+tenant:
+  ignore-tables:
+    - sys_menu
+    - sys_tenant
+    - sys_tenant_package
+    - sys_dict_data
+    - sys_dict_type
+    - sys_config
+    - sys_auth_user
+    - sys_auth_config
+    - sys_micro_app
+    - sys_cpu
+    - sys_memory
+    - sys_disk
+    - sys_network
+    - sys_http_access
+    - gen_table
+    - gen_table_column
+
 # 本地文件上传
 file:
   path: /upload

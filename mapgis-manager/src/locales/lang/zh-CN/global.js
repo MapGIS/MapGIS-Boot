@@ -56,6 +56,7 @@ export default {
   'please.input.password.new': '请输入新密码',
   'password.confirm': '确认密码',
   'please.password.confirm': '请确认密码',
+  tenant: '租户',
   user: '用户',
   username: '用户名',
   role: '角色',

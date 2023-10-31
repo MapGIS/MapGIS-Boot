@@ -48,4 +48,11 @@
             #{userId}
         </foreach>
     </delete>
+
+    <delete id="deleteUserRoleByTenantId" parameterType="Long">
+        delete from sys_user_role where tenant_id in
+        <foreach collection="array" item="tenantId" open="(" separator="," close=")">
+            #{tenantId}
+        </foreach>
+    </delete>
 </mapper> 

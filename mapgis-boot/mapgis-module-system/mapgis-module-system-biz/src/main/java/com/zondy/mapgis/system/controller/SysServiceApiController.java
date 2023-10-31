@@ -186,4 +186,16 @@ public class SysServiceApiController extends BaseController {
     R<Map<String, Object>> getMonitorInfoBetweenTime(@RequestParam("beginTime") String beginTime, @RequestParam("endTime") String endTime) {
         return sysServiceApi.getMonitorInfoBetweenTime(beginTime, endTime, "");
     }
+
+    /**
+     * 根据租户ID获取租户信息
+     *
+     * @param tenantId 租户ID
+     * @return 租户信息
+     */
+    @InnerAuth
+    @GetMapping("/tenant/{tenantId}")
+    R<SysTenant> getTenantInfo(@PathVariable("tenantId") Long tenantId) {
+        return sysServiceApi.getTenantInfo(tenantId, "");
+    }
 }

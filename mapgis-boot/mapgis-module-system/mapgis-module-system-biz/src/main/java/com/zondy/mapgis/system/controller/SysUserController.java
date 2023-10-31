@@ -16,6 +16,7 @@ import com.zondy.mapgis.system.api.domain.SysUser;
 import com.zondy.mapgis.system.api.domain.SysUserGroup;
 import com.zondy.mapgis.system.api.service.ISysPermissionService;
 import com.zondy.mapgis.system.api.service.ISysRoleService;
+import com.zondy.mapgis.system.api.service.ISysTenantService;
 import com.zondy.mapgis.system.api.service.ISysUserService;
 import com.zondy.mapgis.system.service.ISysDeptService;
 import com.zondy.mapgis.system.service.ISysPostService;
@@ -57,6 +58,8 @@ public class SysUserController extends BaseController {
     private final ISysPermissionService permissionService;
 
     private final ISysUserGroupService userGroupService;
+
+    private final ISysTenantService tenantService;
 
     /**
      * 获取用户列表
@@ -119,6 +122,7 @@ public class SysUserController extends BaseController {
         ajax.put("user", SecurityUtils.getLoginUser().getUser());
         ajax.put("roles", roles);
         ajax.put("permissions", permissions);
+        ajax.put("tenant", tenantService.selectSysTenantByTenantId(user.getTenantId()));
         return ajax;
     }
 

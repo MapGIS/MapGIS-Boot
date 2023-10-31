@@ -1,7 +1,7 @@
 package com.zondy.mapgis.system.domain;
 
 import com.zondy.mapgis.common.core.annotation.Excel;
-import com.zondy.mapgis.common.core.web.domain.BaseEntity;
+import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,7 +17,7 @@ import lombok.experimental.Accessors;
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
 @Schema(name = "微应用路由对象")
-public class SysMicroApp extends BaseEntity {
+public class SysMicroApp extends TenantEntity {
     private static final long serialVersionUID = 1L;
 
     /**

@@ -11,7 +11,7 @@
  Target Server Version : 50736
  File Encoding         : 65001
 
- Date: 25/09/2023 12:48:05
+ Date: 30/10/2023 09:02:53
 */
 
 SET NAMES utf8mb4;
@@ -24,22 +24,23 @@ DROP TABLE IF EXISTS `file_storage`;
 CREATE TABLE `file_storage`
 (
     `file_id`     bigint(20)                                                    NOT NULL AUTO_INCREMENT COMMENT '文件ID',
-    `engine`      varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '存储引擎',
-    `bucket`      varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '存储桶',
+    `engine`      varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '存储引擎',
+    `bucket`      varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '存储桶',
     `name`        text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci         NULL COMMENT '文件名称',
-    `suffix`      varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '文件后缀',
-    `size_kb`     bigint(20)                                                    NULL DEFAULT NULL COMMENT '文件大小kb',
-    `size`        varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '文件大小（格式化后）',
+    `suffix`      varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '文件后缀',
+    `size_kb`     bigint(20)                                                    NULL     DEFAULT NULL COMMENT '文件大小kb',
+    `size`        varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '文件大小（格式化后）',
     `url`         text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci         NULL COMMENT '文件地址',
     `thumbnail`   longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci     NULL COMMENT '图片缩略图',
-    `create_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '创建者',
-    `create_time` datetime                                                      NULL DEFAULT NULL COMMENT '创建时间',
-    `update_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '更新者',
-    `update_time` datetime                                                      NULL DEFAULT NULL COMMENT '更新时间',
-    `remark`      varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
+    `create_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '创建者',
+    `create_time` datetime                                                      NULL     DEFAULT NULL COMMENT '创建时间',
+    `update_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '更新者',
+    `update_time` datetime                                                      NULL     DEFAULT NULL COMMENT '更新时间',
+    `remark`      varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '备注',
+    `tenant_id`   bigint(20)                                                    NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`file_id`) USING BTREE
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 9
+  AUTO_INCREMENT = 1
   CHARACTER SET = utf8mb4
   COLLATE = utf8mb4_general_ci COMMENT = '文件存储表'
   ROW_FORMAT = DYNAMIC;
@@ -246,15 +247,16 @@ DROP TABLE IF EXISTS `sys_dept`;
 CREATE TABLE `sys_dept`
 (
     `dept_id`     bigint(20)                                                   NOT NULL AUTO_INCREMENT COMMENT '部门id',
-    `parent_id`   bigint(20)                                                   NULL DEFAULT 0 COMMENT '父部门id',
-    `ancestors`   varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '祖级列表',
-    `dept_name`   varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '部门名称',
-    `order_num`   int(4)                                                       NULL DEFAULT 0 COMMENT '显示顺序',
-    `del_flag`    char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci     NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
-    `create_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '创建者',
-    `create_time` datetime                                                     NULL DEFAULT NULL COMMENT '创建时间',
-    `update_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
-    `update_time` datetime                                                     NULL DEFAULT NULL COMMENT '更新时间',
+    `parent_id`   bigint(20)                                                   NULL     DEFAULT 0 COMMENT '父部门id',
+    `ancestors`   varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '祖级列表',
+    `dept_name`   varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '部门名称',
+    `order_num`   int(4)                                                       NULL     DEFAULT 0 COMMENT '显示顺序',
+    `del_flag`    char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci     NULL     DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+    `create_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '创建者',
+    `create_time` datetime                                                     NULL     DEFAULT NULL COMMENT '创建时间',
+    `update_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '更新者',
+    `update_time` datetime                                                     NULL     DEFAULT NULL COMMENT '更新时间',
+    `tenant_id`   bigint(20)                                                   NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`dept_id`) USING BTREE
 ) ENGINE = InnoDB
   AUTO_INCREMENT = 200
@@ -266,7 +268,7 @@ CREATE TABLE `sys_dept`
 -- Records of sys_dept
 -- ----------------------------
 INSERT INTO `sys_dept`
-VALUES (100, 0, '0', '内置部门', 0, '0', 'admin', '2022-03-23 22:12:32', '', NULL);
+VALUES (100, 0, '0', '内置部门', 0, '0', 'admin', '2022-03-23 22:12:32', '', NULL, 1);
 
 -- ----------------------------
 -- Table structure for sys_dict_data
@@ -467,6 +469,7 @@ CREATE TABLE `sys_job`
     `update_by`       varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '更新者',
     `update_time`     datetime                                                      NULL     DEFAULT NULL COMMENT '更新时间',
     `remark`          varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '备注信息',
+    `tenant_id`       bigint(20)                                                    NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`job_id`, `job_name`, `job_group`) USING BTREE
 ) ENGINE = InnoDB
   AUTO_INCREMENT = 100
@@ -488,10 +491,11 @@ CREATE TABLE `sys_job_log`
     `job_name`       varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci   NOT NULL COMMENT '任务名称',
     `job_group`      varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci   NOT NULL COMMENT '任务组名',
     `invoke_target`  varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '调用目标字符串',
-    `job_message`    varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT NULL COMMENT '日志信息',
-    `status`         char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci       NULL DEFAULT '0' COMMENT '执行状态（0正常 1失败）',
-    `exception_info` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '异常信息',
-    `create_time`    datetime                                                       NULL DEFAULT NULL COMMENT '创建时间',
+    `job_message`    varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT NULL COMMENT '日志信息',
+    `status`         char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci       NULL     DEFAULT '0' COMMENT '执行状态（0正常 1失败）',
+    `exception_info` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '异常信息',
+    `create_time`    datetime                                                       NULL     DEFAULT NULL COMMENT '创建时间',
+    `tenant_id`      bigint(20)                                                     NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`job_log_id`) USING BTREE
 ) ENGINE = InnoDB
   AUTO_INCREMENT = 1
@@ -510,13 +514,14 @@ DROP TABLE IF EXISTS `sys_logininfor`;
 CREATE TABLE `sys_logininfor`
 (
     `info_id`    bigint(20)                                                    NOT NULL AUTO_INCREMENT COMMENT '访问ID',
-    `user_name`  varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '用户账号',
-    `ipaddr`     varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '登录IP地址',
-    `browser`    varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '浏览器类型',
-    `os`         varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '操作系统',
-    `status`     char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL DEFAULT '0' COMMENT '登录状态（0成功 1失败）',
-    `msg`        varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '提示消息',
-    `login_time` datetime                                                      NULL DEFAULT NULL COMMENT '访问时间',
+    `user_name`  varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '用户账号',
+    `ipaddr`     varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '登录IP地址',
+    `browser`    varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '浏览器类型',
+    `os`         varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '操作系统',
+    `status`     char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL     DEFAULT '0' COMMENT '登录状态（0成功 1失败）',
+    `msg`        varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '提示消息',
+    `login_time` datetime                                                      NULL     DEFAULT NULL COMMENT '访问时间',
+    `tenant_id`  bigint(20)                                                    NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`info_id`) USING BTREE
 ) ENGINE = InnoDB
   AUTO_INCREMENT = 1
@@ -663,6 +668,12 @@ VALUES (125, '用户组管理', 3, 3, 'usergroup', 'system/usergroup/index', NUL
 INSERT INTO `sys_menu`
 VALUES (126, '文件管理', 0, 3, 'file', 'file/storage/index', '', 1, 0, 'C', '0', '0', 'file:storage:list', 'copy', 'admin',
         '2023-09-21 10:15:33', '', NULL, '文件管理菜单');
+INSERT INTO `sys_menu`
+VALUES (127, '租户套餐', 3, 1, 'tenantPackage', 'system/tenantPackage/index', '', 1, 0, 'C', '0', '0', 'system:tenantPackage:list',
+        'shopping-cart', 'admin', '2023-10-26 13:37:00', '', NULL, '租户套餐菜单');
+INSERT INTO `sys_menu`
+VALUES (128, '租户管理', 3, 1, 'tenant', 'system/tenant/index', '', 1, 0, 'C', '0', '0', 'system:tenant:list', 'cluster', 'admin',
+        '2023-10-26 13:37:18', '', NULL, '租户管理菜单');
 INSERT INTO `sys_menu`
 VALUES (500, '微服务路由配置', 6, 5, 'route', 'system/route/index', '', 1, 0, 'C', '0', '0', 'system:route:list', 'route', 'admin',
         '2022-09-21 22:08:36', '', NULL, '微服务路由配置菜单');
@@ -869,11 +880,39 @@ INSERT INTO `sys_menu`
 VALUES (1082, '文件存储修改', 126, 3, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:edit', '#', 'admin', '2023-09-21 10:15:33', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1083, '文件存储删除', 126, 4, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:remove', '#', 'admin', '2023-09-21 10:15:33', '',
+VALUES (1083, '文件存储删除', 126, 4, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:remove', '#', 'admin', '2023-09-21 10:15:33', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1084, '文件存储导出', 126, 5, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:export', '#', 'admin', '2023-09-21 10:15:33', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1085, '租户套餐查询', 127, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:query', '#', 'admin', '2023-10-26 13:37:00',
+        '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1086, '租户套餐新增', 127, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:add', '#', 'admin', '2023-10-26 13:37:00', '',
         NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1084, '文件存储导出', 126, 5, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:export', '#', 'admin', '2023-09-21 10:15:33', '',
+VALUES (1087, '租户套餐修改', 127, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:edit', '#', 'admin', '2023-10-26 13:37:00', '',
         NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1088, '租户套餐删除', 127, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:remove', '#', 'admin', '2023-10-26 13:37:00',
+        '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1089, '租户套餐导出', 127, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:export', '#', 'admin', '2023-10-26 13:37:00',
+        '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1090, '租户查询', 128, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:query', '#', 'admin', '2023-10-26 13:37:18', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1091, '租户新增', 128, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:add', '#', 'admin', '2023-10-26 13:37:18', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1092, '租户修改', 128, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:edit', '#', 'admin', '2023-10-26 13:37:18', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1093, '租户删除', 128, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:remove', '#', 'admin', '2023-10-26 13:37:18', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1094, '租户导出', 128, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:export', '#', 'admin', '2023-10-26 13:37:18', '', NULL,
+        '');
 INSERT INTO `sys_menu`
 VALUES (1500, '网关路由查询', 500, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:route:query', '#', 'admin', '2022-09-21 22:08:36', '', NULL,
         '');
@@ -925,12 +964,13 @@ CREATE TABLE `sys_notice`
     `notice_title`   varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '公告标题',
     `notice_type`    char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NOT NULL COMMENT '公告类型（1通知 2公告）',
     `notice_content` longblob                                                      NULL COMMENT '公告内容',
-    `status`         char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL DEFAULT '0' COMMENT '公告状态（0正常 1关闭）',
-    `create_by`      varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '创建者',
-    `create_time`    datetime                                                      NULL DEFAULT NULL COMMENT '创建时间',
-    `update_by`      varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '更新者',
-    `update_time`    datetime                                                      NULL DEFAULT NULL COMMENT '更新时间',
-    `remark`         varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
+    `status`         char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL     DEFAULT '0' COMMENT '公告状态（0正常 1关闭）',
+    `create_by`      varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '创建者',
+    `create_time`    datetime                                                      NULL     DEFAULT NULL COMMENT '创建时间',
+    `update_by`      varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '更新者',
+    `update_time`    datetime                                                      NULL     DEFAULT NULL COMMENT '更新时间',
+    `remark`         varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '备注',
+    `tenant_id`      bigint(20)                                                    NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`notice_id`) USING BTREE
 ) ENGINE = InnoDB
   AUTO_INCREMENT = 1
@@ -949,21 +989,22 @@ DROP TABLE IF EXISTS `sys_oper_log`;
 CREATE TABLE `sys_oper_log`
 (
     `oper_id`        bigint(20)                                                     NOT NULL AUTO_INCREMENT COMMENT '日志主键',
-    `title`          varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci   NULL DEFAULT '' COMMENT '模块标题',
-    `business_type`  int(2)                                                         NULL DEFAULT 0 COMMENT '业务类型（0其它 1新增 2修改 3删除）',
-    `method`         varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '方法名称',
-    `request_method` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci   NULL DEFAULT '' COMMENT '请求方式',
-    `operator_type`  int(1)                                                         NULL DEFAULT 0 COMMENT '操作类别（0其它 1后台用户 2手机端用户）',
-    `oper_name`      varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci   NULL DEFAULT '' COMMENT '操作人员',
-    `dept_name`      varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci   NULL DEFAULT '' COMMENT '部门名称',
-    `oper_url`       varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '请求URL',
-    `oper_ip`        varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '主机地址',
-    `oper_param`     varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '请求参数',
-    `json_result`    varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '返回参数',
-    `status`         int(1)                                                         NULL DEFAULT 0 COMMENT '操作状态（0正常 1异常）',
-    `error_msg`      varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '错误消息',
-    `oper_time`      datetime                                                       NULL DEFAULT NULL COMMENT '操作时间',
-    `cost_time`      bigint(20)                                                     NULL DEFAULT 0 COMMENT '消耗时间',
+    `title`          varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci   NULL     DEFAULT '' COMMENT '模块标题',
+    `business_type`  int(2)                                                         NULL     DEFAULT 0 COMMENT '业务类型（0其它 1新增 2修改 3删除）',
+    `method`         varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '方法名称',
+    `request_method` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci   NULL     DEFAULT '' COMMENT '请求方式',
+    `operator_type`  int(1)                                                         NULL     DEFAULT 0 COMMENT '操作类别（0其它 1后台用户 2手机端用户）',
+    `oper_name`      varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci   NULL     DEFAULT '' COMMENT '操作人员',
+    `dept_name`      varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci   NULL     DEFAULT '' COMMENT '部门名称',
+    `oper_url`       varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '请求URL',
+    `oper_ip`        varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '主机地址',
+    `oper_param`     varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '请求参数',
+    `json_result`    varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '返回参数',
+    `status`         int(1)                                                         NULL     DEFAULT 0 COMMENT '操作状态（0正常 1异常）',
+    `error_msg`      varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '错误消息',
+    `oper_time`      datetime                                                       NULL     DEFAULT NULL COMMENT '操作时间',
+    `cost_time`      bigint(20)                                                     NULL     DEFAULT 0 COMMENT '消耗时间',
+    `tenant_id`      bigint(20)                                                     NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`oper_id`) USING BTREE
 ) ENGINE = InnoDB
   AUTO_INCREMENT = 1
@@ -985,11 +1026,12 @@ CREATE TABLE `sys_post`
     `post_code`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '岗位编码',
     `post_name`   varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '岗位名称',
     `post_sort`   int(4)                                                        NOT NULL COMMENT '显示顺序',
-    `create_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '创建者',
-    `create_time` datetime                                                      NULL DEFAULT NULL COMMENT '创建时间',
-    `update_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '更新者',
-    `update_time` datetime                                                      NULL DEFAULT NULL COMMENT '更新时间',
-    `remark`      varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
+    `create_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '创建者',
+    `create_time` datetime                                                      NULL     DEFAULT NULL COMMENT '创建时间',
+    `update_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '更新者',
+    `update_time` datetime                                                      NULL     DEFAULT NULL COMMENT '更新时间',
+    `remark`      varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '备注',
+    `tenant_id`   bigint(20)                                                    NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`post_id`) USING BTREE
 ) ENGINE = InnoDB
   AUTO_INCREMENT = 1
@@ -1011,16 +1053,17 @@ CREATE TABLE `sys_role`
     `role_name`           varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '角色名称',
     `role_key`            varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '角色权限字符串',
     `role_sort`           int(4)                                                        NOT NULL COMMENT '显示顺序',
-    `data_scope`          char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL DEFAULT '1' COMMENT '数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限）',
-    `menu_check_strictly` tinyint(1)                                                    NULL DEFAULT 1 COMMENT '菜单树选择项是否关联显示',
-    `dept_check_strictly` tinyint(1)                                                    NULL DEFAULT 1 COMMENT '部门树选择项是否关联显示',
-    `is_sys`              tinyint(1)                                                    NULL DEFAULT 0 COMMENT '默认角色（0否 1是）',
-    `del_flag`            char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
-    `create_by`           varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '创建者',
-    `create_time`         datetime                                                      NULL DEFAULT NULL COMMENT '创建时间',
-    `update_by`           varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '更新者',
-    `update_time`         datetime                                                      NULL DEFAULT NULL COMMENT '更新时间',
-    `remark`              varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
+    `data_scope`          char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL     DEFAULT '1' COMMENT '数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限）',
+    `menu_check_strictly` tinyint(1)                                                    NULL     DEFAULT 1 COMMENT '菜单树选择项是否关联显示',
+    `dept_check_strictly` tinyint(1)                                                    NULL     DEFAULT 1 COMMENT '部门树选择项是否关联显示',
+    `is_sys`              tinyint(1)                                                    NULL     DEFAULT 0 COMMENT '默认角色（0否 1是）',
+    `del_flag`            char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL     DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+    `create_by`           varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '创建者',
+    `create_time`         datetime                                                      NULL     DEFAULT NULL COMMENT '创建时间',
+    `update_by`           varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '更新者',
+    `update_time`         datetime                                                      NULL     DEFAULT NULL COMMENT '更新时间',
+    `remark`              varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '备注',
+    `tenant_id`           bigint(20)                                                    NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`role_id`) USING BTREE
 ) ENGINE = InnoDB
   AUTO_INCREMENT = 100
@@ -1033,12 +1076,12 @@ CREATE TABLE `sys_role`
 -- ----------------------------
 INSERT INTO `sys_role`
 VALUES (1, '系统管理员', 'admin', 1, '1', 1, 1, 1, '0', 'admin', '2022-03-23 22:12:32', '', NULL,
-        '内置的系统管理员角色，拥有整个服务器的管理权限');
+        '内置的系统管理员角色，拥有整个服务器的管理权限', 1);
 INSERT INTO `sys_role`
 VALUES (2, '第三方用户', 'third', 2, '5', 1, 1, 1, '0', 'admin', '2022-10-24 11:44:51', '', NULL,
-        '内置的第三方用户角色，表示用户是使用第三方登录');
+        '内置的第三方用户角色，表示用户是使用第三方登录', 1);
 INSERT INTO `sys_role`
-VALUES (3, '普通用户', 'user', 3, '1', 1, 1, 1, '0', 'admin', '2022-10-17 15:18:18', '', NULL, '内置的普通用户角色');
+VALUES (3, '普通用户', 'user', 3, '1', 1, 1, 1, '0', 'admin', '2022-10-17 15:18:18', '', NULL, '内置的普通用户角色', 1);
 
 -- ----------------------------
 -- Table structure for sys_role_dept
@@ -1046,8 +1089,9 @@ VALUES (3, '普通用户', 'user', 3, '1', 1, 1, 1, '0', 'admin', '2022-10-17 15
 DROP TABLE IF EXISTS `sys_role_dept`;
 CREATE TABLE `sys_role_dept`
 (
-    `role_id` bigint(20) NOT NULL COMMENT '角色ID',
-    `dept_id` bigint(20) NOT NULL COMMENT '部门ID',
+    `role_id`   bigint(20) NOT NULL COMMENT '角色ID',
+    `dept_id`   bigint(20) NOT NULL COMMENT '部门ID',
+    `tenant_id` bigint(20) NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`role_id`, `dept_id`) USING BTREE
 ) ENGINE = InnoDB
   CHARACTER SET = utf8mb4
@@ -1064,8 +1108,9 @@ CREATE TABLE `sys_role_dept`
 DROP TABLE IF EXISTS `sys_role_menu`;
 CREATE TABLE `sys_role_menu`
 (
-    `role_id` bigint(20) NOT NULL COMMENT '角色ID',
-    `menu_id` bigint(20) NOT NULL COMMENT '菜单ID',
+    `role_id`   bigint(20) NOT NULL COMMENT '角色ID',
+    `menu_id`   bigint(20) NOT NULL COMMENT '菜单ID',
+    `tenant_id` bigint(20) NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`role_id`, `menu_id`) USING BTREE
 ) ENGINE = InnoDB
   CHARACTER SET = utf8mb4
@@ -1076,21 +1121,79 @@ CREATE TABLE `sys_role_menu`
 -- Records of sys_role_menu
 -- ----------------------------
 INSERT INTO `sys_role_menu`
-VALUES (2, 6);
+VALUES (2, 6, 1);
 INSERT INTO `sys_role_menu`
-VALUES (2, 7);
+VALUES (2, 7, 1);
 INSERT INTO `sys_role_menu`
-VALUES (2, 111);
+VALUES (2, 111, 1);
 INSERT INTO `sys_role_menu`
-VALUES (2, 119);
+VALUES (2, 119, 1);
 INSERT INTO `sys_role_menu`
-VALUES (3, 6);
+VALUES (3, 6, 1);
 INSERT INTO `sys_role_menu`
-VALUES (3, 7);
+VALUES (3, 7, 1);
 INSERT INTO `sys_role_menu`
-VALUES (3, 111);
+VALUES (3, 111, 1);
 INSERT INTO `sys_role_menu`
-VALUES (3, 119);
+VALUES (3, 119, 1);
+
+-- ----------------------------
+-- Table structure for sys_tenant
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_tenant`;
+CREATE TABLE `sys_tenant`
+(
+    `tenant_id`         bigint(20)                                                    NOT NULL AUTO_INCREMENT COMMENT '租户ID',
+    `tenant_name`       varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '租户名称',
+    `user_name`         varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '管理员账号',
+    `tenant_package_id` bigint(20)                                                    NOT NULL COMMENT '租户套餐ID',
+    `tenant_time`       datetime                                                      NOT NULL COMMENT '租赁结束时间',
+    `status`            char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NOT NULL DEFAULT '0' COMMENT '租户状态（0正常 1停用）',
+    `del_flag`          char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL     DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+    `create_by`         varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '创建者',
+    `create_time`       datetime                                                      NULL     DEFAULT NULL COMMENT '创建时间',
+    `update_by`         varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '更新者',
+    `update_time`       datetime                                                      NULL     DEFAULT NULL COMMENT '更新时间',
+    `remark`            varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '备注',
+    PRIMARY KEY (`tenant_id`) USING BTREE
+) ENGINE = InnoDB
+  AUTO_INCREMENT = 100
+  CHARACTER SET = utf8mb4
+  COLLATE = utf8mb4_general_ci COMMENT = '租户表'
+  ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of sys_tenant
+-- ----------------------------
+INSERT INTO `sys_tenant`
+VALUES (1, '系统租户', 'admin', 0, '2099-12-31 00:00:00', '0', '0', 'admin', '2023-10-25 14:03:08', '', NULL, NULL);
+
+-- ----------------------------
+-- Table structure for sys_tenant_package
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_tenant_package`;
+CREATE TABLE `sys_tenant_package`
+(
+    `tenant_package_id`   bigint(20)                                                    NOT NULL AUTO_INCREMENT COMMENT '租户套餐编号',
+    `tenant_package_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci  NOT NULL COMMENT '租户套餐名称',
+    `menu_ids`            text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci         NULL COMMENT '关联的菜单编号',
+    `status`              char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NOT NULL DEFAULT '0' COMMENT '租户套餐状态（0正常 1停用）',
+    `del_flag`            char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL     DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+    `create_by`           varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '创建者',
+    `create_time`         datetime                                                      NULL     DEFAULT NULL COMMENT '创建时间',
+    `update_by`           varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '更新者',
+    `update_time`         datetime                                                      NULL     DEFAULT NULL COMMENT '更新时间',
+    `remark`              varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '备注',
+    PRIMARY KEY (`tenant_package_id`) USING BTREE
+) ENGINE = InnoDB
+  AUTO_INCREMENT = 1
+  CHARACTER SET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci COMMENT = '租户套餐表'
+  ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of sys_tenant_package
+-- ----------------------------
 
 -- ----------------------------
 -- Table structure for sys_user
@@ -1099,23 +1202,24 @@ DROP TABLE IF EXISTS `sys_user`;
 CREATE TABLE `sys_user`
 (
     `user_id`     bigint(20)                                                    NOT NULL AUTO_INCREMENT COMMENT '用户ID',
-    `dept_id`     bigint(20)                                                    NULL DEFAULT NULL COMMENT '部门ID',
+    `dept_id`     bigint(20)                                                    NULL     DEFAULT NULL COMMENT '部门ID',
     `user_name`   varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '用户账号',
     `nick_name`   varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '用户昵称',
-    `email`       varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '用户邮箱',
-    `phonenumber` varchar(11) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '手机号码',
-    `sex`         char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL DEFAULT '0' COMMENT '用户性别（0男 1女 2未知）',
-    `avatar`      varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '头像地址',
-    `password`    varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '密码',
-    `status`      char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL DEFAULT '0' COMMENT '帐号状态（0正常 1停用）',
-    `del_flag`    char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
-    `login_ip`    varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '最后登录IP',
-    `login_date`  datetime                                                      NULL DEFAULT NULL COMMENT '最后登录时间',
-    `create_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '创建者',
-    `create_time` datetime                                                      NULL DEFAULT NULL COMMENT '创建时间',
-    `update_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '更新者',
-    `update_time` datetime                                                      NULL DEFAULT NULL COMMENT '更新时间',
-    `remark`      varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
+    `email`       varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '用户邮箱',
+    `phonenumber` varchar(11) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '手机号码',
+    `sex`         char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL     DEFAULT '0' COMMENT '用户性别（0男 1女 2未知）',
+    `avatar`      varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '头像地址',
+    `password`    varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '密码',
+    `status`      char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL     DEFAULT '0' COMMENT '帐号状态（0正常 1停用）',
+    `del_flag`    char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL     DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+    `login_ip`    varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT '' COMMENT '最后登录IP',
+    `login_date`  datetime                                                      NULL     DEFAULT NULL COMMENT '最后登录时间',
+    `create_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '创建者',
+    `create_time` datetime                                                      NULL     DEFAULT NULL COMMENT '创建时间',
+    `update_by`   varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '更新者',
+    `update_time` datetime                                                      NULL     DEFAULT NULL COMMENT '更新时间',
+    `remark`      varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '备注',
+    `tenant_id`   bigint(20)                                                    NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`user_id`) USING BTREE
 ) ENGINE = InnoDB
   AUTO_INCREMENT = 100
@@ -1128,7 +1232,7 @@ CREATE TABLE `sys_user`
 -- ----------------------------
 INSERT INTO `sys_user`
 VALUES (1, 100, 'admin', '系统管理员', '', '', '0', '', '$2a$10$W0oZaiVL8yYLG6PQsM2f4uYFI9kkS424BVArwpSHozx7FxdCijOfq', '0', '0', '', NULL,
-        'admin', '2022-03-23 22:12:32', '', NULL, '系统管理员');
+        'admin', '2022-03-23 22:12:32', '', NULL, '系统管理员', 1);
 
 -- ----------------------------
 -- Table structure for sys_user_group
@@ -1138,14 +1242,15 @@ CREATE TABLE `sys_user_group`
 (
     `user_group_id`   bigint(20)                                                    NOT NULL AUTO_INCREMENT COMMENT '用户组ID',
     `user_group_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '用户组名称',
-    `create_by`       varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '创建者',
-    `create_time`     datetime                                                      NULL DEFAULT NULL COMMENT '创建时间',
-    `update_by`       varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '更新者',
-    `update_time`     datetime                                                      NULL DEFAULT NULL COMMENT '更新时间',
-    `remark`          varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
+    `create_by`       varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '创建者',
+    `create_time`     datetime                                                      NULL     DEFAULT NULL COMMENT '创建时间',
+    `update_by`       varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '更新者',
+    `update_time`     datetime                                                      NULL     DEFAULT NULL COMMENT '更新时间',
+    `remark`          varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '备注',
+    `tenant_id`       bigint(20)                                                    NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`user_group_id`) USING BTREE
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 2
+  AUTO_INCREMENT = 100
   CHARACTER SET = utf8mb4
   COLLATE = utf8mb4_general_ci COMMENT = '用户组表'
   ROW_FORMAT = DYNAMIC;
@@ -1154,7 +1259,7 @@ CREATE TABLE `sys_user_group`
 -- Records of sys_user_group
 -- ----------------------------
 INSERT INTO `sys_user_group`
-VALUES (1, '第三方用户组', 'admin', '2022-12-27 11:30:51', '', NULL, '内置的第三方用户组');
+VALUES (1, '第三方用户组', 'admin', '2022-12-27 11:30:51', '', NULL, '内置的第三方用户组', 1);
 
 -- ----------------------------
 -- Table structure for sys_user_group_role
@@ -1164,6 +1269,7 @@ CREATE TABLE `sys_user_group_role`
 (
     `user_group_id` bigint(20) NOT NULL COMMENT '用户组ID',
     `role_id`       bigint(20) NOT NULL COMMENT '角色ID',
+    `tenant_id`     bigint(20) NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`user_group_id`, `role_id`) USING BTREE
 ) ENGINE = InnoDB
   CHARACTER SET = utf8mb4
@@ -1174,7 +1280,7 @@ CREATE TABLE `sys_user_group_role`
 -- Records of sys_user_group_role
 -- ----------------------------
 INSERT INTO `sys_user_group_role`
-VALUES (1, 2);
+VALUES (1, 2, 1);
 
 -- ----------------------------
 -- Table structure for sys_user_group_user
@@ -1184,6 +1290,7 @@ CREATE TABLE `sys_user_group_user`
 (
     `user_group_id` bigint(20) NOT NULL COMMENT '用户组ID',
     `user_id`       bigint(20) NOT NULL COMMENT '用户ID',
+    `tenant_id`     bigint(20) NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`user_group_id`, `user_id`) USING BTREE
 ) ENGINE = InnoDB
   CHARACTER SET = utf8mb4
@@ -1200,8 +1307,9 @@ CREATE TABLE `sys_user_group_user`
 DROP TABLE IF EXISTS `sys_user_post`;
 CREATE TABLE `sys_user_post`
 (
-    `user_id` bigint(20) NOT NULL COMMENT '用户ID',
-    `post_id` bigint(20) NOT NULL COMMENT '岗位ID',
+    `user_id`   bigint(20) NOT NULL COMMENT '用户ID',
+    `post_id`   bigint(20) NOT NULL COMMENT '岗位ID',
+    `tenant_id` bigint(20) NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`user_id`, `post_id`) USING BTREE
 ) ENGINE = InnoDB
   CHARACTER SET = utf8mb4
@@ -1218,8 +1326,9 @@ CREATE TABLE `sys_user_post`
 DROP TABLE IF EXISTS `sys_user_role`;
 CREATE TABLE `sys_user_role`
 (
-    `user_id` bigint(20) NOT NULL COMMENT '用户ID',
-    `role_id` bigint(20) NOT NULL COMMENT '角色ID',
+    `user_id`   bigint(20) NOT NULL COMMENT '用户ID',
+    `role_id`   bigint(20) NOT NULL COMMENT '角色ID',
+    `tenant_id` bigint(20) NOT NULL DEFAULT 0 COMMENT '租户编号',
     PRIMARY KEY (`user_id`, `role_id`) USING BTREE
 ) ENGINE = InnoDB
   CHARACTER SET = utf8mb4
@@ -1230,6 +1339,6 @@ CREATE TABLE `sys_user_role`
 -- Records of sys_user_role
 -- ----------------------------
 INSERT INTO `sys_user_role`
-VALUES (1, 1);
+VALUES (1, 1, 1);
 
 SET FOREIGN_KEY_CHECKS = 1;

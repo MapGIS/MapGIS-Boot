@@ -1,5 +1,6 @@
 package com.zondy.mapgis.system.mapper;
 
+import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.zondy.mapgis.system.api.domain.SysUserRole;
 import org.apache.ibatis.annotations.Param;
 
@@ -60,4 +61,13 @@ public interface SysUserRoleMapper {
      * @return 结果
      */
     public int deleteUserRoleInfos(@Param("roleId") Long roleId, @Param("userIds") Long[] userIds);
+
+    /**
+     * 批量删除用户和角色关联-根据租户
+     *
+     * @param ids 需要删除的用户租户ID
+     * @return 结果
+     */
+    @InterceptorIgnore(tenantLine = "1")
+    public int deleteUserRoleByTenantId(Long[] ids);
 }

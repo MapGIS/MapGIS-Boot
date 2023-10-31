@@ -3,7 +3,7 @@ package com.zondy.mapgis.system.api.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.zondy.mapgis.common.core.annotation.Excel;
 import com.zondy.mapgis.common.core.annotation.Excel.ColumnType;
-import com.zondy.mapgis.common.core.web.domain.BaseEntity;
+import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -26,7 +26,7 @@ import java.util.Set;
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
 @Schema(name = "角色业务对象")
-public class SysRole extends BaseEntity {
+public class SysRole extends TenantEntity {
     private static final long serialVersionUID = 1L;
 
     /**

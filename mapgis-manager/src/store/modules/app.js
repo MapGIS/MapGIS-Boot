@@ -17,7 +17,8 @@ import {
   HIDE_BREADCRUMB,
   FORM_MODE,
   ENABLE_DEPARTMENT,
-  ENABLE_POST
+  ENABLE_POST,
+  ENABLE_TENANT
 } from '@/store/mutation-types'
 import { loadLanguageAsync } from '@/locales'
 
@@ -41,7 +42,8 @@ const app = {
     hideBreadcrumb: false,
     formMode: '',
     enableDepartment: true,
-    enablePost: true
+    enablePost: true,
+    enableTenant: true
   },
   mutations: {
     [SIDE_COLLAPSED]: (state, type) => {
@@ -115,6 +117,10 @@ const app = {
     [ENABLE_POST]: (state, enable) => {
       state.enablePost = enable
       storage.set(ENABLE_POST, enable)
+    },
+    [ENABLE_TENANT]: (state, enable) => {
+      state.enableTenant = enable
+      storage.set(ENABLE_TENANT, enable)
     }
   },
   actions: {

@@ -238,11 +238,12 @@ public abstract class BaseLoginService {
      * @param userId 用户ID
      * @param ip     登录IP
      */
-    public void recordLoginInfo(Long userId, String ip) {
+    public void recordLoginInfo(Long userId, String ip, Long tenantId) {
         SysUser sysUser = new SysUser();
         sysUser.setUserId(userId);
         sysUser.setLoginIp(ip);
         sysUser.setLoginDate(DateUtils.getNowDate());
+        sysUser.setTenantId(tenantId);
         sysServiceProxy.updateUserProfile(sysUser);
     }
 

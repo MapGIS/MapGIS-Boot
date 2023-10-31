@@ -1,7 +1,7 @@
 package com.zondy.mapgis.job.domain;
 
 import com.zondy.mapgis.common.core.annotation.Excel;
-import com.zondy.mapgis.common.core.web.domain.BaseEntity;
+import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -19,7 +19,7 @@ import java.util.Date;
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
 @Schema(name = "定时任务调度日志对象")
-public class SysJobLog extends BaseEntity {
+public class SysJobLog extends TenantEntity {
     private static final long serialVersionUID = 1L;
 
     /**
