@@ -1651,7 +1651,6 @@ FROM information_schema.columns
                                                pg_con.conffeqop,
                                                pg_con.conexclop,
                                                pg_con.conbin,
-                                               pg_con.consrc,
                                                unnest(pg_con.conkey) AS conkey_new
                                         FROM pg_constraint pg_con) pg_cons
                                        ON pg_attr.attrelid = pg_class.oid AND pg_attr.attnum = pg_cons.conkey_new AND
