@@ -184,10 +184,10 @@ CREATE TABLE `sys_auth_user`
 -- ----------------------------
 
 -- ----------------------------
--- Table structure for sys_config
+-- Table structure for sys_configdef
 -- ----------------------------
-DROP TABLE IF EXISTS `sys_config`;
-CREATE TABLE `sys_config`
+DROP TABLE IF EXISTS `sys_configdef`;
+CREATE TABLE `sys_configdef`
 (
     `config_id`    int(5)                                                        NOT NULL AUTO_INCREMENT COMMENT '参数主键',
     `config_name`  varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '参数名称',
@@ -207,36 +207,36 @@ CREATE TABLE `sys_config`
   ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
--- Records of sys_config
+-- Records of sys_configdef
 -- ----------------------------
-INSERT INTO `sys_config`
+INSERT INTO `sys_configdef`
 VALUES (1, '安全配置-初始密码配置', 'security.initPassword', 'MapGIS123', 'Y', 'admin', '2022-03-23 22:12:32', '', NULL, '用户初始密码');
-INSERT INTO `sys_config`
+INSERT INTO `sys_configdef`
 VALUES (2, '安全配置-用户注册配置', 'security.register', '{\"enabled\":true,\"defaultRoleIds\":[3]}', 'Y', 'admin', '2022-03-23 22:12:32',
         '', NULL, '用户注册管理');
-INSERT INTO `sys_config`
+INSERT INTO `sys_configdef`
 VALUES (3, '系统配置-基本配置', 'system.base',
         '{\"header\":{\"defaultLogoAndTitle\":true,\"logo\":\"\",\"title\":\"\"},\"footer\":{\"copyright\":\"Copyright © 2023 武汉中地数码科技有限公司\"}}',
         'Y', 'admin', '2022-03-23 22:12:32', '', NULL, '系统基本配置');
-INSERT INTO `sys_config`
+INSERT INTO `sys_configdef`
 VALUES (4, '安全配置-密码安全配置', 'security.passwordProtected',
         '{\"enabled\":true,\"maxRetryCount\":5,\"lockTime\":10,\"isLockedByIp\":true}', 'Y', 'admin', '2022-03-23 22:12:32', '', NULL,
         '密码安全配置');
-INSERT INTO `sys_config`
+INSERT INTO `sys_configdef`
 VALUES (5, '安全配置-登录配置', 'security.login',
         '{\"soloLoginEnabled\":true,\"captchaEnabled\":true,\"tipEnabled\":true,\"captchaType\":\"math\",\"maxRetryCount\":1,\"recordTime\":10}',
         'Y', 'admin', '2022-03-23 22:12:32', '', NULL, '用户登录配置');
-INSERT INTO `sys_config`
+INSERT INTO `sys_configdef`
 VALUES (6, '安全配置-第三方登录配置', 'security.oauth', '{\"defaultUserGroupIds\":[1]}', 'Y', 'admin', '2022-03-23 22:12:32', '', NULL,
         '第三方登录配置');
-INSERT INTO `sys_config`
+INSERT INTO `sys_configdef`
 VALUES (7, '安全配置-CAS登录配置', 'security.cas', '{\"enabled\":false,\"isReserveDefaultLogin\":false,\"casServerUrl\":\"\"}', 'Y',
         'admin', '2022-03-23 22:12:32', '', NULL, 'CAS登录配置');
-INSERT INTO `sys_config`
+INSERT INTO `sys_configdef`
 VALUES (8, '安全配置-LDAP登录配置', 'security.ldap',
         '{\"enabled\":false,\"url\":\"\",\"base\":\"\",\"userDn\":\"\",\"password\":\"\",\"defaultUserGroupIds\":[1],\"roleMapping\":[]}',
         'Y', 'admin', '2022-03-23 22:12:32', '', NULL, 'LDAP登录配置');
-INSERT INTO `sys_config`
+INSERT INTO `sys_configdef`
 VALUES (9, '日志配置', 'log', '{\"systemLoglevel\":\"INFO\",\"httpAccessEnabled\":false,\"httpAccessMonitorUrls\":[]}', 'Y', 'admin',
         '2022-03-23 22:12:32', '', NULL, '日志配置');
 
@@ -1196,10 +1196,10 @@ CREATE TABLE `sys_tenant_package`
 -- ----------------------------
 
 -- ----------------------------
--- Table structure for sys_user
+-- Table structure for sys_userdef
 -- ----------------------------
-DROP TABLE IF EXISTS `sys_user`;
-CREATE TABLE `sys_user`
+DROP TABLE IF EXISTS `sys_userdef`;
+CREATE TABLE `sys_userdef`
 (
     `user_id`     bigint(20)                                                    NOT NULL AUTO_INCREMENT COMMENT '用户ID',
     `dept_id`     bigint(20)                                                    NULL     DEFAULT NULL COMMENT '部门ID',
@@ -1228,9 +1228,9 @@ CREATE TABLE `sys_user`
   ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
--- Records of sys_user
+-- Records of sys_userdef
 -- ----------------------------
-INSERT INTO `sys_user`
+INSERT INTO `sys_userdef`
 VALUES (1, 100, 'admin', '系统管理员', '', '', '0', '', '$2a$10$W0oZaiVL8yYLG6PQsM2f4uYFI9kkS424BVArwpSHozx7FxdCijOfq', '0', '0', '', NULL,
         'admin', '2022-03-23 22:12:32', '', NULL, '系统管理员', 1);
 

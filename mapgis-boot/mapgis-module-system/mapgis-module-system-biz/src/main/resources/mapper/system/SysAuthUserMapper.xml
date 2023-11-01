@@ -110,7 +110,7 @@
     <select id="selectUserByAuthUuid" parameterType="String" resultMap="SysUserResult">
         select b.user_id as user_id, b.user_name as user_name
         from sys_auth_user a
-                 left join sys_user b on a.user_id = b.user_id
+                 left join sys_userdef b on a.user_id = b.user_id
         where a.uuid = #{uuid}
           and b.del_flag = '0'
     </select>

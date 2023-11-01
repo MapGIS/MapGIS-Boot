@@ -74,14 +74,14 @@
     <select id="selectSysUserGroupListByUserId" parameterType="Long" resultMap="SysUserGroupResult">
         <include refid="selectSysUserGroupVo"/>
         left join sys_user_group_user ugu on ugu.user_group_id = ug.user_group_id
-        left join sys_user u on u.user_id = ugu.user_id and u.del_flag = '0'
+        left join sys_userdef u on u.user_id = ugu.user_id and u.del_flag = '0'
         where u.user_id = #{userId}
     </select>
 
     <select id="selectSysUserGroupsByUserName" parameterType="String" resultMap="SysUserGroupResult">
         <include refid="selectSysUserGroupVo"/>
         left join sys_user_group_user ugu on ugu.user_group_id = ug.user_group_id
-        left join sys_user u on u.user_id = ugu.user_id and u.del_flag = '0'
+        left join sys_userdef u on u.user_id = ugu.user_id and u.del_flag = '0'
         where u.user_name = #{userName}
     </select>
 

@@ -27,7 +27,7 @@
                update_by,
                update_time,
                remark
-        from sys_config
+        from sys_configdef
     </sql>
 
     <!-- 查询条件 -->
@@ -101,7 +101,7 @@
     </select>
 
     <insert id="insertConfig" parameterType="SysConfig">
-        insert into sys_config (
+        insert into sys_configdef (
         <if test="configName != null and configName != '' ">config_name,</if>
         <if test="configKey != null and configKey != '' ">config_key,</if>
         <if test="configValue != null and configValue != '' ">config_value,</if>
@@ -131,7 +131,7 @@
     </insert>
 
     <update id="updateConfig" parameterType="SysConfig">
-        update sys_config
+        update sys_configdef
         <set>
             <if test="configName != null and configName != ''">config_name = #{configName},</if>
             <if test="configKey != null and configKey != ''">config_key = #{configKey},</if>
@@ -156,12 +156,12 @@
 
     <delete id="deleteConfigById" parameterType="Long">
         delete
-        from sys_config
+        from sys_configdef
         where config_id = #{configId}
     </delete>
 
     <delete id="deleteConfigByIds" parameterType="Long">
-        delete from sys_config where config_id in
+        delete from sys_configdef where config_id in
         <foreach item="configId" collection="array" open="(" separator="," close=")">
             #{configId}
         </foreach>

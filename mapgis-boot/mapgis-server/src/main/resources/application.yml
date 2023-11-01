@@ -185,7 +185,7 @@ tenant:
     - sys_tenant_package
     - sys_dict_data
     - sys_dict_type
-    - sys_config
+    - sys_configdef
     - sys_auth_user
     - sys_auth_config
     - sys_micro_app

@@ -73,7 +73,7 @@
 
     <select id="checkDeptExistUser" parameterType="Long" resultType="int">
         select count(1)
-        from sys_user
+        from sys_userdef
         where dept_id = #{deptId}
           and del_flag = '0'
     </select>
