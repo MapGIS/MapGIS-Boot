@@ -56,11 +56,17 @@ const user = {
         getInfo(state.token)
           .then(res => {
             const user = res.user
-            let avatarUrl = window._CONFIG['domainURL'] + user.avatar
-            if (user.avatar.startsWith('http') || user.avatar.startsWith('https')) {
-              avatarUrl = user.avatar
+            let avatarUrl
+            let avatar
+            if (user.avatar && user.avatar !== '') {
+              avatarUrl = window._CONFIG['domainURL'] + user.avatar
+              if (user.avatar.startsWith('http') || user.avatar.startsWith('https')) {
+                avatarUrl = user.avatar
+              }
+              avatar = avatarUrl
+            } else {
+              avatar = require('@/assets/images/user.svg')
             }
-            const avatar = user.avatar === '' ? require('@/assets/images/user.svg') : avatarUrl
             if (res.roles && res.roles.length > 0) {
               // 验证返回的roles是否是一个非空数组
               commit('SET_ROLES', res.roles)
