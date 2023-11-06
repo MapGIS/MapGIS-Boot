@@ -104,7 +104,7 @@
 
         <!-- 接口文档 UI：knife4j【网关专属】 -->
         <dependency>
-            <groupId>com.github.xiaoymin</groupId> <!-- 接口文档 -->
+            <groupId>com.github.xiaoymin</groupId>
             <artifactId>knife4j-gateway-spring-boot-starter</artifactId>
         </dependency>
 
