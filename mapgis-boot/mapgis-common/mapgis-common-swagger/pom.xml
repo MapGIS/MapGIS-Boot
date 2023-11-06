@@ -29,6 +29,12 @@
             <artifactId>springdoc-openapi-ui</artifactId>
         </dependency>
 
+        <!-- knife4j openapi3 接口文档 -->
+        <dependency>
+            <groupId>com.github.xiaoymin</groupId>
+            <artifactId>knife4j-openapi3-spring-boot-starter</artifactId>
+        </dependency>
+
         <!-- 生成config元数据，仅编译时需要 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

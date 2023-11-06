@@ -66,6 +66,7 @@
         <kryo-serializers.version>0.42</kryo-serializers.version>
         <kryo.version>4.0.2</kryo.version>
         <guava.version>30.0-jre</guava.version>
+        <knife4j.version>4.3.0</knife4j.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -293,6 +294,20 @@
                 <groupId>com.google.guava</groupId>
                 <artifactId>guava</artifactId>
                 <version>${guava.version}</version>
+            </dependency>
+
+            <!-- knife4j openapi3 接口文档 -->
+            <dependency>
+                <groupId>com.github.xiaoymin</groupId>
+                <artifactId>knife4j-openapi3-spring-boot-starter</artifactId>
+                <version>${knife4j.version}</version>
+            </dependency>
+
+            <!-- 接口文档 UI：knife4j【网关专属】 -->
+            <dependency>
+                <groupId>com.github.xiaoymin</groupId>
+                <artifactId>knife4j-gateway-spring-boot-starter</artifactId>
+                <version>${knife4j.version}</version>
             </dependency>
 
             <!-- 核心模块 -->

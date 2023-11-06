@@ -43,6 +43,12 @@
             <artifactId>springdoc-openapi-ui</artifactId>
         </dependency>
 
+        <!-- knife4j openapi3 接口文档 -->
+        <dependency>
+            <groupId>com.github.xiaoymin</groupId>
+            <artifactId>knife4j-openapi3-spring-boot-starter</artifactId>
+        </dependency>
+
         <!-- 支持windows上的控制台彩色打印，需要添加-DCONSOLE_WITH_JANSI=true -Dspring.output.ansi.enabled=ALWAYS-->
         <dependency>
             <groupId>org.fusesource.jansi</groupId>

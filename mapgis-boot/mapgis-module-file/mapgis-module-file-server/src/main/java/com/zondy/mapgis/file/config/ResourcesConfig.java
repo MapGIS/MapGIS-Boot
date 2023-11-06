@@ -25,6 +25,8 @@ public class ResourcesConfig implements WebMvcConfigurer {
         /** 本地文件上传路径 */
         registry.addResourceHandler(fileProperties.getPrefix() + "/**")
                 .addResourceLocations("file:" + fileProperties.getFullPath() + File.separator);
+        /** Knife4j */
+        registry.addResourceHandler("doc.html").addResourceLocations("classpath:/META-INF/resources/");
     }
 
     /**

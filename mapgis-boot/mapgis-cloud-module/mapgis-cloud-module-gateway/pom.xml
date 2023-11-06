@@ -102,6 +102,12 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- 接口文档 UI：knife4j【网关专属】 -->
+        <dependency>
+            <groupId>com.github.xiaoymin</groupId> <!-- 接口文档 -->
+            <artifactId>knife4j-gateway-spring-boot-starter</artifactId>
+        </dependency>
+
         <!-- MapGIS Common Cloud Cache -->
         <dependency>
             <groupId>com.zondy.mapgis</groupId>
