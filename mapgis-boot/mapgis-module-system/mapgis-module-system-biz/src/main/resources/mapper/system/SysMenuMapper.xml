@@ -67,7 +67,7 @@
                 AND status = #{status}
             </if>
         </where>
-        order by parent_id, order_num
+        order by parent_id, order_num, create_time
     </select>
 
     <select id="selectMenuTreeAll" resultMap="SysMenuResult">
