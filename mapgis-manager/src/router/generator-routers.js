@@ -1,6 +1,6 @@
 // eslint-disable-next-line
 import { getRouters } from '@/api/menu'
-import { staticMenuRouterMap, otherRouterMap } from '@/config/router.config'
+import { staticMenuRouterMap, otherRouterMap, otherInsertToParentRouterMap } from '@/config/router.config'
 import allIcon from '@/core/icons'
 import { validURL } from '@/utils/validate'
 import { UserLayout, BlankLayout, PageView } from '@/layouts'
@@ -82,6 +82,18 @@ function generatorRouter(routerData) {
   // 这里需要套一个根级菜单
   rootRouter.children = routerData
   menuNav.push(rootRouter)
+
+  // 处理其他非菜单路由里面需要插入到父路由的项
+  const filterOtherRouterMapChildren = rootRouter.children[0].children
+  otherInsertToParentRouterMap.forEach(router => {
+    const clusterInfoRouterIndex = filterOtherRouterMapChildren.findIndex(item => {
+      return item.path === router.path
+    })
+    if (clusterInfoRouterIndex >= 0) {
+      Object.assign(router, filterOtherRouterMapChildren[clusterInfoRouterIndex])
+      filterOtherRouterMapChildren.splice(clusterInfoRouterIndex, 1)
+    }
+  })
   const routers = generator(menuNav)
   routers.push(notFoundRouter)
   return routers
@@ -183,6 +195,21 @@ export const generator = (routerMap, parent) => {
     if (currentRouter.path && !validURL(currentRouter.path)) {
       currentRouter.path = currentRouter.path.replace('//', '/')
     }
+    // 查看是否有其他路由要动态插入到本路由中
+    otherInsertToParentRouterMap.forEach(insertToRouter => {
+      if (insertToRouter.parentPath === currentRouter.path) {
+        if (!item.children) {
+          item.children = []
+        }
+        item.children.push(insertToRouter)
+        if (insertToRouter.hideChildrenInParentMenu) {
+          currentRouter.hideChildrenInMenu = true
+        }
+        if (insertToRouter.parentRedirectToThis) {
+          currentRouter.redirect = insertToRouter.path
+        }
+      }
+    })
     // 是否设置了隐藏子菜单
     if (hideChildren) {
       currentRouter.hideChildrenInMenu = true

@@ -116,3 +116,15 @@ export const constantRouterMap = [
     component: () => import(/* webpackChunkName: "fail" */ '@/views/exception/403')
   }
 ]
+
+/**
+ * 其他路由里面需要插入到父路由的路由表，可用于修改通过菜单管理配置的菜单的信息
+ *
+ * Note: 路由配置项
+ *
+ * path:                            // 需要跟otherRouterMap里面的保持一致，会从otherRouterMap里面移除并将信息附加到本配置中
+ * parentPath:                      // 需要插入到的父路由的完整路径(/开头)
+ * parentRedirectToThis: true       // 父路由是否重定向到本路由，如果为true，则重定向
+ * hideChildrenInParentMenu: true   // 是否隐藏父菜单中所有子菜单，为true，则父菜单会以菜单项的形式存在，而不是菜单组
+ */
+export const otherInsertToParentRouterMap = []
