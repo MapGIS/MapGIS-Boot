@@ -6,6 +6,9 @@
     <div style="float: right">
       <slot></slot>
     </div>
+    <div style="display: flex; justify-content: center; align-items: center">
+      <slot name="center"></slot>
+    </div>
   </div>
 </template>
 
