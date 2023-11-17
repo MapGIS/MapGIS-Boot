@@ -35,11 +35,22 @@ export default {
     extra: {
       type: [String, Object],
       default: ''
+    },
+    layout: {
+      type: String,
+      default: 'sidemenu'
     }
   },
   computed: {
     barWidth() {
-      return this.isMobile ? undefined : `calc(100% - ${this.collapsed ? 48 : this.siderWidth || 256}px)`
+      if (this.isMobile) return undefined
+      else {
+        if (this.layout === 'sidemenu') {
+          return `calc(100% - ${this.collapsed ? 48 : this.siderWidth || 240}px)`
+        } else {
+          return '100%'
+        }
+      }
     }
   }
 }
