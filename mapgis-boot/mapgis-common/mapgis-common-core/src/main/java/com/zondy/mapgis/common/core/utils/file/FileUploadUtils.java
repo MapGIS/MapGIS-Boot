@@ -23,9 +23,9 @@ import java.util.Objects;
  */
 public class FileUploadUtils {
     /**
-     * 默认大小 50M
+     * 默认大小 200M
      */
-    public static final long DEFAULT_MAX_SIZE = 50 * 1024 * 1024;
+    public static final long DEFAULT_MAX_SIZE = 200 * 1024 * 1024;
 
     /**
      * 默认的文件名最大长度 100

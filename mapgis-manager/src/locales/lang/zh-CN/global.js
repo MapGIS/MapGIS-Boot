@@ -35,6 +35,7 @@ export default {
   'please.prefix.select': '请输入{content}',
   'confirm.selected.data.delete': '确认删除所选中数据?',
   'delete.success': '删除成功',
+  'delete.failed': '删除失败',
   'currently.selected.number': '当前选中编号为',
   'is.data': '的数据',
   'confirm.export': '是否确认导出?',

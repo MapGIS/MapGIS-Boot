@@ -35,6 +35,7 @@ export default {
   'please.prefix.select': 'Please Select {content}',
   'confirm.selected.data.delete': 'Are you sure to delete the selected data?',
   'delete.success': 'Delete Success',
+  'delete.failed': 'Delete Failed',
   'currently.selected.number': 'The currently selected number is ',
   'is.data': '',
   'confirm.export': 'Are you sure to export?',
