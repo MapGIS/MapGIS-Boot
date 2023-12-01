@@ -14,6 +14,14 @@
       @select="handleNodeClick"
       @expand="onExpand"
     >
+      <template slot="title" slot-scope="{ label }">
+        <span v-if="label.indexOf(searchValue) > -1">
+          {{ label.substr(0, label.indexOf(searchValue)) }}
+          <span style="color: red">{{ searchValue }}</span>
+          {{ label.substr(label.indexOf(searchValue) + searchValue.length) }}
+        </span>
+        <span v-else>{{ label }}</span>
+      </template>
     </a-tree>
   </div>
 </template>
