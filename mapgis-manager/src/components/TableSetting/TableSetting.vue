@@ -103,13 +103,17 @@ export default {
           {column.title}
         </ellipsis>
       )
-      column.width2 = column.width
+      if (column.width !== 0) {
+        column.width2 = column.width
+      }
       column.ellipsis2 = column.ellipsis
       if (column.visible === undefined || column.visible) {
         this.checkedKeys.push(column.dataIndex)
+        this.$set(column, 'visible', true)
       } else {
         this.$set(column, 'width', 0)
         this.$set(column, 'ellipsis', true)
+        this.$set(column, 'visible', false)
       }
       column.switcherIcon = <a-icon type="pic-left" />
     })
@@ -127,11 +131,13 @@ export default {
           if (checked.indexOf(column.dataIndex) > -1) {
             this.$set(column, 'width', column.width2)
             this.$set(column, 'ellipsis', column.ellipsis2)
+            this.$set(column, 'visible', true)
           }
         } else if (canceled.length > 0) {
           if (canceled.indexOf(column.dataIndex) > -1) {
             this.$set(column, 'width', 0)
             this.$set(column, 'ellipsis', true)
+            this.$set(column, 'visible', false)
           }
         }
       })
