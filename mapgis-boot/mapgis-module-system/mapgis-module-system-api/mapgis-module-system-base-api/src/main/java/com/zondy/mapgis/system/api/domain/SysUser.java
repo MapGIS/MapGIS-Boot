@@ -1,5 +1,6 @@
 package com.zondy.mapgis.system.api.domain;
 
+import cn.hutool.core.collection.CollUtil;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.zondy.mapgis.common.core.annotation.Excel;
 import com.zondy.mapgis.common.core.annotation.Excel.ColumnType;
@@ -187,17 +188,18 @@ public class SysUser extends TenantEntity {
         return roles != null && roles.stream().anyMatch(r -> r.isAdmin());
     }
 
+    /**
+     * 用户是否具有系统管理员角色，考虑了用户组间接关联角色
+     *
+     * @param userId 用户id
+     * @return 是否管理员
+     */
     public static boolean isAdmin(Long userId) {
         ISysRoleService roleService = SpringUtils.getBean(ISysRoleService.class);
-
-        if (StringUtils.isNotNull(roleService)) {
-            List<Long> roleIds = roleService.selectRoleListByUserId(userId);
-
-            if (StringUtils.isNotNull(roleIds)) {
-                return roleIds.stream().anyMatch(id -> SysRole.isAdmin(id));
-            }
+        List<Long> roleIds = roleService.selectRoleListByUserId(userId);
+        if (CollUtil.isNotEmpty(roleIds)) {
+            return roleIds.stream().anyMatch(id -> SysRole.isAdmin(id));
         }
-
-        return userId != null && 1L == userId;
+        return false;
     }
 }

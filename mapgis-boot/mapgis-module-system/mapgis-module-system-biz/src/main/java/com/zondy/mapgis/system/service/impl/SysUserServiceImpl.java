@@ -133,7 +133,12 @@ public class SysUserServiceImpl implements ISysUserService {
      */
     @Override
     public String selectUserRoleGroup(String userName) {
-        List<SysRole> list = roleMapper.selectRolesByUserName(userName);
+        SysUser sysUser = userMapper.selectUserByUserName(userName);
+        if (sysUser == null) {
+            return StringUtils.EMPTY;
+        }
+        List<Long> roles = roleMapper.selectRoleListByUserId(sysUser.getUserId());
+        List<SysRole> list = roleMapper.selectRolesByIds(roles.toArray(new Long[0]));
         if (CollectionUtils.isEmpty(list)) {
             return StringUtils.EMPTY;
         }
