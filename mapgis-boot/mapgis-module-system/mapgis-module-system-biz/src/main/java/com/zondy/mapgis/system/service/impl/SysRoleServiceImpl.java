@@ -63,11 +63,11 @@ public class SysRoleServiceImpl implements ISysRoleService {
      */
     @Override
     public List<SysRole> selectRolesByUserId(Long userId) {
-        List<Long> userRoles = roleMapper.selectRoleListByUserId(userId);
+        List<SysRole> userRoles = roleMapper.selectRolePermissionByUserId(userId);
         List<SysRole> roles = selectRoleAll();
         for (SysRole role : roles) {
-            for (Long userRole : userRoles) {
-                if (role.getRoleId().longValue() == userRole.longValue()) {
+            for (SysRole userRole : userRoles) {
+                if (role.getRoleId().longValue() == userRole.getRoleId().longValue()) {
                     role.setFlag(true);
                     break;
                 }
@@ -84,8 +84,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
      */
     @Override
     public Set<String> selectRolePermissionByUserId(Long userId) {
-        List<Long> userRoles = roleMapper.selectRoleListByUserId(userId);
-        List<SysRole> perms = roleMapper.selectRolesByIds(userRoles.toArray(new Long[0]));
+        List<SysRole> perms = roleMapper.selectRolePermissionByUserId(userId);
         Set<String> permsSet = new HashSet<>();
         for (SysRole perm : perms) {
             if (StringUtils.isNotNull(perm)) {

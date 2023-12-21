@@ -2,7 +2,6 @@ package com.zondy.mapgis.system.mapper;
 
 import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.zondy.mapgis.system.api.domain.SysRole;
-import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -22,12 +21,13 @@ public interface SysRoleMapper {
     public List<SysRole> selectRoleList(SysRole role);
 
     /**
-     * 根据角色id获取角色列表
+     * 根据用户ID查询角色
      *
-     * @param roleIds 角色id
+     * @param userId 用户ID
      * @return 角色列表
      */
-    List<SysRole> selectRolesByIds(@Param("roleIds") Long[] roleIds);
+    @InterceptorIgnore(tenantLine = "1")
+    public List<SysRole> selectRolePermissionByUserId(Long userId);
 
     /**
      * 查询所有角色
@@ -51,6 +51,14 @@ public interface SysRoleMapper {
      * @return 角色对象信息
      */
     public SysRole selectRoleById(Long roleId);
+
+    /**
+     * 根据用户ID查询角色
+     *
+     * @param userName 用户名
+     * @return 角色列表
+     */
+    public List<SysRole> selectRolesByUserName(String userName);
 
     /**
      * 校验角色名称是否唯一
