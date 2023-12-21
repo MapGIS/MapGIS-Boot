@@ -87,8 +87,8 @@
 
     <select id="selectChildrenDeptById" parameterType="Long" resultMap="SysDeptResult">
         <bind name="deptId_like" value="'%,' + deptId + ',%'"/>
-        <bind name="deptId_like_right" value="'%' + deptId + ',%'"/>
-        <bind name="deptId_like_left" value="'%,' + deptId + '%'"/>
+        <bind name="deptId_like_right" value="deptId + ',%'"/>
+        <bind name="deptId_like_left" value="'%,' + deptId"/>
         select * from sys_dept WHERE ancestors like #{deptId_like} OR ancestors like #{deptId_like_right} OR ancestors
         like #{deptId_like_left}
     </select>
