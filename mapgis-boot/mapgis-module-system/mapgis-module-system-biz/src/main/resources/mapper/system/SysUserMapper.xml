@@ -75,6 +75,8 @@
     <resultMap id="UserGroupResult" type="SysUserGroup">
         <id property="userGroupId" column="user_group_id"/>
         <result property="userGroupName" column="user_group_name"/>
+        <collection property="roles" column="user_group_id" javaType="java.util.List"
+                    select="com.zondy.mapgis.system.mapper.SysRoleMapper.selectRoleListByUserGroupId"/>
     </resultMap>
 
     <sql id="selectUserVo">

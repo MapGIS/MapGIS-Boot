@@ -9,7 +9,7 @@ import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.utils.spring.SpringUtils;
 import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import com.zondy.mapgis.common.core.xss.Xss;
-import com.zondy.mapgis.system.api.service.ISysRoleService;
+import com.zondy.mapgis.system.api.service.ISysUserService;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -184,20 +184,29 @@ public class SysUser extends TenantEntity {
     @JsonIgnore
     @Schema(description = "是否管理员")
     public boolean isAdmin() {
-        return roles != null && roles.stream().anyMatch(r -> r.isAdmin());
+        return (roles != null && roles.stream().anyMatch(r -> r.isAdmin())) ||
+                (userGroups != null && userGroups.stream().anyMatch(ug -> ug.getRoles() != null
+                        && ug.getRoles().stream().anyMatch(r -> r.isAdmin())));
     }
 
     public static boolean isAdmin(Long userId) {
-        ISysRoleService roleService = SpringUtils.getBean(ISysRoleService.class);
+        if (userId == null) {
+            return false;
+        }
 
-        if (StringUtils.isNotNull(roleService)) {
-            List<Long> roleIds = roleService.selectRoleListByUserId(userId);
+        if (1L == userId) {
+            return true;
+        }
 
-            if (StringUtils.isNotNull(roleIds)) {
-                return roleIds.stream().anyMatch(id -> SysRole.isAdmin(id));
+        ISysUserService userService = SpringUtils.getBean(ISysUserService.class);
+
+        if (StringUtils.isNotNull(userService)) {
+            SysUser user = userService.selectUserById(userId);
+            if (StringUtils.isNotNull(user)) {
+                return user.isAdmin();
             }
         }
 
-        return userId != null && 1L == userId;
+        return false;
     }
 }
