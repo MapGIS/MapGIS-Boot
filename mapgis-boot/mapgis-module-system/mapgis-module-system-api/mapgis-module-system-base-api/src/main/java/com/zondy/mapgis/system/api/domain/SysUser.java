@@ -1,6 +1,8 @@
 package com.zondy.mapgis.system.api.domain;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.zondy.mapgis.common.core.annotation.Excel;
 import com.zondy.mapgis.common.core.annotation.Excel.ColumnType;
 import com.zondy.mapgis.common.core.annotation.Excel.Type;
@@ -123,6 +125,7 @@ public class SysUser extends TenantEntity {
      */
     @Schema(description = "最后登录IP")
     @Excel(name = "最后登录IP", type = Type.EXPORT)
+    @JsonProperty("loginAddress")
     private String loginIp;
 
     /**

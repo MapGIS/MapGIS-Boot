@@ -15,6 +15,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;
@@ -78,7 +79,7 @@ public class SysUserGroupController extends BaseController {
     @RequiresPermissions("system:usergroup:add")
     @Log(title = "用户组", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody SysUserGroup sysUserGroup) {
+    public AjaxResult add(@Validated @RequestBody SysUserGroup sysUserGroup) {
         if (!sysUserGroupService.checkUserGroupNameUnique(sysUserGroup.getUserGroupName())) {
             return error("新增用户组'" + sysUserGroup.getUserGroupName() + "'失败，用户组名称已存在");
         }
@@ -94,7 +95,7 @@ public class SysUserGroupController extends BaseController {
     @RequiresPermissions("system:usergroup:edit")
     @Log(title = "用户组", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody SysUserGroup sysUserGroup) {
+    public AjaxResult edit(@Validated @RequestBody SysUserGroup sysUserGroup) {
         sysUserGroup.setUpdateBy(SecurityUtils.getUsername());
         return toAjax(sysUserGroupService.updateSysUserGroup(sysUserGroup));
     }

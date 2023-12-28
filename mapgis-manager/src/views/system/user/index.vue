@@ -321,7 +321,7 @@ export default {
         },
         {
           title: this.$t('security.user.last.login.address'),
-          dataIndex: 'loginIp',
+          dataIndex: 'loginAddress',
           align: 'center',
           visible: false
         },

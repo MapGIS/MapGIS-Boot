@@ -82,7 +82,7 @@ public class SysLoginfoController extends BaseController {
                               @RequestParam(name = "level", required = false, defaultValue = "ALL") String level,
                               @RequestParam(name = "beginTime", required = false) String beginTime,
                               @RequestParam(name = "endTime", required = false) String endTime,
-                              @RequestParam(name = "keyword", required = false) String keyword) {
+                              @RequestParam(name = "info", required = false) String keyword) {
         return success(systemLogService.getLogs(logId, position, count, level, beginTime, endTime, keyword));
     }
 

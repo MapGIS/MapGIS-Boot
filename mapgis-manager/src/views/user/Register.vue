@@ -182,7 +182,7 @@ export default {
     },
     requestFailed(err) {
       this.isRegisterError = true
-      this.registerErrorInfo = err
+      this.registerErrorInfo = err?.response?.data?.msg || err
       this.form.code = undefined
       if (this.loginConfig.captchaEnabled) {
         this.getCode()

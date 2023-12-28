@@ -179,6 +179,25 @@ public class ServletUtils {
     }
 
     /**
+     * 将Json字符串渲染到客户端
+     *
+     * @param response 渲染对象
+     * @param status   状态码
+     * @param string   待渲染的字符串
+     * @return null
+     */
+    public static void renderString(HttpServletResponse response, int status, String string) {
+        try {
+            response.setStatus(status);
+            response.setContentType("application/json");
+            response.setCharacterEncoding("utf-8");
+            response.getWriter().print(string);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
      * 将Json对象渲染到客户端
      *
      * @param response 渲染对象

@@ -8,7 +8,7 @@
             <a-col :md="8" :sm="24">
               <a-form-item :label="$t('keyword')">
                 <a-input
-                  v-model="queryParam.keyword"
+                  v-model="queryParam.info"
                   :placeholder="$t('please.prefix.input', { content: $t('keyword') })"
                   allow-clear
                 />
@@ -158,7 +158,7 @@ export default {
         logId: undefined,
         position: undefined,
         count: 100,
-        keyword: undefined,
+        info: undefined,
         level: undefined
       },
       columns: [
@@ -280,7 +280,7 @@ export default {
         logId: undefined,
         position: undefined,
         count: 100,
-        keyword: undefined,
+        info: undefined,
         level: undefined
       }
 

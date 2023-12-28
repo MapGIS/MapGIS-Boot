@@ -7,6 +7,11 @@ server:
   servlet:
     # 应用的访问路径
     context-path: /
+    session:
+      cookie:
+        name: SERVER_UID
+        http-only: true
+        same-site: strict
   error:
     include-binding-errors: always
     include-message: always
@@ -60,7 +65,7 @@ spring:
       fail_on_empty_beans: false
     deserialization:
       # 允许对象忽略json中不存在的属性
-      fail_on_unknown_properties: false
+      fail_on_unknown_properties: true
   # flyway配置
   flyway:
     enabled: false

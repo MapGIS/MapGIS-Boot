@@ -1,5 +1,7 @@
 package com.zondy.mapgis.common.security.handler;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
 import com.zondy.mapgis.common.core.constant.HttpStatus;
 import com.zondy.mapgis.common.core.exception.InnerAuthException;
 import com.zondy.mapgis.common.core.exception.ReadonlyModeException;
@@ -10,11 +12,13 @@ import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.web.domain.AjaxResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.BindException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingPathVariableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
@@ -65,6 +69,7 @@ public class GlobalExceptionHandler {
      * 请求方式不支持
      */
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    @ResponseStatus(org.springframework.http.HttpStatus.METHOD_NOT_ALLOWED)
     public AjaxResult handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException e,
                                                           HttpServletRequest request) {
         String requestURI = request.getRequestURI();
@@ -86,6 +91,7 @@ public class GlobalExceptionHandler {
      * 请求路径中缺少必需的路径变量
      */
     @ExceptionHandler(MissingPathVariableException.class)
+    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
     public AjaxResult handleMissingPathVariableException(MissingPathVariableException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.error("请求路径中缺少必需的路径变量'{}',发生系统异常.", requestURI, e);
@@ -96,6 +102,7 @@ public class GlobalExceptionHandler {
      * 请求参数类型不匹配
      */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
     public AjaxResult handleMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.error("请求参数类型不匹配'{}',发生系统异常.", requestURI, e);
@@ -126,6 +133,7 @@ public class GlobalExceptionHandler {
      * 自定义验证异常
      */
     @ExceptionHandler(BindException.class)
+    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
     public AjaxResult handleBindException(BindException e) {
         log.info("数据绑定异常:" + e.getMessage());
         String message = e.getAllErrors().get(0).getDefaultMessage();
@@ -136,6 +144,7 @@ public class GlobalExceptionHandler {
      * 自定义验证异常
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
     public Object handleMethodArgumentNotValidException(MethodArgumentNotValidException e) {
         log.info("参数无效异常:" + e.getMessage());
         String message = e.getBindingResult().getFieldError().getDefaultMessage();
@@ -156,5 +165,37 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ReadonlyModeException.class)
     public AjaxResult handleDemoModeException(ReadonlyModeException e) {
         return AjaxResult.error("只读模式，不允许操作");
+    }
+
+    /**
+     * JSON中不识别的属性异常
+     */
+    @ExceptionHandler(UnrecognizedPropertyException.class)
+    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+    public AjaxResult handleUnrecognizedPropertyException(UnrecognizedPropertyException e, HttpServletRequest request) {
+        String requestURI = request.getRequestURI();
+        log.error("请求参数中不识别的属性: {},发生系统异常.", e.getPropertyName());
+        return AjaxResult.error(String.format("请求参数中不识别的属性：'%s'", e.getPropertyName()));
+    }
+
+    /**
+     * JSON序列化异常
+     */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+    public AjaxResult handleHttpMessageNotReadableException(HttpMessageNotReadableException e, HttpServletRequest request) {
+        if (e.getCause() instanceof UnrecognizedPropertyException) {
+            return handleUnrecognizedPropertyException((UnrecognizedPropertyException) e.getCause(), request);
+        } else {
+            String message;
+            if (e.getCause() instanceof JsonProcessingException) {
+                JsonProcessingException jpe = (JsonProcessingException) e.getCause();
+                message = jpe.getOriginalMessage();
+            } else {
+                message = e.getMessage();
+            }
+            log.error("参数不匹配,JSON序列化异常: " + message);
+            return AjaxResult.error(message);
+        }
     }
 }

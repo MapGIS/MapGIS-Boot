@@ -1,5 +1,6 @@
 package com.zondy.mapgis.auth.api.domain.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.experimental.Accessors;
@@ -37,5 +38,11 @@ public class LoginBody {
      */
     @Schema(description = "唯一标识")
     private String uuid;
+
+    /**
+     * 是否记住密码
+     */
+    @JsonIgnore
+    private Boolean rememberMe;
 }
 
