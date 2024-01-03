@@ -8,6 +8,7 @@ import com.zondy.mapgis.common.core.exception.ReadonlyModeException;
 import com.zondy.mapgis.common.core.exception.ServiceException;
 import com.zondy.mapgis.common.core.exception.auth.NotPermissionException;
 import com.zondy.mapgis.common.core.exception.auth.NotRoleException;
+import com.zondy.mapgis.common.core.exception.user.UserException;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.web.domain.AjaxResult;
 import org.slf4j.Logger;
@@ -197,5 +198,16 @@ public class GlobalExceptionHandler {
             log.error("参数不匹配,JSON序列化异常: " + message);
             return AjaxResult.error(message);
         }
+    }
+
+    /**
+     * 拦截用户异常
+     */
+    @ExceptionHandler(UserException.class)
+    @ResponseStatus(org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR)
+    public AjaxResult handleUserException(UserException e, HttpServletRequest request) {
+        String requestURI = request.getRequestURI();
+        log.error("请求地址'{}',发生用户异常.", requestURI, e);
+        return AjaxResult.error(e.getMessage());
     }
 }
