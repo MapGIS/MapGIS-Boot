@@ -82,6 +82,7 @@ export default {
   'password.inconsistent': '两次输入的密码不一致',
   'password.length.limit': '请输入8-16位字符，至少包含数字、大写字母、小写字母和特殊字符中的三种类型',
   status: '状态',
+  menu: '菜单',
   'department.name': '部门名称',
   'menu.name': '菜单名称',
   dict: '字典',

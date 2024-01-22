@@ -84,6 +84,7 @@ export default {
   'password.length.limit':
     'Please enter 8-16 characters, including at least three types of numbers, uppercase letters, lowercase letters and special characters',
   status: 'Status',
+  menu: 'Menu',
   'department.name': 'Department Name',
   'menu.name': 'Menu Name',
   dict: 'Dictionary',
