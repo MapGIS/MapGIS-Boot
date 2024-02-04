@@ -59,7 +59,8 @@ export default {
     border-top: 1px solid #ccc;
     border-left: 1px solid #ccc;
   }
-  /deep/ table td, table th {
+  /deep/ table td,
+  table th {
     border-bottom: 1px solid #ccc;
     border-right: 1px solid #ccc;
     padding: 3px 5px;
@@ -95,7 +96,8 @@ export default {
   }
 
   /* ul ol 样式 */
-  /deep/ ul, ol {
+  /deep/ ul,
+  ol {
     margin: 10px 0 10px 20px;
   }
 }

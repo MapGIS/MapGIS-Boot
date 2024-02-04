@@ -66,7 +66,8 @@ export default {
     margin-right: 0;
     color: @text-color;
   }
-  /deep/ .ant-form-item-label, .ant-form-item-control {
+  /deep/ .ant-form-item-label,
+  .ant-form-item-control {
     padding: 0;
     line-height: 32px;
   }
@@ -101,13 +102,15 @@ export default {
   }
 
   &.antd-pro-components-standard-form-row-index-standardFormRowBlock {
-    /deep/ .ant-form-item, div.ant-form-item-control-wrapper {
+    /deep/ .ant-form-item,
+    div.ant-form-item-control-wrapper {
       display: block;
     }
   }
 
   &.antd-pro-components-standard-form-row-index-standardFormRowGrid {
-    /deep/ .ant-form-item, div.ant-form-item-control-wrapper {
+    /deep/ .ant-form-item,
+    div.ant-form-item-control-wrapper {
       display: block;
     }
     /deep/ .ant-form-item-label {

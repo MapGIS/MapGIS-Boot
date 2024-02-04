@@ -5,7 +5,7 @@ const AlertMixin = {
     Vue.mixin({
       methods: {
         $alert(message, duration = 2000) {
-          let Constructor= Vue.extend(Alert)
+          let Constructor = Vue.extend(Alert)
           let alert = new Constructor()
           alert.$slots.default = message
           alert.$props.alert = this.$page.alert
@@ -26,7 +26,7 @@ const AlertMixin = {
         },
         triggerRemoveAlert(height) {
           const event = new CustomEvent('alert_remove', {
-            detail: {height}
+            detail: { height }
           })
           window.dispatchEvent(event)
         }

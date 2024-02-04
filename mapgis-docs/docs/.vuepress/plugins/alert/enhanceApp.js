@@ -1,5 +1,5 @@
 import AlertMixin from './alertMixin'
 
-export default ({Vue}) => {
+export default ({ Vue }) => {
   Vue.use(AlertMixin)
 }
