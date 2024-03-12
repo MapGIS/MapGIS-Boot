@@ -51,7 +51,7 @@ VUE_APP_CONTEXT_PATH=/xxx/static/manager-apps/extension
 
 在集成到主应用之前，开发者可以通过命令`yarn serve`启动项目
 
-### 2.3 集中到主应用运行
+### 2.3 集成到主应用运行
 
 #### 2.3.1 新增微应用路由
 
@@ -104,7 +104,7 @@ VUE_APP_CONTEXT_PATH=/xxx/static/manager-apps/extension
 
 ### 3.3 微应用运行
 
-配置运行同[2.3](# 2.3 集中到主应用运行)，只需要在配置微应用路由的时候，修改微应用路由为`/xxx/static/manager-apps/extension/index.html`，如下：
+配置运行同[2.3](# 2.3 集成到主应用运行)，只需要在配置微应用路由的时候，修改微应用路由为`/xxx/static/manager-apps/extension/index.html`，如下：
 
 | 微应用名称 | 微应用入口                                    | 微应用路由              |
 | ---------- | --------------------------------------------- | ----------------------- |
