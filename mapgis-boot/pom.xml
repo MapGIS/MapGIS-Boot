@@ -21,6 +21,7 @@
         <module>mapgis-module-auth</module>
         <module>mapgis-module-job</module>
         <module>mapgis-module-gen</module>
+        <module>mapgis-api</module>
     </modules>
 
     <name>mapgis-boot</name>
@@ -67,6 +68,8 @@
         <kryo.version>4.0.2</kryo.version>
         <guava.version>30.0-jre</guava.version>
         <knife4j.version>4.3.0</knife4j.version>
+        <pf4j.version>3.6.0</pf4j.version>
+        <pf4j-spring.version>0.7.0</pf4j-spring.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -658,6 +661,35 @@
                 <groupId>com.zondy.mapgis</groupId>
                 <artifactId>mapgis-module-gen-biz</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+
+            <!-- MapGIS Api -->
+            <dependency>
+                <groupId>com.zondy.mapgis</groupId>
+                <artifactId>mapgis-api</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- pf4j -->
+            <dependency>
+                <groupId>org.pf4j</groupId>
+                <artifactId>pf4j</artifactId>
+                <version>${pf4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.pf4j</groupId>
+                <artifactId>pf4j-spring</artifactId>
+                <version>${pf4j-spring.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.slf4j</groupId>
+                        <artifactId>slf4j-log4j12</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>commons-lang</groupId>
+                        <artifactId>commons-lang</artifactId>
+                    </exclusion>
+                </exclusions>
             </dependency>
         </dependencies>
     </dependencyManagement>
