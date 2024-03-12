@@ -405,18 +405,18 @@ mapgis-boot-extension
 ├── mapgis-plugins                                # 插件目录，设置-Dpf4j.pluginsDir参数指向的目录
 │   ├── demo-plugin                               # 单体示例插件
 │       ├── target                            
-│           ├── demo-plugin-plugin.jar            # xxx-plugin.jar为插件模块
+│           ├── demo-plugin-plugin.jar            # xyz-plugin.jar为插件模块
 │   ├── demo-whth-deps-plugin                     # 单体带本地依赖的示例插件，依赖为demo-plugin-lib
 │       ├── target                            
-│           ├── demo-whth-deps-plugin-plugin.jar  # xxx-plugin.jar为插件模块
-│           ├── demo-whth-deps-plugin-plugin.zip  # xxx-plugin.zip为zip格式的插件模块
+│           ├── demo-whth-deps-plugin-plugin.jar  # xyz-plugin.jar为插件模块
+│           ├── demo-whth-deps-plugin-plugin.zip  # xyz-plugin.zip为zip格式的插件模块
 ├── mapgis-plugins-deps                           # 插件依赖项
 │   ├── demo-plugin-lib                           # demo-whth-deps-plugin插件的依赖
 │       ├── target                            
 │           ├── demo-plugin-lib-x.x.x.x.jar       # 插件依赖jar
 ```
 
-插件target目录下的xxx-plugin.jar或xxx-plugin.zip才是真正可以部署的插件模块，将其放到框架生成的产品包下的的plugins目录内即可
+插件target目录下的xyz-plugin.jar或xyz-plugin.zip才是真正可以部署的插件模块，将其放到框架生成的产品包下的的plugins目录内即可
 
 ```text
 ├── bin                                           # 可执行脚本
