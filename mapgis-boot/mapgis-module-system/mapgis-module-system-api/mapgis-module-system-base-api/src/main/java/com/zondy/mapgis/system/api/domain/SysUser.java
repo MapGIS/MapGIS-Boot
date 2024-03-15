@@ -21,8 +21,10 @@ import lombok.experimental.Accessors;
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 用户对象 sys_user
@@ -190,6 +192,31 @@ public class SysUser extends TenantEntity {
         return (roles != null && roles.stream().anyMatch(r -> r.isAdmin())) ||
                 (userGroups != null && userGroups.stream().anyMatch(ug -> ug.getRoles() != null
                         && ug.getRoles().stream().anyMatch(r -> r.isAdmin())));
+    }
+
+    /**
+     * 获取用户的全部角色，包括直接关联的角色、用户组间接关联的角色
+     *
+     * @return 角色列表
+     */
+    @JsonIgnore
+    public List<SysRole> getAllRoles() {
+        List<SysRole> roleList = new ArrayList<>();
+        if (roles != null) {
+            roleList.addAll(roles);
+            List<Long> roleIdList = roles.stream().map(SysRole::getRoleId).collect(Collectors.toList());
+            userGroups.forEach(userGroup ->
+                    userGroup.getRoles().forEach(role -> {
+                        if (roleIdList.stream().noneMatch(id ->
+                                id.equals(role.getRoleId())
+                        )) {
+                            roleList.add(role);
+                            roleIdList.add(roleId);
+                        }
+                    })
+            );
+        }
+        return roleList;
     }
 
     public static boolean isAdmin(Long userId) {
