@@ -1,6 +1,5 @@
 package com.zondy.mapgis.system.api.domain;
 
-import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.zondy.mapgis.common.core.annotation.Excel;
@@ -181,6 +180,11 @@ public class SysUser extends TenantEntity {
      */
     @Schema(description = "用户组")
     private Long[] userGroupIds;
+
+    /**
+     * 确认密码，用户新增用户自定义密码时
+     */
+    private String confirmPassword;
 
     public SysUser(Long userId) {
         this.userId = userId;
