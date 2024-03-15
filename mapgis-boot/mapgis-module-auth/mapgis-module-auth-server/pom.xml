@@ -94,6 +94,13 @@
             <groupId>com.zondy.mapgis</groupId>
             <artifactId>mapgis-common-webserver</artifactId>
         </dependency>
+
+        <!-- pf4j -->
+        <dependency>
+            <groupId>org.pf4j</groupId>
+            <artifactId>pf4j</artifactId>
+        </dependency>
+
     </dependencies>
 
     <build>
