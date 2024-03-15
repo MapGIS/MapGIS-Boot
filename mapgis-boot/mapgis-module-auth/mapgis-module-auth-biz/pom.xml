@@ -59,6 +59,20 @@
             <groupId>com.zondy.mapgis</groupId>
             <artifactId>mapgis-common-controllerprefix</artifactId>
         </dependency>
+
+        <!-- pf4j -->
+        <dependency>
+            <groupId>org.pf4j</groupId>
+            <artifactId>pf4j</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- mapgis api -->
+        <dependency>
+            <groupId>com.zondy.mapgis</groupId>
+            <artifactId>mapgis-api</artifactId>
+        </dependency>
+
     </dependencies>
 
     <profiles>

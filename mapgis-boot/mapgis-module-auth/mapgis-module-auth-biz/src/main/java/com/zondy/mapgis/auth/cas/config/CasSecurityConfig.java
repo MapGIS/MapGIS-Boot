@@ -142,6 +142,7 @@ public class CasSecurityConfig extends WebSecurityConfigurerAdapter {
                 .authorizeRequests()
                 // 对于登录login 注册register 验证码captchaImage 允许匿名访问
                 .antMatchers(strManagerPrefix + "/auth/login",
+                        strManagerPrefix + "/auth/customLogin",
                         strManagerPrefix + "/auth/register",
                         strManagerPrefix + "/auth/captchaImage",
                         strManagerPrefix + "/auth/isNeedCaptcha/**").permitAll()
