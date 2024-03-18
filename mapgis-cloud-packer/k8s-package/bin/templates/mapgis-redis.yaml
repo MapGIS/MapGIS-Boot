@@ -17,6 +17,7 @@ spec:
       labels:
         {{- include "mapgis.selectorLabels" . | nindent 8 }}-redis
     spec:
+      {{- include "mapgis.imagePullSecret" . | nindent 6 }}
       containers:
       - name: {{ include "mapgis.fullname" . }}-redis
         image: {{ include "mapgis.imageRegistry" . }}/{{ include "mapgis.imageRedis" . }}

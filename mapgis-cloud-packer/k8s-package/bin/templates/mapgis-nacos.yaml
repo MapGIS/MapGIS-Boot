@@ -17,6 +17,7 @@ spec:
       labels:
         {{- include "mapgis.selectorLabels" . | nindent 8 }}-nacos
     spec:
+      {{- include "mapgis.imagePullSecret" . | nindent 6 }}
       containers:
       - name: {{ include "mapgis.fullname" . }}-nacos
         image: {{ include "mapgis.imageRegistry" . }}/{{ include "mapgis.imageNacos" . }}
