@@ -40,6 +40,13 @@
           :disabled="updateDisable"
         >
           {{ $t('security.role.parent.child.linkage') }}
+          <a-tooltip>
+            <template slot="title">
+              {{ $t('security.role.tooltip.info1') }}<br />
+              {{ $t('security.role.tooltip.info2') }}
+            </template>
+            <a-icon type="question-circle-o" />
+          </a-tooltip>
         </a-checkbox>
         <a-tree
           v-model="deptCheckedKeys"
@@ -69,6 +76,7 @@
 <script>
 import { getRole, dataScope, deptTreeSelect } from '@/api/system/role'
 import { formMixin } from '@/store/form-mixin'
+import { treeFindParentIds } from '@/utils/common'
 
 export default {
   name: 'CreateDataScopeForm',
@@ -134,6 +142,9 @@ export default {
   computed: {
     updateDisable() {
       return this.form.isSys !== undefined && this.form.isSys === 1
+    },
+    parentChildrenUpdateDisable() {
+      return (this.form.isSys !== undefined && this.form.isSys === 1) || this.deptCheckedKeys.length > 0
     }
   },
   watch: {},
@@ -269,7 +280,14 @@ export default {
             this.deptCheckedKeys = res.checkedKeys
             // 过滤回显时的半选中node(父)
             if (this.form.deptCheckStrictly) {
-              this.selectNodefilter(this.deptOptions, [])
+              this.deptCheckedKeys.forEach(id => {
+                const parentIds = treeFindParentIds(this.deptOptions, id)
+                parentIds.forEach(nodeId => {
+                  if (!this.deptCheckedKeys.includes(nodeId) && !this.halfCheckedKeys.includes(nodeId)) {
+                    this.halfCheckedKeys.push(nodeId)
+                  }
+                })
+              })
             }
           })
         })

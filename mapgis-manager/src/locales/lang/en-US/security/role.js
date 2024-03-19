@@ -17,6 +17,8 @@ export default {
   'security.role.expand.collapse': 'Expand/Collapse',
   'security.role.select.all.none': 'Slect All/None',
   'security.role.parent.child.linkage': 'Parent-Child Linkage',
+  'security.role.tooltip.info1': 'Batch mode can only be switched when the checkbox is empty,',
+  'security.role.tooltip.info2': 'You can click "Select None" and switch again.',
   'security.role.all.data.permission': 'All Data Permission',
   'security.role.custom.data.permission': 'Custom Data Permission',
   'security.role.data.permission.of.department': 'Data Permission Of The Department',
