@@ -17,6 +17,8 @@ export default {
   'security.role.expand.collapse': '展开/折叠',
   'security.role.select.all.none': '全选/全不选',
   'security.role.parent.child.linkage': '父子联动',
+  'security.role.tooltip.info1': '当勾选项为空时方可切换模式，',
+  'security.role.tooltip.info2': '可以点击“全不选”后再次切换。',
   'security.role.all.data.permission': '全部数据权限',
   'security.role.custom.data.permission': '自定义数据权限',
   'security.role.data.permission.of.department': '本部门数据权限',

@@ -52,9 +52,16 @@
         <a-checkbox
           @change="handleCheckedTreeConnect($event)"
           :checked="form.menuCheckStrictly"
-          :disabled="updateDisable"
+          :disabled="parentChildrenUpdateDisable"
         >
           {{ $t('security.role.parent.child.linkage') }}
+          <a-tooltip>
+            <template slot="title">
+              {{ $t('security.role.tooltip.info1') }}<br />
+              {{ $t('security.role.tooltip.info2') }}
+            </template>
+            <a-icon type="question-circle-o" />
+          </a-tooltip>
         </a-checkbox>
         <a-tree
           v-model="menuCheckedKeys"
@@ -85,6 +92,7 @@
 import { getRole, addRole, updateRole } from '@/api/system/role'
 import { treeselect as menuTreeselect, roleMenuTreeselect } from '@/api/system/menu'
 import { formMixin } from '@/store/form-mixin'
+import { treeFindParentIds } from '@/utils/common'
 
 export default {
   name: 'CreateForm',
@@ -140,6 +148,9 @@ export default {
   computed: {
     updateDisable() {
       return this.form.isSys !== undefined && this.form.isSys === 1
+    },
+    parentChildrenUpdateDisable() {
+      return (this.form.isSys !== undefined && this.form.isSys === 1) || this.menuCheckedKeys.length > 0
     }
   },
   watch: {},
@@ -296,7 +307,14 @@ export default {
               this.menuCheckedKeys = res.checkedKeys
               // 过滤回显时的半选中node(父)
               if (this.form.menuCheckStrictly) {
-                this.selectNodefilter(this.menuOptions, [])
+                this.menuCheckedKeys.forEach(id => {
+                  const parentIds = treeFindParentIds(this.menuOptions, id)
+                  parentIds.forEach(nodeId => {
+                    if (!this.menuCheckedKeys.includes(nodeId) && !this.halfCheckedKeys.includes(nodeId)) {
+                      this.halfCheckedKeys.push(nodeId)
+                    }
+                  })
+                })
               }
             }
           })
