@@ -3,6 +3,7 @@ package com.zondy.mapgis.common.security.service;
 import com.zondy.mapgis.common.core.constant.Constants;
 import com.zondy.mapgis.common.core.enums.UserStatus;
 import com.zondy.mapgis.common.core.exception.ServiceException;
+import com.zondy.mapgis.common.core.exception.user.UserNotExistsException;
 import com.zondy.mapgis.common.core.utils.MessageUtils;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.system.api.domain.SysTenant;
@@ -44,7 +45,7 @@ public class UserDetailsService {
 
         if (StringUtils.isNull(loginUser) || StringUtils.isNull(loginUser.getUser())) {
             recordLogService.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.not.exists"));
-            throw new ServiceException("登录用户：" + username + " 不存在");
+            throw new UserNotExistsException();
         }
         SysUser user = loginUser.getUser();
         if (UserStatus.DELETED.getCode().equals(user.getDelFlag())) {
