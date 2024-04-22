@@ -87,6 +87,11 @@ public class SysTenant extends BaseEntity {
     @Schema(description = "删除标志（0代表存在 2代表删除）")
     private String delFlag;
 
+    /**
+     * 确认密码，租户新增租户管理员用户自定义密码时
+     */
+    private String confirmPassword;
+
     public SysTenant(Long tenantId) {
         this.tenantId = tenantId;
     }
