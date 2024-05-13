@@ -10,7 +10,11 @@
   >
     <a-form-model ref="form" :model="form" :rules="rules" v-bind="formLayout">
       <a-form-model-item :label="$t('role.name')" prop="roleName">
-        <a-input v-model="form.roleName" :placeholder="$t('please.input')" :disabled="updateDisable" />
+        <a-input
+          v-model="form.roleName"
+          :placeholder="$t('security.role.placeholder.role.name')"
+          :disabled="updateDisable"
+        />
       </a-form-model-item>
       <a-form-model-item prop="roleKey">
         <span slot="label">
@@ -22,7 +26,11 @@
             <a-icon type="question-circle-o" />
           </a-tooltip>
         </span>
-        <a-input v-model="form.roleKey" :placeholder="$t('please.input')" :disabled="updateDisable" />
+        <a-input
+          v-model="form.roleKey"
+          :placeholder="$t('security.role.placeholder.role.identification')"
+          :disabled="updateDisable"
+        />
       </a-form-model-item>
       <a-form-model-item :label="$t('order')" prop="roleSort">
         <a-input-number
@@ -36,7 +44,7 @@
       <a-form-model-item :label="$t('security.role.role.description')" prop="remark">
         <a-input
           v-model="form.remark"
-          :placeholder="$t('please.input')"
+          :placeholder="$t('security.role.placeholder.role.description')"
           type="textarea"
           allow-clear
           :disabled="updateDisable"

@@ -25,5 +25,8 @@ export default {
   'security.role.data.permission.of.department.and.below': '本部门及以下数据权限',
   'security.role.only.my.data.permission': '仅本人数据权限',
   'security.role.role.define.description': '控制器中定义的角色标识，如：{eg}',
-  'security.role.menu.permission': '菜单权限'
+  'security.role.menu.permission': '菜单权限',
+  'security.role.placeholder.role.name': '角色名称，例：普通用户或者第三方用户等',
+  'security.role.placeholder.role.identification': '角色唯一标识，不与其他角色重复，例：USER_MANAGER等',
+  'security.role.placeholder.role.description': '简短地介绍该角色的主要功能和目的'
 }

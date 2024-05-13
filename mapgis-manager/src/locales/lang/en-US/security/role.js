@@ -25,5 +25,8 @@ export default {
   'security.role.data.permission.of.department.and.below': 'Data Permission Of The Department And Below',
   'security.role.only.my.data.permission': 'Only My Data Permission',
   'security.role.role.define.description': 'Role Identification defined in the controller, eg: {eg}',
-  'security.role.menu.permission': 'Menu Permission'
+  'security.role.menu.permission': 'Menu Permission',
+  'security.role.placeholder.role.name': 'Role name, eg: regular user or third-party user, etc',
+  'security.role.placeholder.role.identification': 'Unique identifier of the role, eg: USER_MANAGER, etc',
+  'security.role.placeholder.role.description': 'Briefly introduce the main functions and objectives of the role'
 }
