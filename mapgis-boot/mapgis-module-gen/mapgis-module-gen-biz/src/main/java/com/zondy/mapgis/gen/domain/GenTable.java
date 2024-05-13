@@ -1,5 +1,6 @@
 package com.zondy.mapgis.gen.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.zondy.mapgis.common.core.constant.GenConstants;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.web.domain.TenantEntity;
@@ -149,6 +150,13 @@ public class GenTable extends TenantEntity {
      * 上级菜单名称字段
      */
     private String parentMenuName;
+
+    /**
+     * 以下参数只为填充
+     */
+    private boolean sub;
+    private boolean tree;
+    private boolean crud;
 
     public boolean isSub() {
         return isSub(this.tplCategory);

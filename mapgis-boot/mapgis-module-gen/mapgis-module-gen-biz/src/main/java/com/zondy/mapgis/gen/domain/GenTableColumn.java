@@ -1,5 +1,6 @@
 package com.zondy.mapgis.gen.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -112,6 +113,20 @@ public class GenTableColumn extends TenantEntity {
      * 排序
      */
     private Integer sort;
+
+    /**
+     * 以下参数只为填充
+     */
+    private boolean pk;
+    private boolean increment;
+    private boolean required;
+    private boolean insert;
+    private boolean edit;
+    private boolean list;
+    private boolean query;
+    private boolean superColumn;
+    private boolean usableColumn;
+    private String capJavaField;
 
     public String getCapJavaField() {
         return StringUtils.capitalize(javaField);
