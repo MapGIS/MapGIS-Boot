@@ -135,7 +135,8 @@ export default {
       mounting: state => state.microApps.mounting
     }),
     logoAndTitleImg() {
-      return `${process.env.BASE_URL}logo-title.svg`
+      // eslint-disable-next-line camelcase, no-undef
+      return `${__webpack_public_path__}logo-title.svg`
     }
   },
   watch: {

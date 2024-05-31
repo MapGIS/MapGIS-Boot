@@ -47,16 +47,19 @@ export default {
   },
   computed: {
     backgourndImageUrl() {
-      return `url('${process.env.BASE_URL}login-bg.png')`
+      // eslint-disable-next-line camelcase, no-undef
+      return `url('${__webpack_public_path__}login-bg.png')`
     },
     supportInternationalization() {
       return window._CONFIG['supportInternationalization '] === 'true'
     },
     logoImageUrl() {
-      return `${process.env.BASE_URL}logo.svg`
+      // eslint-disable-next-line camelcase, no-undef
+      return `${__webpack_public_path__}logo.svg`
     },
     titleImageUrl() {
-      return `${process.env.BASE_URL}title.svg`
+      // eslint-disable-next-line camelcase, no-undef
+      return `${__webpack_public_path__}title.svg`
     }
   },
   mounted() {

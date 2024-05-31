@@ -35,7 +35,8 @@ export default {
     await this.$store.dispatch('getBaseConfig')
     this.initialized = true
     if (this.baseConfig.header.defaultLogoAndTitle) {
-      setFavicon(`${process.env.BASE_URL}logo.svg`)
+      // eslint-disable-next-line camelcase, no-undef
+      setFavicon(`${__webpack_public_path__}logo.svg`)
     } else {
       setFavicon(this.baseConfig.header.logo)
     }
