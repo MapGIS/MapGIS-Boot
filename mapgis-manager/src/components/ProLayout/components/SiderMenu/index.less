@@ -14,6 +14,11 @@
     line-height: @nav-header-height;
     background: @layout-sider-background;
 
+    div {
+      display: flex;
+      align-items: center;
+    }
+
     svg,
     img,
     h1 {
@@ -36,6 +41,9 @@
         'Segoe UI Symbol';
       font-weight: 600;
       vertical-align: middle;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
   }
 

@@ -27,7 +27,9 @@
       </div>
       <div v-else>
         <img v-if="logo" :src="logo" class="logo" alt="logo" />
-        <h1>{{ title }}</h1>
+        <h1 :data-title="title" class="logo-title-ellipsis" @mouseenter="handleLogoTitleMouseenter($event)">
+          {{ title }}
+        </h1>
       </div>
     </template>
 
@@ -303,6 +305,14 @@ export default {
         case 'enableTenant':
           this.$store.commit(ENABLE_TENANT, value)
           break
+      }
+    },
+    handleLogoTitleMouseenter(event) {
+      const el = event.target
+      // 判断元素是否被省略
+      if (el.scrollWidth > el.offsetWidth) {
+        // 如果被省略，则设置title属性
+        el.title = el.getAttribute('data-title')
       }
     }
   }
