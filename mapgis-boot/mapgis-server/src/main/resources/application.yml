@@ -215,7 +215,7 @@ tenant:
 # 本地文件上传
 file:
   path: /upload
-  prefix: /file
+  prefix: /${mapgis.product.name}/file
 
 # FastDFS配置
 fdfs:
