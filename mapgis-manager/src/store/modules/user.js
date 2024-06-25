@@ -1,5 +1,5 @@
 import storage from 'store'
-import { login, getInfo, logout, thirdLogin, casLogin } from '@/api/login'
+import { login, getInfo, logout, thirdLogin, casLogin, customLogin } from '@/api/login'
 import { ACCESS_TOKEN } from '@/store/mutation-types'
 
 const user = {
@@ -78,6 +78,19 @@ const user = {
             commit('SET_AVATAR', avatar)
             commit('SET_TENANT', res.tenant)
             resolve(res)
+          })
+          .catch(error => {
+            reject(error)
+          })
+      })
+    },
+    customLogin({ commit }, queryParams) {
+      return new Promise((resolve, reject) => {
+        customLogin(queryParams)
+          .then(res => {
+            storage.set(ACCESS_TOKEN, res.token, 7 * 24 * 60 * 60 * 1000)
+            commit('SET_TOKEN', res.token)
+            resolve()
           })
           .catch(error => {
             reject(error)
