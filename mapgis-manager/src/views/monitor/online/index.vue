@@ -116,7 +116,7 @@ export default {
           align: 'center'
         },
         {
-          title: this.$t('login.name'),
+          title: this.$t('username'),
           dataIndex: 'userName',
           align: 'center'
         },

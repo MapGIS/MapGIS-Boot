@@ -30,8 +30,8 @@
             </a-col>
             <template v-if="advanced">
               <a-col :md="8" :sm="24">
-                <a-form-item :label="$t('login.name')">
-                  <a-input v-model="queryParam.loginName" style="width: 100%" allow-clear />
+                <a-form-item :label="$t('username')">
+                  <a-input v-model="queryParam.userName" style="width: 100%" allow-clear />
                 </a-form-item>
               </a-col>
               <a-col :md="8" :sm="24">
@@ -167,7 +167,8 @@ export default {
         {
           title: this.$t('username'),
           dataIndex: 'userName',
-          align: 'center'
+          align: 'center',
+          sorter: true
         },
         {
           title: this.$t('login.address'),

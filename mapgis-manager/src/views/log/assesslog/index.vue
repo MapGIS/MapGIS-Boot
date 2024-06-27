@@ -19,13 +19,24 @@
                 <a-range-picker
                   style="width: 100%"
                   v-model="daterangeAccessTime"
-                  valueFormat="YYYY-MM-DD"
-                  format="YYYY-MM-DD"
+                  valueFormat="YYYY-MM-DD HH:mm:ss"
+                  format="YYYY-MM-DD HH:mm:ss"
                   allow-clear
+                  :show-time="{ format: 'HH:mm:ss' }"
+                  :placeholder="[$t('start.time'), $t('end.time')]"
                 />
               </a-form-item>
             </a-col>
             <template v-if="advanced">
+              <a-col :md="8" :sm="24">
+                <a-form-item :label="$t('request.url')" prop="url">
+                  <a-input
+                    v-model="queryParam.url"
+                    :placeholder="$t('please.prefix.input', { content: $t('request.url') })"
+                    allow-clear
+                  />
+                </a-form-item>
+              </a-col>
               <a-col :md="8" :sm="24">
                 <a-form-item :label="$t('return.status.code')" prop="responseStatus">
                   <a-input
@@ -75,6 +86,7 @@
         :columns="columns"
         :data-source="list"
         :pagination="false"
+        @change="handleTableChange"
         :bordered="tableBordered"
       >
         <span slot="accessTime" slot-scope="text, record">
@@ -130,14 +142,16 @@ export default {
           scopedSlots: { customRender: 'accessTime' },
           ellipsis: true,
           width: '15%',
-          align: 'center'
+          align: 'center',
+          sorter: true
         },
         {
           title: this.$t('client.ip'),
           dataIndex: 'ipaddr',
           ellipsis: true,
           width: '12%',
-          align: 'center'
+          align: 'center',
+          sorter: true
         },
         {
           title: this.$t('request.url'),
@@ -163,7 +177,8 @@ export default {
           dataIndex: 'time',
           ellipsis: true,
           width: '8%',
-          align: 'center'
+          align: 'center',
+          sorter: true
         }
       ]
     }
@@ -179,6 +194,12 @@ export default {
       const totalText = this.$t('result.total')
       const itemsText = this.$t('result.items')
       return `${totalText} ${total} ${itemsText}`
+    },
+    handleTableChange(pagination, filters, sorter) {
+      const sort = this.tableSorter(sorter)
+      this.queryParam.orderByColumn = sort.orderByColumn
+      this.queryParam.isAsc = sort.isAsc
+      this.getList()
     },
     /** 查询Http访问日志列表 */
     getList() {
