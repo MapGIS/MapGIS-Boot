@@ -1,5 +1,4 @@
-package com.zondy.mapgis.config.plugins;
-
+package com.zondy.mapgis.common.plugin.loader;
 
 import com.zondy.mapgis.api.plugin.FrameworkContextCapable;
 import lombok.extern.slf4j.Slf4j;

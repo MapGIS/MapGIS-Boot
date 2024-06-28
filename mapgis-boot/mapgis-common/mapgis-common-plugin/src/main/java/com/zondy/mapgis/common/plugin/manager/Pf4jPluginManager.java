@@ -1,4 +1,4 @@
-package com.zondy.mapgis.config.plugins;
+package com.zondy.mapgis.common.plugin.manager;
 
 import org.pf4j.ExtensionFactory;
 import org.pf4j.spring.SingletonSpringExtensionFactory;

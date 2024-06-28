@@ -1245,7 +1245,7 @@ CREATE TABLE "public"."sys_oper_log"
     "oper_id"        int8 NOT NULL                                DEFAULT nextval('sys_oper_log_oper_id_seq'::regclass),
     "title"          varchar(50) COLLATE "pg_catalog"."default"   DEFAULT ''::character varying,
     "business_type"  int4                                         DEFAULT 0,
-    "method"         varchar(100) COLLATE "pg_catalog"."default"  DEFAULT ''::character varying,
+    "method"         varchar(200) COLLATE "pg_catalog"."default"  DEFAULT ''::character varying,
     "request_method" varchar(10) COLLATE "pg_catalog"."default"   DEFAULT ''::character varying,
     "operator_type"  int4                                         DEFAULT 0,
     "oper_name"      varchar(50) COLLATE "pg_catalog"."default"   DEFAULT ''::character varying,

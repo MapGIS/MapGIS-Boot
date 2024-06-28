@@ -20,8 +20,8 @@
     <dependencies>
         <!-- Mysql驱动包 -->
         <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
         </dependency>
 
         <!-- PostgreSQL驱动包 -->
@@ -103,6 +103,12 @@
             <artifactId>mapgis-common-webserver</artifactId>
         </dependency>
 
+        <!-- MapGIS Common Plugin -->
+        <dependency>
+            <groupId>com.zondy.mapgis</groupId>
+            <artifactId>mapgis-common-plugin</artifactId>
+        </dependency>
+
         <!-- 系统模块 -->
         <dependency>
             <groupId>com.zondy.mapgis</groupId>
@@ -165,18 +171,6 @@
         <dependency>
             <groupId>com.zondy.mapgis</groupId>
             <artifactId>mapgis-module-gen-biz</artifactId>
-        </dependency>
-
-        <!-- MapGIS Api -->
-        <dependency>
-            <groupId>com.zondy.mapgis</groupId>
-            <artifactId>mapgis-api</artifactId>
-        </dependency>
-
-        <!-- pf4j -->
-        <dependency>
-            <groupId>org.pf4j</groupId>
-            <artifactId>pf4j-spring</artifactId>
         </dependency>
     </dependencies>
 

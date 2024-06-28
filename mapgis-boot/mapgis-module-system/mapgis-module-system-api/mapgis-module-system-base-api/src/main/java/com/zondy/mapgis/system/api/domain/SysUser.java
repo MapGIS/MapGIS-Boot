@@ -43,7 +43,7 @@ public class SysUser extends TenantEntity {
      * 用户ID
      */
     @Schema(description = "用户ID")
-    @Excel(name = "用户序号", cellType = ColumnType.NUMERIC, prompt = "样例：1")
+    @Excel(name = "用户序号", type = Type.EXPORT, cellType = ColumnType.NUMERIC, prompt = "样例：1")
     private Long userId;
 
     /**
@@ -85,7 +85,7 @@ public class SysUser extends TenantEntity {
      * 手机号码
      */
     @Schema(description = "手机号码")
-    @Excel(name = "手机号码", prompt = "样例：+86 13800138000")
+    @Excel(name = "手机号码", cellType = ColumnType.TEXT, prompt = "样例：+86 13800138000")
     @Size(min = 0, max = 11, message = "手机号码长度不能超过11个字符")
     private String phonenumber;
 

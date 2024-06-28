@@ -95,12 +95,11 @@
             <artifactId>mapgis-common-webserver</artifactId>
         </dependency>
 
-        <!-- pf4j -->
+        <!-- MapGIS Common Plugin -->
         <dependency>
-            <groupId>org.pf4j</groupId>
-            <artifactId>pf4j</artifactId>
+            <groupId>com.zondy.mapgis</groupId>
+            <artifactId>mapgis-common-plugin</artifactId>
         </dependency>
-
     </dependencies>
 
     <build>

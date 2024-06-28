@@ -19,16 +19,17 @@ import org.springframework.boot.web.servlet.ServletListenerRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.cas.ServiceProperties;
 import org.springframework.security.cas.authentication.CasAuthenticationProvider;
 import org.springframework.security.cas.web.CasAuthenticationFilter;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
-import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
 
 /**
  * spring security cas默认配置
@@ -36,8 +37,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
  * @author xiongbo
  * @since 2022/6/9 16:18
  */
-@EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true)
-public class CasSecurityConfig extends WebSecurityConfigurerAdapter {
+@EnableMethodSecurity(prePostEnabled = true, securedEnabled = true)
+public class CasSecurityConfig {
     /**
      * 资源映射路径前缀
      */
@@ -99,14 +100,16 @@ public class CasSecurityConfig extends WebSecurityConfigurerAdapter {
     private SysServiceProxy sysServiceProxy;
 
     /**
-     * 解决 无法直接注入 AuthenticationManager
+     * 身份验证实现
      *
      * @throws Exception
      */
     @Bean
-    @Override
-    public AuthenticationManager authenticationManagerBean() throws Exception {
-        return super.authenticationManagerBean();
+    public AuthenticationManager authenticationManager() {
+        DaoAuthenticationProvider daoAuthenticationProvider = new DaoAuthenticationProvider();
+        daoAuthenticationProvider.setUserDetailsService(userDetailsService);
+        daoAuthenticationProvider.setPasswordEncoder(bCryptPasswordEncoder());
+        return new ProviderManager(daoAuthenticationProvider);
     }
 
     /**
@@ -124,61 +127,62 @@ public class CasSecurityConfig extends WebSecurityConfigurerAdapter {
      * rememberMe          |   允许通过remember-me登录的用户访问
      * authenticated       |   用户登录后可访问
      */
-    @Override
-    protected void configure(HttpSecurity httpSecurity) throws Exception {
+    @Bean
+    protected SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
         String strProductName = productConfig.getName();
         String strManagerPrefix = apiPathProperties.getManagerPrefix();
 
-        httpSecurity
+        return httpSecurity
                 // CSRF禁用，因为不使用session
-                .csrf().disable()
+                .csrf(csrf -> csrf.disable())
                 // 禁用HTTP响应标头
-                .headers().cacheControl().disable().and()
+                .headers((headersCustomizer) -> {
+                    headersCustomizer.cacheControl(cache -> cache.disable()).frameOptions(options -> options.sameOrigin());
+                })
                 // 认证失败处理类
-                .exceptionHandling().authenticationEntryPoint(unauthorizedHandler).and()
+                .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler))
                 // 基于token，所以不需要session
-                .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 // 过滤请求
-                .authorizeRequests()
-                // 对于登录login 注册register 验证码captchaImage 允许匿名访问
-                .antMatchers(strManagerPrefix + "/auth/login",
-                        strManagerPrefix + "/auth/customLogin",
-                        strManagerPrefix + "/auth/register",
-                        strManagerPrefix + "/auth/captchaImage",
-                        strManagerPrefix + "/auth/isNeedCaptcha/**").permitAll()
-                .antMatchers(strManagerPrefix + "/auth/thirdLogin/**").permitAll()
-                .antMatchers(strManagerPrefix + "/auth/casLogin/**").permitAll()
-                // 静态资源，可匿名访问
-                .antMatchers(
-                        HttpMethod.GET,
-                        "/",
-                        "/*.html",
-                        "/**/*.html",
-                        "/**/*.css",
-                        "/**/*.js",
-                        filePrefix + "/**",
-                        "/" + strProductName + "/static/**",
-                        "/" + strProductName + "/manager/**"
-                ).permitAll()
-                .antMatchers(
-                        "/swagger-ui.html",
-                        "/swagger-resources/**",
-                        "/webjars/**",
-                        "/**/api-docs/**",
-                        "/druid/**",
-                        strManagerPrefix + "/system/webConfig/**")
-                .permitAll()
-                // 除上面外的所有请求全部需要鉴权认证
-                .antMatchers(strManagerPrefix + "/**").authenticated()
-                .and()
-                .headers().frameOptions().disable();
-        // 添加Logout filter
-        httpSecurity.logout().logoutUrl(strManagerPrefix + "/auth/logout").logoutSuccessHandler(logoutSuccessHandler);
-        // 添加CAS 认证filter
-        httpSecurity.addFilter(casAuthenticationFilter());
-        // 添加JWT filter
-        httpSecurity.addFilterBefore(new JwtAuthenticationTokenFilter(tokenService), CasAuthenticationFilter.class);
-        httpSecurity.addFilterBefore(singleSignOutFilter(), CasAuthenticationFilter.class);
+                .authorizeHttpRequests((requests) -> {
+                    // 对于登录login 注册register 验证码captchaImage 允许匿名访问
+                    requests.antMatchers(strManagerPrefix + "/auth/login",
+                                    strManagerPrefix + "/auth/customLogin",
+                                    strManagerPrefix + "/auth/register",
+                                    strManagerPrefix + "/auth/captchaImage",
+                                    strManagerPrefix + "/auth/isNeedCaptcha/**").permitAll()
+                            .antMatchers(strManagerPrefix + "/auth/thirdLogin/**").permitAll()
+                            .antMatchers(strManagerPrefix + "/auth/casLogin/**").permitAll()
+                            // 静态资源，可匿名访问
+                            .antMatchers(
+                                    HttpMethod.GET,
+                                    "/",
+                                    "/*.html",
+                                    "/**/*.html",
+                                    "/**/*.css",
+                                    "/**/*.js",
+                                    filePrefix + "/**",
+                                    "/" + strProductName + "/static/**",
+                                    "/" + strProductName + "/manager/**"
+                            ).permitAll()
+                            .antMatchers(
+                                    "/swagger-ui.html",
+                                    "/swagger-resources/**",
+                                    "/webjars/**",
+                                    "/**/api-docs/**",
+                                    "/druid/**",
+                                    strManagerPrefix + "/system/webConfig/**")
+                            .permitAll()
+                            // 除上面外的所有请求全部需要鉴权认证
+                            .antMatchers(strManagerPrefix + "/**").authenticated();
+                })
+                // 添加Logout filter
+                .logout(logout -> logout.logoutUrl(strManagerPrefix + "/auth/logout").logoutSuccessHandler(logoutSuccessHandler))
+                // 添加CAS 认证filter
+                .addFilter(casAuthenticationFilter())
+                // 添加JWT filter
+                .addFilterBefore(new JwtAuthenticationTokenFilter(tokenService), CasAuthenticationFilter.class)
+                .addFilterBefore(singleSignOutFilter(), CasAuthenticationFilter.class).build();
     }
 
     /**
@@ -187,15 +191,6 @@ public class CasSecurityConfig extends WebSecurityConfigurerAdapter {
     @Bean
     public BCryptPasswordEncoder bCryptPasswordEncoder() {
         return new BCryptPasswordEncoder();
-    }
-
-    /**
-     * 身份认证接口
-     */
-    @Override
-    protected void configure(AuthenticationManagerBuilder auth) throws Exception {
-        auth.userDetailsService(userDetailsService).passwordEncoder(bCryptPasswordEncoder());
-        auth.authenticationProvider(casAuthenticationProvider());
     }
 
     /**

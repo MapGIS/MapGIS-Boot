@@ -9,7 +9,6 @@ import com.zondy.mapgis.common.core.constant.GenConstants;
 import com.zondy.mapgis.common.core.exception.ServiceException;
 import com.zondy.mapgis.common.core.utils.JsonUtils;
 import com.zondy.mapgis.common.core.utils.StringUtils;
-import com.zondy.mapgis.common.security.utils.SecurityUtils;
 import com.zondy.mapgis.gen.domain.GenTable;
 import com.zondy.mapgis.gen.domain.GenTableColumn;
 import com.zondy.mapgis.gen.mapper.GenTableColumnMapper;
@@ -146,14 +145,25 @@ public class GenTableServiceImpl implements IGenTableService {
     }
 
     /**
+     * 创建表
+     *
+     * @param sql 创建表语句
+     * @return 结果
+     */
+    @Override
+    public boolean createTable(String sql) {
+        return genTableMapper.createTable(sql) == 0;
+    }
+
+    /**
      * 导入表结构
      *
      * @param tableList 导入表列表
+     * @param operName  操作人员
      */
     @Override
     @Transactional
-    public void importGenTable(List<GenTable> tableList) {
-        String operName = SecurityUtils.getUsername();
+    public void importGenTable(List<GenTable> tableList, String operName) {
         try {
             for (GenTable table : tableList) {
                 String tableName = table.getTableName();

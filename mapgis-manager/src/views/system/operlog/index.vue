@@ -6,6 +6,15 @@
         <a-form layout="inline">
           <a-row :gutter="48">
             <a-col :md="8" :sm="24">
+              <a-form-item :label="$t('operation.address')">
+                <a-input
+                  v-model="queryParam.operIp"
+                  :placeholder="$t('please.prefix.input', { content: $t('operation.address') })"
+                  allow-clear
+                />
+              </a-form-item>
+            </a-col>
+            <a-col :md="8" :sm="24">
               <a-form-item :label="$t('log.operlog.system.module')">
                 <a-input
                   v-model="queryParam.title"
@@ -14,16 +23,16 @@
                 />
               </a-form-item>
             </a-col>
-            <a-col :md="8" :sm="24">
-              <a-form-item :label="$t('operation.user')">
-                <a-input
-                  v-model="queryParam.operName"
-                  :placeholder="$t('please.prefix.input', { content: $t('operation.user') })"
-                  allow-clear
-                />
-              </a-form-item>
-            </a-col>
             <template v-if="advanced">
+              <a-col :md="8" :sm="24">
+                <a-form-item :label="$t('operation.user')">
+                  <a-input
+                    v-model="queryParam.operName"
+                    :placeholder="$t('please.prefix.input', { content: $t('operation.user') })"
+                    allow-clear
+                  />
+                </a-form-item>
+              </a-col>
               <a-col :md="8" :sm="24">
                 <a-form-item :label="$t('type')">
                   <a-select

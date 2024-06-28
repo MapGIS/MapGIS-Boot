@@ -31,6 +31,8 @@
         <module>mapgis-common-resttemplate</module>
         <module>mapgis-common-webserver</module>
         <module>mapgis-common-json</module>
+        <module>mapgis-common-sensitive</module>
+        <module>mapgis-common-plugin</module>
     </modules>
 
     <artifactId>mapgis-common</artifactId>

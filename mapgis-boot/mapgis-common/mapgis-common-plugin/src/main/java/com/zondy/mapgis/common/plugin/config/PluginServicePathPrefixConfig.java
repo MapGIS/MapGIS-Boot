@@ -1,5 +1,4 @@
-package com.zondy.mapgis.config.plugins;
-
+package com.zondy.mapgis.common.plugin.config;
 
 import com.zondy.mapgis.api.plugin.ControllerExtension;
 import com.zondy.mapgis.common.core.config.properties.ApiPathProperties;

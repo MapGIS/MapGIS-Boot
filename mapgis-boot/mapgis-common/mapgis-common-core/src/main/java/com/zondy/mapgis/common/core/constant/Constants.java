@@ -1,5 +1,7 @@
 package com.zondy.mapgis.common.core.constant;
 
+import java.util.Locale;
+
 /**
  * 通用常量信息
  *
@@ -16,6 +18,11 @@ public class Constants {
      * GBK 字符集
      */
     public static final String GBK = "GBK";
+
+    /**
+     * 系统语言
+     */
+    public static final Locale DEFAULT_LOCALE = Locale.SIMPLIFIED_CHINESE;
 
     /**
      * www主域
@@ -91,7 +98,8 @@ public class Constants {
      * 定时任务违规的字符
      */
     public static final String[] JOB_ERROR_STR = {"java.net.URL", "javax.naming.InitialContext", "org.yaml.snakeyaml",
-            "org.springframework", "org.apache", "com.zondy.mapgis.common.core.utils.file", "com.zondy.mapgis.common.core.config"};
+            "org.springframework", "org.apache", "com.zondy.mapgis.common.core.utils.file", "com.zondy.mapgis.common.core.config",
+            "com.zondy.mapgis.gen"};
 
     /**
      * Redis通道名称

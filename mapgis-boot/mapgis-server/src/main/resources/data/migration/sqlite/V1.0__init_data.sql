@@ -750,7 +750,7 @@ CREATE TABLE "sys_oper_log"
     "oper_id"        integer NOT NULL PRIMARY KEY AUTOINCREMENT,
     "title"          text(50)   DEFAULT '',
     "business_type"  integer(2) DEFAULT 0,
-    "method"         text(100)  DEFAULT '',
+    "method"         text(200)  DEFAULT '',
     "request_method" text(10)   DEFAULT '',
     "operator_type"  integer(1) DEFAULT 0,
     "oper_name"      text(50)   DEFAULT '',

@@ -120,7 +120,7 @@
     <select id="selectDbTableList" parameterType="GenTable" resultMap="GenTableResult">
         select table_name, table_comment, create_time, update_time from information_schema.tables
         where table_schema = (select database())
-        AND table_name NOT LIKE 'qrtz_%' AND table_name NOT LIKE 'gen_%'
+        AND table_name NOT LIKE 'qrtz\_%' AND table_name NOT LIKE 'gen\_%'
         AND table_name NOT IN (select table_name from gen_table)
         <if test="tableName != null and tableName != ''">
             <bind name="table_name_like" value="'%' + tableName + '%'"/>
@@ -141,7 +141,7 @@
 
     <select id="selectDbTableList" parameterType="GenTable" resultMap="GenTableResult" databaseId="sqlite">
         select tbl_name AS table_name from sqlite_master
-        where tbl_name NOT LIKE 'qrtz_%' and tbl_name NOT LIKE 'gen_%' and tbl_name NOT LIKE 'flyway_%' and tbl_name != 'sqlite_sequence'
+        where tbl_name NOT LIKE 'qrtz\_%' and tbl_name NOT LIKE 'gen\_%' and tbl_name NOT LIKE 'flyway\_%' and tbl_name != 'sqlite_sequence'
         AND tbl_name NOT IN (select table_name from gen_table)
         <if test="tableName != null and tableName != ''">
             <bind name="table_name_like" value="'%' + tableName + '%'"/>
@@ -359,6 +359,10 @@
         </choose>
         )
     </insert>
+
+    <update id="createTable">
+        ${sql}
+    </update>
 
     <update id="updateGenTable" parameterType="GenTable">
         update gen_table

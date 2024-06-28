@@ -71,6 +71,7 @@
                 </choose>
             </if>
         </where>
+        order by create_time desc
     </select>
 
     <select id="selectJobLogAll" resultMap="SysJobLogResult">
