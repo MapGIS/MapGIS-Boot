@@ -35,11 +35,11 @@
         <include refid="selectSysTenantPackageVo"/>
         <where>
             del_flag = '0'
-            <if test="tenantPackageName != null  and tenantPackageName != ''">
+            <if test="tenantPackageName != null and tenantPackageName != ''">
                 <bind name="tenant_package_name_like" value="'%' + tenantPackageName + '%'"/>
                 and tenant_package_name like #{tenant_package_name_like}
             </if>
-            <if test="status != null  and status != ''">
+            <if test="status != null and status != ''">
                 and status = #{status}
             </if>
         </where>

@@ -44,11 +44,11 @@
     <select id="selectSysAuthConfigList" parameterType="SysAuthConfig" resultMap="SysAuthConfigResult">
         <include refid="selectSysAuthConfigVo"/>
         <where>
-            <if test="type != null  and type != ''">
+            <if test="type != null and type != ''">
                 <bind name="type_like" value="'%' + type + '%'"/>
                 and type like #{type_like}
             </if>
-            <if test="name != null  and name != ''">
+            <if test="name != null and name != ''">
                 <bind name="name_like" value="'%' + name + '%'"/>
                 and name like #{name_like}
             </if>

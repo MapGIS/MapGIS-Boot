@@ -30,15 +30,15 @@
     <select id="selectSysMicroAppList" parameterType="SysMicroApp" resultMap="SysMicroAppResult">
         <include refid="selectSysMicroAppVo"/>
         <where>
-            <if test="name != null  and name != ''">
+            <if test="name != null and name != ''">
                 <bind name="name_like" value="'%' + name + '%'"/>
                 and name like #{name_like}
             </if>
-            <if test="entry != null  and entry != ''">
+            <if test="entry != null and entry != ''">
                 <bind name="entry_like" value="'%' + entry + '%'"/>
                 and entry like #{entry_like}
             </if>
-            <if test="activeRule != null  and activeRule != ''">
+            <if test="activeRule != null and activeRule != ''">
                 <bind name="active_rule_like" value="'%' + activeRule + '%'"/>
                 and active_rule like #{active_rule_like}
             </if>

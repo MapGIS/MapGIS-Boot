@@ -39,11 +39,11 @@
         <include refid="selectSysTenantVo"/>
         <where>
             del_flag = '0'
-            <if test="tenantName != null  and tenantName != ''">
+            <if test="tenantName != null and tenantName != ''">
                 <bind name="tenant_name_like" value="'%' + tenantName + '%'"/>
                 and tenant_name like #{tenant_name_like}
             </if>
-            <if test="userName != null  and userName != ''">
+            <if test="userName != null and userName != ''">
                 <bind name="user_name_like" value="'%' + userName + '%'"/>
                 and user_name like #{user_name_like}
             </if>
@@ -73,7 +73,7 @@
                     </otherwise>
                 </choose>
             </if>
-            <if test="status != null  and status != ''">
+            <if test="status != null and status != ''">
                 and status = #{status}
             </if>
         </where>

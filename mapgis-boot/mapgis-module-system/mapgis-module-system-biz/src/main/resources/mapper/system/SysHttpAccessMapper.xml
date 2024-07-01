@@ -40,11 +40,11 @@
     <select id="selectSysHttpAccessList" parameterType="SysHttpAccess" resultMap="SysHttpAccessResult">
         <include refid="selectSysHttpAccessVo"/>
         <where>
-            <if test="ipaddr != null  and ipaddr != ''">
+            <if test="ipaddr != null and ipaddr != ''">
                 <bind name="ipaddr_like" value="'%' + ipaddr + '%'"/>
                 and ipaddr like #{ipaddr_like}
             </if>
-            <if test="url != null  and url != ''">
+            <if test="url != null and url != ''">
                 <bind name="url_like" value="'%' + url + '%'"/>
                 and url like #{url_like}
             </if>

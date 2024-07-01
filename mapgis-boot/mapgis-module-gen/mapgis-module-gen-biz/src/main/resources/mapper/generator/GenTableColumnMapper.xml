@@ -103,7 +103,7 @@
         <if test="columnComment != null and columnComment != ''">column_comment,</if>
         <if test="columnType != null and columnType != ''">column_type,</if>
         <if test="javaType != null and javaType != ''">java_type,</if>
-        <if test="javaField != null  and javaField != ''">java_field,</if>
+        <if test="javaField != null and javaField != ''">java_field,</if>
         <if test="isPk != null and isPk != ''">is_pk,</if>
         <if test="isIncrement != null and isIncrement != ''">is_increment,</if>
         <if test="isRequired != null and isRequired != ''">is_required,</if>

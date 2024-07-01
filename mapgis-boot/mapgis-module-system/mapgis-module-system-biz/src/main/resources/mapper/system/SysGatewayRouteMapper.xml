@@ -36,15 +36,15 @@
     <select id="selectSysGatewayRouteList" parameterType="SysGatewayRoute" resultMap="SysGatewayRouteResult">
         <include refid="selectSysGatewayRouteVo"/>
         <where>
-            <if test="routeId != null  and routeId != ''">
+            <if test="routeId != null and routeId != ''">
                 <bind name="route_id_like" value="'%' + routeId + '%'"/>
                 and route_id like #{route_id_like}
             </if>
-            <if test="uri != null  and uri != ''">
+            <if test="uri != null and uri != ''">
                 <bind name="uri_like" value="'%' + uri + '%'"/>
                 and uri like #{uri_like}
             </if>
-            <if test="status != null  and status != ''">
+            <if test="status != null and status != ''">
                 and status = #{status}
             </if>
         </where>
