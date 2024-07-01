@@ -101,7 +101,7 @@ public class SecurityUtils extends BaseSecurityUtils {
      * @return 用户是否具备某角色
      */
     public static boolean hasRole(String role) {
-        List<SysRole> roleList = getLoginUser().getUser().getRoles();
+        List<SysRole> roleList = getLoginUser().getUser().getAllRoles();
         Collection<String> roles = roleList.stream().map(SysRole::getRoleKey).collect(Collectors.toSet());
         return hasRole(roles, role);
     }

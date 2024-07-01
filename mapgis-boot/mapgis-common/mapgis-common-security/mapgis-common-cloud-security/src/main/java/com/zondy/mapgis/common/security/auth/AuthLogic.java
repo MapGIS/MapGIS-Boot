@@ -278,7 +278,7 @@ public class AuthLogic {
     public Set<String> getRoleList() {
         try {
             LoginUser loginUser = getLoginUser();
-            return loginUser.getRoles();
+            return loginUser.getAllRoles();
         } catch (Exception e) {
             return new HashSet<>();
         }

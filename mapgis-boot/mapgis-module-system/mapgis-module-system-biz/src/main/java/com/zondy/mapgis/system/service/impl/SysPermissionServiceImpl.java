@@ -57,7 +57,7 @@ public class SysPermissionServiceImpl implements ISysPermissionService {
         if (user.isAdmin()) {
             perms.add("*:*:*");
         } else {
-            List<SysRole> roles = user.getRoles();
+            List<SysRole> roles = user.getAllRoles();
             if (!CollectionUtils.isEmpty(roles)) {
                 // 多角色设置permissions属性，以便数据权限匹配权限
                 for (SysRole role : roles) {

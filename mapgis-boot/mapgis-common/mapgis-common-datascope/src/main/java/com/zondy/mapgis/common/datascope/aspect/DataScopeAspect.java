@@ -89,13 +89,13 @@ public class DataScopeAspect {
         StringBuilder sqlString = new StringBuilder();
         List<String> conditions = new ArrayList<String>();
         List<String> scopeCustomIds = new ArrayList<String>();
-        user.getRoles().forEach(role -> {
+        user.getAllRoles().forEach(role -> {
             if (DATA_SCOPE_CUSTOM.equals(role.getDataScope()) && StringUtils.containsAny(role.getPermissions(), Convert.toStrArray(permission))) {
                 scopeCustomIds.add(Convert.toStr(role.getRoleId()));
             }
         });
 
-        for (SysRole role : user.getRoles()) {
+        for (SysRole role : user.getAllRoles()) {
             String dataScope = role.getDataScope();
             if (conditions.contains(dataScope)) {
                 continue;
