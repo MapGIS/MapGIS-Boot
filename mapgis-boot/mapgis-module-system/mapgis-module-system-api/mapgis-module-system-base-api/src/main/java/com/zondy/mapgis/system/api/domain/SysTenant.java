@@ -43,6 +43,15 @@ public class SysTenant extends BaseEntity {
     private String tenantName;
 
     /**
+     * 角色权限
+     */
+    @Schema(description = "租户标识")
+    @Excel(name = "租户标识")
+    @NotBlank(message = "租户标识不能为空")
+    @Size(min = 0, max = 100, message = "租户标识长度不能超过100个字符")
+    private String tenantKey;
+
+    /**
      * 租户管理员账号
      */
     @Schema(description = "租户管理员账号")

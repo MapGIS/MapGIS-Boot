@@ -11,7 +11,7 @@
  Target Server Version : 50736
  File Encoding         : 65001
 
- Date: 30/10/2023 09:02:53
+ Date: 01/07/2023 09:02:53
 */
 
 SET NAMES utf8mb4;
@@ -1145,9 +1145,10 @@ CREATE TABLE `sys_tenant`
 (
     `tenant_id`         bigint(20)                                                    NOT NULL AUTO_INCREMENT COMMENT '租户ID',
     `tenant_name`       varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '租户名称',
+    `tenant_key`        varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '租户标识',
     `user_name`         varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '管理员账号',
     `tenant_package_id` bigint(20)                                                    NOT NULL COMMENT '租户套餐ID',
-    `tenant_time`       datetime                                                      NOT NULL COMMENT '租赁结束时间',
+    `tenant_time`       datetime                                                      NULL     DEFAULT NULL COMMENT '租赁结束时间',
     `status`            char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NOT NULL DEFAULT '0' COMMENT '租户状态（0正常 1停用）',
     `del_flag`          char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL     DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
     `create_by`         varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT '' COMMENT '创建者',
@@ -1166,7 +1167,7 @@ CREATE TABLE `sys_tenant`
 -- Records of sys_tenant
 -- ----------------------------
 INSERT INTO `sys_tenant`
-VALUES (1, '系统租户', 'admin', 0, '2099-12-31 00:00:00', '0', '0', 'admin', '2023-10-25 14:03:08', '', NULL, NULL);
+VALUES (1, '系统租户', 'system-tenant', 'admin', 0, NULL, '0', '0', 'admin', '2023-10-25 14:03:08', '', NULL, NULL);
 
 -- ----------------------------
 -- Table structure for sys_tenant_package

@@ -105,6 +105,36 @@ public class SysTenantServiceImpl implements ISysTenantService {
     }
 
     /**
+     * 校验租户名称是否唯一
+     *
+     * @param sysTenant 租户
+     * @return 结果
+     */
+    public boolean checkTenantNameUnique(SysTenant sysTenant) {
+        Long tenantId = StringUtils.isNull(sysTenant.getTenantId()) ? -1L : sysTenant.getTenantId();
+        SysTenant info = sysTenantMapper.checkTenantNameUnique(sysTenant.getTenantName());
+        if (StringUtils.isNotNull(info) && info.getTenantId().longValue() != tenantId.longValue()) {
+            return UserConstants.NOT_UNIQUE;
+        }
+        return UserConstants.UNIQUE;
+    }
+
+    /**
+     * 校验租户标识是否唯一
+     *
+     * @param sysTenant 租户
+     * @return 结果
+     */
+    public boolean checkTenantKeyUnique(SysTenant sysTenant) {
+        Long tenantId = StringUtils.isNull(sysTenant.getTenantId()) ? -1L : sysTenant.getTenantId();
+        SysTenant info = sysTenantMapper.checkTenantKeyUnique(sysTenant.getTenantKey());
+        if (StringUtils.isNotNull(info) && info.getTenantId().longValue() != tenantId.longValue()) {
+            return UserConstants.NOT_UNIQUE;
+        }
+        return UserConstants.UNIQUE;
+    }
+
+    /**
      * 新增租户
      *
      * @param sysTenant 租户

@@ -44,6 +44,22 @@ public interface SysTenantMapper extends BaseMapper<SysTenant> {
     public int countTenantByTenantPackageId(Long tenantPackageId);
 
     /**
+     * 校验租户名称是否唯一
+     *
+     * @param tenantName 租户名称
+     * @return 租户信息
+     */
+    public SysTenant checkTenantNameUnique(String tenantName);
+
+    /**
+     * 校验租户标识是否唯一
+     *
+     * @param tenantKey 租户标识
+     * @return 租户信息
+     */
+    public SysTenant checkTenantKeyUnique(String tenantKey);
+
+    /**
      * 新增租户
      *
      * @param sysTenant 租户

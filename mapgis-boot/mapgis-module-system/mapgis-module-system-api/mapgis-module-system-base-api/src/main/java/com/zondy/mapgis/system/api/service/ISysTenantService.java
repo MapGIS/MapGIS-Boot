@@ -29,6 +29,22 @@ public interface ISysTenantService {
     public List<SysTenant> selectSysTenantList(SysTenant sysTenant);
 
     /**
+     * 校验租户名称是否唯一
+     *
+     * @param sysTenant 租户
+     * @return 结果
+     */
+    public boolean checkTenantNameUnique(SysTenant sysTenant);
+
+    /**
+     * 校验租户标识是否唯一
+     *
+     * @param sysTenant 租户
+     * @return 结果
+     */
+    public boolean checkTenantKeyUnique(SysTenant sysTenant);
+
+    /**
      * 新增租户
      *
      * @param sysTenant 租户

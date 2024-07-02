@@ -16,6 +16,13 @@
           :disabled="form.tenantId !== undefined"
         />
       </a-form-model-item>
+      <a-form-model-item :label="$t('security.tenant.tenant.key')" prop="tenantKey">
+        <a-input
+          v-model="form.tenantKey"
+          :placeholder="$t('please.prefix.input', { content: $t('security.tenant.tenant.key') })"
+          :disabled="form.tenantId !== undefined"
+        />
+      </a-form-model-item>
       <a-form-model-item :label="$t('security.tenant.tenant.admin.username')" prop="userName">
         <a-input
           v-model="form.userName"
@@ -50,7 +57,11 @@
           </a-select-option>
         </a-select>
       </a-form-model-item>
-      <a-form-model-item :label="$t('security.tenant.tenant.end.time')" prop="tenantTime">
+      <a-form-model-item
+        :label="$t('security.tenant.tenant.end.time')"
+        prop="tenantTime"
+        :help="$t('security.tenant.tenant.end.time.help')"
+      >
         <a-date-picker
           style="width: 100%"
           v-model="form.tenantTime"
@@ -150,6 +161,13 @@ export default {
             trigger: 'blur'
           }
         ],
+        tenantKey: [
+          {
+            required: true,
+            message: this.$t('not.empty.suffix', { content: this.$t('security.tenant.tenant.key') }),
+            trigger: 'blur'
+          }
+        ],
         userName: [
           {
             required: true,
@@ -164,13 +182,6 @@ export default {
             required: true,
             message: this.$t('not.empty.suffix', { content: this.$t('security.tenantPackage.tenantPackage') }),
             trigger: 'change'
-          }
-        ],
-        tenantTime: [
-          {
-            required: true,
-            message: this.$t('not.empty.suffix', { content: this.$t('security.tenant.tenant.end.time') }),
-            trigger: 'blur'
           }
         ]
       },

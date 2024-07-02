@@ -15,15 +15,24 @@
               </a-form-item>
             </a-col>
             <a-col :md="8" :sm="24">
-              <a-form-item :label="$t('security.tenant.tenant.admin.username')" prop="userName">
+              <a-form-item :label="$t('security.tenant.tenant.key')">
                 <a-input
-                  v-model="queryParam.userName"
-                  :placeholder="$t('please.prefix.input', { content: $t('security.tenant.tenant.admin.username') })"
+                  v-model="queryParam.tenantKey"
+                  :placeholder="$t('please.prefix.input', { content: $t('security.tenant.tenant.key') })"
                   allow-clear
                 />
               </a-form-item>
             </a-col>
             <template v-if="advanced">
+              <a-col :md="8" :sm="24">
+                <a-form-item :label="$t('security.tenant.tenant.admin.username')" prop="userName">
+                  <a-input
+                    v-model="queryParam.userName"
+                    :placeholder="$t('please.prefix.input', { content: $t('security.tenant.tenant.admin.username') })"
+                    allow-clear
+                  />
+                </a-form-item>
+              </a-col>
               <a-col :md="8" :sm="24">
                 <a-form-item :label="$t('status')" prop="status">
                   <a-select
@@ -121,7 +130,11 @@
           <a-tag color="red" style="margin-right: 0" v-else> {{ statusFormat(record) }}</a-tag>
         </span>
         <span slot="tenantTime" slot-scope="text, record">
-          {{ parseTime(record.tenantTime, '{y}-{m}-{d}') }}
+          {{
+            record.tenantTime
+              ? parseTime(record.tenantTime, '{y}-{m}-{d}')
+              : $t('security.tenant.tenant.end.time.forever')
+          }}
         </span>
         <span slot="createTime" slot-scope="text, record">
           {{ parseTime(record.createTime) }}
@@ -209,6 +222,12 @@ export default {
         {
           title: this.$t('security.tenant.tenant.name'),
           dataIndex: 'tenantName',
+          ellipsis: true,
+          align: 'center'
+        },
+        {
+          title: this.$t('security.tenant.tenant.key'),
+          dataIndex: 'tenantKey',
           ellipsis: true,
           align: 'center'
         },

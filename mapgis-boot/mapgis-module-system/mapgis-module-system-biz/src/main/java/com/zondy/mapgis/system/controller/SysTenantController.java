@@ -79,6 +79,11 @@ public class SysTenantController extends BaseController {
     @Log(title = "租户", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody SysTenant sysTenant) {
+        if (!sysTenantService.checkTenantNameUnique(sysTenant)) {
+            return error("新增租户'" + sysTenant.getTenantName() + "'失败，租户名称已存在");
+        } else if (!sysTenantService.checkTenantKeyUnique(sysTenant)) {
+            return error("新增租户'" + sysTenant.getTenantName() + "'失败，租户标识已存在");
+        }
         sysTenant.setCreateBy(SecurityUtils.getUsername());
         return toAjax(sysTenantService.insertSysTenant(sysTenant));
     }
@@ -92,6 +97,11 @@ public class SysTenantController extends BaseController {
     @Log(title = "租户", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody SysTenant sysTenant) {
+        if (!sysTenantService.checkTenantNameUnique(sysTenant)) {
+            return error("新增租户'" + sysTenant.getTenantName() + "'失败，租户名称已存在");
+        } else if (!sysTenantService.checkTenantKeyUnique(sysTenant)) {
+            return error("新增租户'" + sysTenant.getTenantName() + "'失败，租户标识已存在");
+        }
         sysTenant.setUpdateBy(SecurityUtils.getUsername());
         return toAjax(sysTenantService.updateSysTenant(sysTenant));
     }

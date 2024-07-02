@@ -7,6 +7,7 @@
     <resultMap type="SysTenant" id="SysTenantResult">
         <result property="tenantId" column="tenant_id"/>
         <result property="tenantName" column="tenant_name"/>
+        <result property="tenantKey" column="tenant_key"/>
         <result property="userName" column="user_name"/>
         <result property="tenantPackageId" column="tenant_package_id"/>
         <result property="tenantTime" column="tenant_time"/>
@@ -22,6 +23,7 @@
     <sql id="selectSysTenantVo">
         select tenant_id,
                tenant_name,
+               tenant_key,
                user_name,
                tenant_package_id,
                tenant_time,
@@ -42,6 +44,10 @@
             <if test="tenantName != null and tenantName != ''">
                 <bind name="tenant_name_like" value="'%' + tenantName + '%'"/>
                 and tenant_name like #{tenant_name_like}
+            </if>
+            <if test="tenantKey != null and tenantKey != ''">
+                <bind name="tenant_key_like" value="'%' + tenantKey + '%'"/>
+                and tenant_key like #{tenant_key_like}
             </if>
             <if test="userName != null and userName != ''">
                 <bind name="user_name_like" value="'%' + userName + '%'"/>
@@ -99,10 +105,21 @@
           and tenant_package_id = #{tenantPackageId}
     </select>
 
+    <select id="checkTenantNameUnique" parameterType="String" resultMap="SysTenantResult">
+        <include refid="selectSysTenantVo"/>
+        where tenant_name=#{tenantName} and del_flag = '0' limit 1
+    </select>
+
+    <select id="checkTenantKeyUnique" parameterType="String" resultMap="SysTenantResult">
+        <include refid="selectSysTenantVo"/>
+        where tenant_key=#{tenantKey} and del_flag = '0' limit 1
+    </select>
+
     <insert id="insertSysTenant" parameterType="SysTenant" useGeneratedKeys="true" keyProperty="tenantId">
         insert into sys_tenant
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="tenantName != null and tenantName != ''">tenant_name,</if>
+            <if test="tenantKey != null and tenantKey != ''">tenant_key,</if>
             <if test="userName != null and userName != ''">user_name,</if>
             <if test="tenantPackageId != null">tenant_package_id,</if>
             <if test="tenantTime != null">tenant_time,</if>
@@ -114,6 +131,7 @@
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="tenantName != null and tenantName != ''">#{tenantName},</if>
+            <if test="tenantKey != null and tenantKey != ''">#{tenantKey},</if>
             <if test="userName != null and userName != ''">#{userName},</if>
             <if test="tenantPackageId != null">#{tenantPackageId},</if>
             <if test="tenantTime != null">#{tenantTime},</if>
@@ -139,6 +157,7 @@
         update sys_tenant
         <trim prefix="SET" suffixOverrides=",">
             <if test="tenantName != null and tenantName != ''">tenant_name = #{tenantName},</if>
+            <if test="tenantKey != null and tenantKey != ''">tenant_key = #{tenantKey},</if>
             <if test="userName != null and userName != ''">user_name = #{userName},</if>
             <if test="tenantPackageId != null">tenant_package_id = #{tenantPackageId},</if>
             <if test="tenantTime != null">tenant_time = #{tenantTime},</if>
