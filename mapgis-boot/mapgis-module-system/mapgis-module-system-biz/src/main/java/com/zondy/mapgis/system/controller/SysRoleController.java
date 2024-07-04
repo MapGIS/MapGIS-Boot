@@ -248,6 +248,9 @@ public class SysRoleController extends BaseController {
     @PutMapping("/authUser/selectAll")
     public AjaxResult selectAuthUserAll(Long roleId, Long[] userIds) {
         roleService.checkRoleDataScope(roleId);
+        if (SysRole.isAdmin(roleId) && !SysUser.isAdmin(SecurityUtils.getUserId())) {
+            return error("没有权限进行批量授权");
+        }
         return toAjax(roleService.insertAuthUsers(roleId, userIds));
     }
 

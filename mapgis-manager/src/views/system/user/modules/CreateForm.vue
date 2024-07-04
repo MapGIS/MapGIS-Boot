@@ -52,14 +52,19 @@
       </a-form-model-item>
       <a-form-model-item :label="$t('usergroup')" prop="userGroupIds">
         <a-select mode="multiple" v-model="form.userGroupIds" :placeholder="$t('please.select')">
-          <a-select-option v-for="(d, index) in userGroupOptions" :key="index" :value="d.userGroupId">
+          <a-select-option
+            v-for="(d, index) in userGroupOptions"
+            :key="index"
+            :value="d.userGroupId"
+            :disabled="d.disabled"
+          >
             {{ d.userGroupName }}
           </a-select-option>
         </a-select>
       </a-form-model-item>
       <a-form-model-item :label="$t('role')" prop="roleIds">
         <a-select mode="multiple" v-model="form.roleIds" :placeholder="$t('please.select')">
-          <a-select-option v-for="(d, index) in roleOptions" :key="index" :value="d.roleId">
+          <a-select-option v-for="(d, index) in roleOptions" :key="index" :value="d.roleId" :disabled="d.disabled">
             {{ d.roleName }}
           </a-select-option>
         </a-select>
@@ -85,9 +90,9 @@
       </a-form-model-item>
       <a-form-model-item :label="$t('status')" prop="status">
         <a-radio-group v-model="form.status" button-style="solid">
-          <a-radio-button v-for="(d, index) in statusOptions" :key="index" :value="d.dictValue">{{
-            d.dictLabel
-          }}</a-radio-button>
+          <a-radio-button v-for="(d, index) in statusOptions" :key="index" :value="d.dictValue">
+            {{ d.dictLabel }}
+          </a-radio-button>
         </a-radio-group>
       </a-form-model-item>
       <a-form-model-item :label="$t('mobile.phone.number')" prop="phonenumber">
@@ -98,9 +103,9 @@
       </a-form-model-item>
       <a-form-model-item :label="$t('sex')" prop="sex">
         <a-radio-group v-model="form.sex" button-style="solid">
-          <a-radio-button v-for="(d, index) in sexOptions" :key="index" :value="d.dictValue">{{
-            d.dictLabel
-          }}</a-radio-button>
+          <a-radio-button v-for="(d, index) in sexOptions" :key="index" :value="d.dictValue">
+            {{ d.dictLabel }}
+          </a-radio-button>
         </a-radio-group>
       </a-form-model-item>
       <div class="bottom-control">
@@ -235,7 +240,7 @@ export default {
       this.initPassword = response.data
     })
   },
-  computed: { ...mapGetters(['enableDepartment', 'enablePost']) },
+  computed: { ...mapGetters(['enableDepartment', 'enablePost', 'isRoleEnabled']) },
   watch: {},
   methods: {
     handleInitPasswordChange(check) {
@@ -280,8 +285,8 @@ export default {
       this.$emit('select-tree')
       getUser().then(response => {
         this.postOptions = response.posts
-        this.roleOptions = response.roles
-        this.userGroupOptions = response.userGroups
+        this.roleOptions = this.mapRoleDisabled(response.roles)
+        this.userGroupOptions = this.mapUserGroupsDisabled(response.userGroups)
         this.open = true
         this.formTitle = this.$t('add.suffix', { content: this.$t('user') })
         if (this.useInitPassword) {
@@ -297,8 +302,8 @@ export default {
       getUser(userId).then(response => {
         this.form = response.data
         this.postOptions = response.posts
-        this.roleOptions = response.roles
-        this.userGroupOptions = response.userGroups
+        this.roleOptions = this.mapRoleDisabled(response.roles)
+        this.userGroupOptions = this.mapUserGroupsDisabled(response.userGroups)
         this.$set(this.form, 'postIds', response.postIds)
         this.$set(this.form, 'roleIds', response.roleIds)
         this.form.userGroupIds = response.userGroupIds
@@ -337,6 +342,22 @@ export default {
           }
         } else {
           return false
+        }
+      })
+    },
+    mapRoleDisabled(roles) {
+      return roles.map(role => {
+        return {
+          ...role,
+          disabled: !this.isRoleEnabled(role.roleId)
+        }
+      })
+    },
+    mapUserGroupsDisabled(userGroups) {
+      return userGroups.map(userGroup => {
+        return {
+          ...userGroup,
+          disabled: userGroup.roles.some(role => !this.isRoleEnabled(role.roleId))
         }
       })
     }

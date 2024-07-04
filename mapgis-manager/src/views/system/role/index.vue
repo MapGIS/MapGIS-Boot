@@ -128,8 +128,11 @@
                   {{ $t('security.role.data.permission') }}
                 </a>
               </a-menu-item>
-              <a-menu-item>
-                <a @click="handleAuthUser(record)">
+              <a-menu-item :disabled="!isRoleEnabled(record.roleId)">
+                <a
+                  @click="handleAuthUser(record)"
+                  :style="!isRoleEnabled(record.roleId) ? { pointerEvents: 'none' } : {}"
+                >
                   <a-icon type="user-add" />
                   {{ $t('security.role.assign.users') }}
                 </a>
@@ -243,7 +246,7 @@ export default {
   created() {
     this.getList()
   },
-  computed: { ...mapGetters(['enableDepartment']) },
+  computed: { ...mapGetters(['enableDepartment', 'isRoleEnabled']) },
   watch: {},
   methods: {
     totalItems(total) {

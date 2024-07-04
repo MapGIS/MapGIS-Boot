@@ -11,6 +11,7 @@ const getters = {
   nickname: state => state.user.name,
   welcome: state => state.user.welcome,
   roles: state => state.user.roles,
+  userGroups: state => state.user.userGroups,
   permissions: state => state.user.permissions,
   userInfo: state => state.user.info,
   tenant: state => state.user.tenant,
@@ -31,6 +32,19 @@ const getters = {
       return state.server.baseConfig.header.title
     }
     return window._CONFIG['productTitle']
+  },
+  isRoleEnabled: state => {
+    return function (roleId) {
+      if (
+        roleId === 1 &&
+        !state.user.roles.includes('admin') &&
+        !state.user.userGroups.some(userGroup => userGroup.roles.includes('admin'))
+      ) {
+        return false
+      }
+
+      return true
+    }
   }
 }
 

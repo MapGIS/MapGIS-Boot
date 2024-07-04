@@ -32,7 +32,7 @@
           v-model="form.roleIds"
           :placeholder="$t('please.prefix.select', { content: $t('security.usergroup.usergroup.associated.roles') })"
         >
-          <a-select-option v-for="role in roleList" :key="role.roleId" :value="role.roleId">
+          <a-select-option v-for="role in roleList" :key="role.roleId" :value="role.roleId" :disabled="role.disabled">
             {{ role.roleName }}
           </a-select-option>
         </a-select>
@@ -55,6 +55,7 @@ import { listUser } from '@/api/system/user'
 import { listRole } from '@/api/system/role'
 import { getUsergroup, addUsergroup, updateUsergroup } from '@/api/system/usergroup'
 import { formMixin } from '@/store/form-mixin'
+import { mapGetters } from 'vuex'
 
 export default {
   name: 'CreateForm',
@@ -98,7 +99,7 @@ export default {
     this.getUserList()
     this.getRoleList()
   },
-  computed: {},
+  computed: { ...mapGetters(['isRoleEnabled']) },
   watch: {},
   mounted() {},
   methods: {
@@ -126,7 +127,12 @@ export default {
       }
       const that = this
       listRole(queryParam).then(response => {
-        that.roleList = response.rows
+        that.roleList = response.rows.map(role => {
+          return {
+            ...role,
+            disabled: !this.isRoleEnabled(role.roleId)
+          }
+        })
       })
     },
     onClose() {

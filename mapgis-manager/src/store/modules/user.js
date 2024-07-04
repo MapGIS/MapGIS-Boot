@@ -9,6 +9,7 @@ const user = {
     welcome: '',
     avatar: '',
     roles: [],
+    userGroups: [],
     info: {},
     tenant: {}
   },
@@ -24,6 +25,9 @@ const user = {
     },
     SET_ROLES: (state, roles) => {
       state.roles = roles
+    },
+    SET_USERGROUPS: (state, userGroups) => {
+      state.userGroups = userGroups
     },
     SET_INFO: (state, info) => {
       state.info = info
@@ -73,6 +77,20 @@ const user = {
               commit('SET_PERMISSIONS', res.permissions)
             } else {
               commit('SET_ROLES', ['ROLE_DEFAULT'])
+            }
+            if (user.userGroups && user.userGroups.length > 0) {
+              // 验证返回的userGroups是否是一个非空数组
+              commit(
+                'SET_USERGROUPS',
+                user.userGroups.map(userGroup => {
+                  return {
+                    userGroupName: userGroup.userGroupName,
+                    roles: userGroup.roles.map(role => role.roleKey)
+                  }
+                })
+              )
+            } else {
+              commit('SET_USERGROUPS', [])
             }
             commit('SET_NAME', user.nickName)
             commit('SET_AVATAR', avatar)
