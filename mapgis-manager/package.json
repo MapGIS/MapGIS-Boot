@@ -23,6 +23,7 @@
     "file-saver": "^2.0.5",
     "hevue-img-preview": "^6.1.0",
     "highlight.js": "9.18.5",
+    "jsencrypt": "3.0.0-rc.1",
     "lodash.clonedeep": "^4.5.0",
     "lodash.get": "^4.4.2",
     "lodash.pick": "^4.4.0",
