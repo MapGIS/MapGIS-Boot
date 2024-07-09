@@ -38,6 +38,7 @@
       <create-form ref="createForm" :deptOptions="deptOptions" @ok="getList" @select-tree="getTreeselect" />
       <!-- 数据展示 -->
       <a-table
+        v-if="list && list.length"
         :loading="loading"
         :size="tableSize"
         rowKey="deptId"
@@ -45,6 +46,7 @@
         :data-source="list"
         :pagination="false"
         :bordered="tableBordered"
+        defaultExpandAllRows
       >
         <span slot="createTime" slot-scope="text, record">
           {{ parseTime(record.createTime) }}

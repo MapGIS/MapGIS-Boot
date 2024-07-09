@@ -7,10 +7,12 @@
       @change="filterNode"
     />
     <a-tree
+      v-if="deptOptions.length"
       :expanded-keys="expandedKeys"
       :auto-expand-parent="autoExpandParent"
       :tree-data="deptOptions"
       :replaceFields="replaceFields"
+      :default-expanded-keys="expandedKeys"
       @select="handleNodeClick"
       @expand="onExpand"
     >
@@ -46,6 +48,10 @@ export default {
     deptOptions: {
       type: Array,
       required: true
+    },
+    defaultExpandedKeys: {
+      type: Array,
+      required: true
     }
   },
   components: {},
@@ -58,7 +64,7 @@ export default {
         value: 'id'
       },
       deptNodes: [],
-      expandedKeys: [],
+      expandedKeys: this.defaultExpandedKeys,
       searchValue: '',
       autoExpandParent: true
     }

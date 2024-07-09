@@ -4,7 +4,12 @@
       <a-row :gutter="24">
         <a-col v-if="enableDepartment" :span="4">
           <!-- 部门树 -->
-          <dept-tree ref="deptTree" :deptOptions="deptOptions" @select="clickDeptNode" />
+          <dept-tree
+            ref="deptTree"
+            :deptOptions="deptOptions"
+            :defaultExpandedKeys="deptExpandedKeys"
+            @select="clickDeptNode"
+          />
         </a-col>
         <a-col :span="enableDepartment ? 20 : 24">
           <!-- 条件搜索 -->
@@ -267,6 +272,8 @@ export default {
           children: []
         }
       ],
+      // 部门展开节点
+      deptExpandedKeys: [],
       // 日期范围
       dateRange: [],
       queryParam: {
@@ -415,6 +422,7 @@ export default {
     getDeptTree() {
       deptTreeSelect().then(response => {
         this.deptOptions = response.data
+        this.getExpandedKeys(this.deptOptions)
       })
     },
     /** 搜索按钮操作 */
@@ -521,6 +529,15 @@ export default {
         })
       }
       return Array.from(roleNameSet).join(',')
+    },
+    getExpandedKeys(nodes) {
+      if (!nodes || nodes.length === 0) {
+        return
+      }
+      nodes.forEach(node => {
+        this.deptExpandedKeys.push(node.id)
+        this.getExpandedKeys(node.children)
+      })
     }
   }
 }
