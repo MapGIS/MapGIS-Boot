@@ -4,8 +4,10 @@ import com.zondy.mapgis.common.core.constant.Constants;
 import com.zondy.mapgis.common.core.enums.UserStatus;
 import com.zondy.mapgis.common.core.exception.ServiceException;
 import com.zondy.mapgis.common.core.exception.user.UserNotExistsException;
+import com.zondy.mapgis.common.core.exception.user.UserPasswordNotMatchException;
 import com.zondy.mapgis.common.core.utils.MessageUtils;
 import com.zondy.mapgis.common.core.utils.StringUtils;
+import com.zondy.mapgis.system.api.domain.SysLoginConfig;
 import com.zondy.mapgis.system.api.domain.SysTenant;
 import com.zondy.mapgis.system.api.domain.SysUser;
 import com.zondy.mapgis.system.api.model.LoginUser;
@@ -40,20 +42,35 @@ public class UserDetailsService {
      * @return 登录用户
      */
     public LoginUser loadUserByUsername(String username, String password) {
+        // 获取登录配置
+        final SysLoginConfig loginConfig = sysServiceProxy.getLoginConfig();
+
         // 查询用户信息
         LoginUser loginUser = sysServiceProxy.getUserInfo(username);
 
         if (StringUtils.isNull(loginUser) || StringUtils.isNull(loginUser.getUser())) {
             recordLogService.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.not.exists"));
-            throw new UserNotExistsException();
+            if (loginConfig.getFailedMessageEnabled()) {
+                throw new UserNotExistsException();
+            } else {
+                throw new UserPasswordNotMatchException();
+            }
         }
         SysUser user = loginUser.getUser();
         if (UserStatus.DELETED.getCode().equals(user.getDelFlag())) {
             recordLogService.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.password.delete"));
-            throw new ServiceException("对不起，您的账号：" + username + " 已被删除");
+            if (loginConfig.getFailedMessageEnabled()) {
+                throw new ServiceException("对不起，您的账号：" + username + " 已被删除");
+            } else {
+                throw new UserPasswordNotMatchException();
+            }
         } else if (UserStatus.DISABLE.getCode().equals(user.getStatus())) {
             recordLogService.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.blocked"));
-            throw new ServiceException("对不起，您的账号：" + username + " 已停用");
+            if (loginConfig.getFailedMessageEnabled()) {
+                throw new ServiceException("对不起，您的账号：" + username + " 已停用");
+            } else {
+                throw new UserPasswordNotMatchException();
+            }
         }
 
         // 查询租户信息

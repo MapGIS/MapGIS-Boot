@@ -13,6 +13,7 @@ export default {
   'security.config.captcha.type': '验证码类型',
   'security.config.whether.to.enable.captcha': '是否启用验证码',
   'security.config.whether.to.enable.tip': '是否显示帮助提示',
+  'security.config.whether.to.enable.failed.message': '是否显示登录失败详情',
   'security.config.whether.to.allow.simultaneous.login': '是否允许同时登录',
   'security.config.error.record.validity.period': '失败记录有效期（分钟）',
   'security.config.captcha.display.limit': '连续失败N次显示验证码'

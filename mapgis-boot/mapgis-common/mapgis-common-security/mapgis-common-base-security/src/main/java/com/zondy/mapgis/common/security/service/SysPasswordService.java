@@ -43,6 +43,9 @@ public class SysPasswordService {
         // 获取密码安全配置
         SysPasswordProtectedConfig sysPasswordProtectedConfig = sysServiceProxy.getPasswordProtectedConfig();
 
+        // 获取登录配置
+        final SysLoginConfig loginConfig = sysServiceProxy.getLoginConfig();
+
         Boolean lockEnabled = sysPasswordProtectedConfig.getEnabled();
         Integer maxRetryCount = sysPasswordProtectedConfig.getMaxRetryCount();
         Integer lockTime = sysPasswordProtectedConfig.getLockTime();
@@ -73,6 +76,7 @@ public class SysPasswordService {
                 SpringUtils.getBean(ISysRecordLogService.class).recordLogininfor(username, Constants.LOGIN_FAIL,
                         MessageUtils.message("user.password.ip.retry.limit.exceed", maxRetryCount, username, ip, lockTime));
                 throw new UserPasswordIpRetryLimitExceedException(maxRetryCount, username, ip, lockTime);
+
             } else {
                 SpringUtils.getBean(ISysRecordLogService.class).recordLogininfor(username, Constants.LOGIN_FAIL,
                         MessageUtils.message("user.password.retry.limit.exceed", maxRetryCount, username, lockTime));
@@ -89,7 +93,11 @@ public class SysPasswordService {
             recordCaptchaLoginCache(username, ip);
             String[] errorInfo = new String[1];
             errorInfo[0] = String.valueOf(retryCount);
-            throw new UserPasswordNotMatchException(errorInfo);
+            if (loginConfig.getFailedMessageEnabled()) {
+                throw new UserPasswordNotMatchException(errorInfo);
+            } else {
+                throw new UserPasswordNotMatchException();
+            }
         } else {
             clearLoginCache(username, ip, isLockedByIp);
             clearCaptchaLoginCache(username, ip);

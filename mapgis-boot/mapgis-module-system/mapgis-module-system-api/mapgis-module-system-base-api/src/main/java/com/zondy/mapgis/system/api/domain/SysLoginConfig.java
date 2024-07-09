@@ -24,7 +24,11 @@ public class SysLoginConfig {
      * 是否显示帮助提示
      */
     Boolean tipEnabled;
-    
+
+    /**
+     * 是否显示登录失败详情
+     */
+    Boolean failedMessageEnabled;
     /**
      * 验证码类型
      */
@@ -42,6 +46,8 @@ public class SysLoginConfig {
 
     public SysLoginConfig() {
         soloLoginEnabled = true;
+        tipEnabled = true;
+        failedMessageEnabled = false;
         captchaEnabled = true;
         captchaType = "math";
         maxRetryCount = 1;

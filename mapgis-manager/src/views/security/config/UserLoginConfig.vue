@@ -15,6 +15,9 @@
     <a-form-model-item :label="$t('security.config.whether.to.enable.tip')" prop="tipEnabled">
       <a-checkbox v-model="form.tipEnabled" @change="handleTipChange" />
     </a-form-model-item>
+    <a-form-model-item :label="$t('security.config.whether.to.enable.failed.message')" prop="failedMessageEnabled">
+      <a-checkbox v-model="form.failedMessageEnabled" @change="handleFailedMessageChange" />
+    </a-form-model-item>
     <a-form-model-item :label="$t('security.config.captcha.type')" prop="captchaType">
       <div class="login-config-captcha">
         <div class="captcha-type-item" @click="form.captchaType = 'math'">
@@ -53,6 +56,7 @@ const defaultConfigValue = {
   soloLoginEnabled: true,
   captchaEnabled: true,
   tipEnabled: true,
+  failedMessageEnabled: false,
   captchaType: 'math',
   maxRetryCount: 1,
   recordTime: 10
@@ -86,6 +90,9 @@ export default {
     },
     handleTipChange(e) {
       this.$set(this.form, 'tipEnabled', e.target.checked)
+    },
+    handleFailedMessageChange(e) {
+      this.$set(this.form, 'failedMessageEnabled', e.target.checked)
     },
     submit() {
       this.$refs.form.validate(valid => {
