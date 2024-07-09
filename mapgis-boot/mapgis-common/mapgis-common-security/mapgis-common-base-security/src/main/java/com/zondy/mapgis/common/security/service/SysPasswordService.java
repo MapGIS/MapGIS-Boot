@@ -76,7 +76,6 @@ public class SysPasswordService {
                 SpringUtils.getBean(ISysRecordLogService.class).recordLogininfor(username, Constants.LOGIN_FAIL,
                         MessageUtils.message("user.password.ip.retry.limit.exceed", maxRetryCount, username, ip, lockTime));
                 throw new UserPasswordIpRetryLimitExceedException(maxRetryCount, username, ip, lockTime);
-
             } else {
                 SpringUtils.getBean(ISysRecordLogService.class).recordLogininfor(username, Constants.LOGIN_FAIL,
                         MessageUtils.message("user.password.retry.limit.exceed", maxRetryCount, username, lockTime));
