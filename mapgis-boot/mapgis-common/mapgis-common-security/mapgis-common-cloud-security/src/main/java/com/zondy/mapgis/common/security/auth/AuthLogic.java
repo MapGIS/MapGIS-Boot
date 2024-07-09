@@ -14,12 +14,14 @@ import com.zondy.mapgis.common.security.annotation.RequiresPermissions;
 import com.zondy.mapgis.common.security.annotation.RequiresRoles;
 import com.zondy.mapgis.common.security.service.TokenService;
 import com.zondy.mapgis.common.security.utils.SecurityUtils;
+import com.zondy.mapgis.system.api.domain.SysRole;
 import com.zondy.mapgis.system.api.model.LoginUser;
 import org.springframework.util.PatternMatchUtils;
 
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Token 权限验证，逻辑实现类
@@ -278,7 +280,7 @@ public class AuthLogic {
     public Set<String> getRoleList() {
         try {
             LoginUser loginUser = getLoginUser();
-            return loginUser.getAllRoles();
+            return loginUser.getUser().getAllRoles().stream().map(SysRole::getRoleKey).collect(Collectors.toSet());
         } catch (Exception e) {
             return new HashSet<>();
         }
