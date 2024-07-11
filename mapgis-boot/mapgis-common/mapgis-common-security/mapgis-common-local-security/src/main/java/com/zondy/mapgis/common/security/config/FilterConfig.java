@@ -1,6 +1,10 @@
 package com.zondy.mapgis.common.security.config;
 
+import cn.hutool.core.util.StrUtil;
+import com.zondy.mapgis.common.core.config.properties.ApiPathProperties;
 import com.zondy.mapgis.common.repeatsubmit.filter.RepeatableFilter;
+import com.zondy.mapgis.common.security.filter.RefererCheckFilter;
+import com.zondy.mapgis.common.security.filter.SSRFHeaderFilter;
 import com.zondy.mapgis.common.security.filter.XssFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -15,6 +19,7 @@ import org.springframework.web.filter.CorsFilter;
 
 import javax.servlet.DispatcherType;
 import javax.servlet.Filter;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -31,6 +36,12 @@ public class FilterConfig {
 
     @Value("${security.xss.urlPatterns}")
     private String urlPatterns;
+
+    @Value("${security.ssrf.whitelist}")
+    private String whiteList;
+
+    @Value("${server.port}")
+    public Integer port;
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     @Bean
@@ -59,21 +70,28 @@ public class FilterConfig {
         return registration;
     }
 
+    @ConditionalOnProperty(value = "security.ssrf.enabled", havingValue = "true", matchIfMissing = true)
+    @Bean
+    public FilterRegistrationBean<Filter> sSRFHeaderFilterRegistration() {
+        FilterRegistrationBean<Filter> registration = new FilterRegistrationBean<>();
+        registration.setFilter(new SSRFHeaderFilter(port, whiteList));
+        registration.addUrlPatterns("/*");
+        registration.setName("SSRFHeaderFilter");
+        registration.setOrder(Ordered.HIGHEST_PRECEDENCE);
+        return registration;
+    }
+
     /**
      * 跨域配置，需要控制filter的次序，保证在jwt、token认证之前
      */
     @Bean
-    public FilterRegistrationBean<Filter> corsFilter() {
-        CorsConfiguration config = new CorsConfiguration();
-        config.setAllowCredentials(true);
-        // 设置访问源地址
-        config.addAllowedOriginPattern("*");
-        // 设置访问源请求头
-        config.addAllowedHeader("*");
-        // 设置访问源请求方法
-        config.addAllowedMethod("*");
-        // 有效期 1800秒
-        config.setMaxAge(1800L);
+    public FilterRegistrationBean<Filter> corsFilter(SpringCorsProperties corsProperties) {
+        CorsConfiguration config = new CorsConfiguration(corsProperties);
+        // 设置访问源请求方法,默认只有GET/POST/HEAD
+        if (config.getAllowedMethods() == null) {
+            config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "HEAD"));
+        }
+        config.applyPermitDefaultValues();
         // 添加映射路径，拦截一切请求
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
@@ -83,6 +101,28 @@ public class FilterConfig {
         registration.setOrder(-1000);
         registration.setName("CorsFilter");
         // 返回新的CorsFilter
+        return registration;
+    }
+
+    /**
+     * referer头验证的过滤器，解决csrf漏洞
+     */
+    @Bean
+    @ConditionalOnProperty(value = "security.csrf.referer.enabled", havingValue = "true")
+    public FilterRegistrationBean<Filter> refererCheckFilterRegistration(CsrfProperties csrfProperties,
+                                                                         ApiPathProperties apiPathProperties) {
+        FilterRegistrationBean<Filter> registration = new FilterRegistrationBean<>();
+        registration.setDispatcherTypes(DispatcherType.REQUEST);
+        registration.setFilter(new RefererCheckFilter(csrfProperties.getReferer()));
+        String[] urls;
+        if (StringUtils.hasText(csrfProperties.getReferer().getFilterUrlPatterns())) {
+            urls = StrUtil.splitToArray(csrfProperties.getReferer().getFilterUrlPatterns(), ",");
+        } else {
+            urls = new String[]{apiPathProperties.getManagerPrefix() + "/*"};
+        }
+        registration.addUrlPatterns(urls);
+        registration.setName("refererCheckFilter");
+        registration.setOrder(Ordered.HIGHEST_PRECEDENCE);
         return registration;
     }
 }

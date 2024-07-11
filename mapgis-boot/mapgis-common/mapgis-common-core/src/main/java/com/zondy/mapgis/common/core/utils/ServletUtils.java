@@ -1,5 +1,6 @@
 package com.zondy.mapgis.common.core.utils;
 
+import cn.hutool.core.util.StrUtil;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zondy.mapgis.common.core.constant.Constants;
@@ -303,9 +304,16 @@ public class ServletUtils {
      * @return 服务器的基地址
      */
     public static String getServerAddress() {
-        HttpServletRequest request = getRequest();
+        return getServerAddress(null);
+    }
+
+    public static String getServerAddress(HttpServletRequest request) {
+        if (request == null) {
+            request = getRequest();
+        }
         if (request != null) {
-            return request.getScheme() + "://" + request.getServerName() + ":" + request.getServerPort();
+            //支持从header‘X-Forwarded-Proto’中获取代理前的协议，需要在nginx中配置“proxy_set_header X-Forwarded-Proto $scheme;”
+            return StrUtil.blankToDefault(request.getHeader("X-Forwarded-Proto"), request.getScheme()) + "://" + request.getServerName() + ":" + request.getServerPort();
         }
         return null;
     }

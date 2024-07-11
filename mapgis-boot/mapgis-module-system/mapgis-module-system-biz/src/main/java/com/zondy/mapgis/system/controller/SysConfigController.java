@@ -1,5 +1,6 @@
 package com.zondy.mapgis.system.controller;
 
+import cn.hutool.core.util.StrUtil;
 import com.zondy.mapgis.common.controllerprefix.annotation.ManagerRestController;
 import com.zondy.mapgis.common.core.utils.poi.ExcelUtil;
 import com.zondy.mapgis.common.core.web.controller.BaseController;
@@ -87,7 +88,11 @@ public class SysConfigController extends BaseController {
     @Operation(summary = "根据参数键名查询参数值")
     @GetMapping(value = "/configKey/{configKey}")
     public AjaxResult getConfigValueByKey(@PathVariable String configKey) {
-        return success().put(AjaxResult.DATA_TAG, configService.selectConfigValueByKey(configKey));
+        String value = configService.selectConfigValueByKey(configKey);
+        if (StrUtil.isNotBlank(value)) {
+            return success().put(AjaxResult.DATA_TAG, value);
+        }
+        return error("参数键名不存在");
     }
 
     /**
