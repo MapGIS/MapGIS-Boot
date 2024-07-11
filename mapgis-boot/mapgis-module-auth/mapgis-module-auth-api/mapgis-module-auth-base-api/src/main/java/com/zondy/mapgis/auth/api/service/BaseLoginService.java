@@ -62,14 +62,7 @@ public abstract class BaseLoginService {
         }
 
         // 用户登录验证
-        LoginUser loginUser = null;
-        try {
-            loginUser = authenticateLogin(username, password);
-        } catch (Exception e) {
-            throw new ServiceException(e.getMessage());
-        } finally {
-            finallyDisposeOnAuthenticateLogin();
-        }
+        LoginUser loginUser = authenticateLogin(username, password);
         // 成功登录之后操作
         afterSuccessLogin(loginUser, username);
         // 生成token

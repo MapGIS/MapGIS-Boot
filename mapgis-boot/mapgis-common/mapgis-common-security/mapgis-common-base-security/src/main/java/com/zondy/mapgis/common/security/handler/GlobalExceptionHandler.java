@@ -210,10 +210,10 @@ public class GlobalExceptionHandler {
      * 拦截用户异常
      */
     @ExceptionHandler(UserException.class)
-    @ResponseStatus(org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR)
+    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
     public AjaxResult handleUserException(UserException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
-        log.error("请求地址'{}',发生用户异常.", requestURI, e);
+        log.info("请求地址'{}',发生用户异常.", requestURI, e);
         return AjaxResult.error(e.getMessage());
     }
 }
