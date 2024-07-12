@@ -12,13 +12,11 @@ import java.util.Arrays;
  * @author Chelsea
  * @since 2023/2/17 10:59
  */
-public class SSRFHeaderFilter implements Filter {
-
-
+public class SsrfHeaderFilter implements Filter {
     private final Integer port;
     private final String[] whiteArr;
 
-    public SSRFHeaderFilter(Integer port, String whiteList) {
+    public SsrfHeaderFilter(Integer port, String whiteList) {
         this.port = port;
         String[] whiteArr = new String[0];
         if (StrUtil.isNotBlank(whiteList)) {
@@ -35,9 +33,7 @@ public class SSRFHeaderFilter implements Filter {
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse,
                          FilterChain filterChain) throws IOException, ServletException {
         HttpServletRequest request = (HttpServletRequest) servletRequest;
-        String referer = request.getHeader("Referer");
-        String host = request.getHeader("Host");
-        if ((StrUtil.isNotBlank(referer) && referer.contains(host)) || host.contains(":" + port) || Arrays.stream(whiteArr).anyMatch(t -> t.contains(host))) {
+        if (isValidRequest(request)) {
             filterChain.doFilter(request, servletResponse);
         } else {
             ((HttpServletResponse) servletResponse).sendError(HttpServletResponse.SC_FORBIDDEN);
@@ -46,5 +42,20 @@ public class SSRFHeaderFilter implements Filter {
 
     @Override
     public void destroy() {
+    }
+
+    private boolean isValidRequest(HttpServletRequest request) {
+        String referer = request.getHeader("Referer");
+        String host = request.getHeader("Host");
+        // 空 referer 被认为是有效的
+        if (StrUtil.isBlank(referer)) {
+            return true;
+        }
+        // 如果 referer 包含 host 或者 host 包含应用端口，也认为是有效的
+        if (StrUtil.isNotBlank(referer) && referer.contains(host) || host.contains(":" + port)) {
+            return true;
+        }
+        // 判断白名单中是否包含
+        return Arrays.stream(whiteArr).anyMatch(t -> t.contains(host));
     }
 }

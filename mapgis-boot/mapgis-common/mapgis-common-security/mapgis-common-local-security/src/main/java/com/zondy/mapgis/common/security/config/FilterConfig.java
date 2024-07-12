@@ -4,7 +4,7 @@ import cn.hutool.core.util.StrUtil;
 import com.zondy.mapgis.common.core.config.properties.ApiPathProperties;
 import com.zondy.mapgis.common.repeatsubmit.filter.RepeatableFilter;
 import com.zondy.mapgis.common.security.filter.RefererCheckFilter;
-import com.zondy.mapgis.common.security.filter.SSRFHeaderFilter;
+import com.zondy.mapgis.common.security.filter.SsrfHeaderFilter;
 import com.zondy.mapgis.common.security.filter.XssFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -72,9 +72,9 @@ public class FilterConfig {
 
     @ConditionalOnProperty(value = "security.ssrf.enabled", havingValue = "true", matchIfMissing = true)
     @Bean
-    public FilterRegistrationBean<Filter> sSRFHeaderFilterRegistration() {
+    public FilterRegistrationBean<Filter> ssrfHeaderFilterRegistration() {
         FilterRegistrationBean<Filter> registration = new FilterRegistrationBean<>();
-        registration.setFilter(new SSRFHeaderFilter(port, whiteList));
+        registration.setFilter(new SsrfHeaderFilter(port, whiteList));
         registration.addUrlPatterns("/*");
         registration.setName("SSRFHeaderFilter");
         registration.setOrder(Ordered.HIGHEST_PRECEDENCE);
