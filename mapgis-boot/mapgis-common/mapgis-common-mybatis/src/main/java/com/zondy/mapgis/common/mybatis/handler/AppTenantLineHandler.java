@@ -49,4 +49,51 @@ public class AppTenantLineHandler implements TenantLineHandler {
     public boolean ignoreTable(String tableName) {
         return properties.getIgnoreTables().contains(tableName);
     }
+
+    /**
+     * 是否是共享表
+     *
+     * @param tableName 表名
+     * @return 是否共享
+     */
+    public boolean sharedTable(String tableName) {
+        return properties.getSharedTables().stream().filter(sharedTable -> sharedTable.getName().equals(tableName)).findAny().isPresent();
+    }
+
+    /**
+     * 获取共享表对象
+     *
+     * @param tableName
+     * @return
+     */
+    public TenantProperties.SharedTable getSharedTable(String tableName) {
+        return properties.getSharedTables().stream().filter(sharedTable -> sharedTable.getName().equals(tableName)).findAny().get();
+    }
+
+    /**
+     * 获取多租户共享类型字段名称
+     *
+     * @return 多租户共享类型字段名称
+     */
+    public String getSharedTypeColumn() {
+        return properties.getSharedTypeColumn();
+    }
+
+    /**
+     * 获取多租户共享租户列表字段名称
+     *
+     * @return 多租户共享租户列表字段名称
+     */
+    public String getSharedTenantIdsColumn() {
+        return properties.getSharedTenantIdsColumn();
+    }
+
+    /**
+     * 获取租户ID的值
+     *
+     * @return 租户ID的值
+     */
+    public Long getTenantIdLongValue() {
+        return SecurityUtils.getTenantId();
+    }
 }
