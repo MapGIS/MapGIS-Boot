@@ -13,7 +13,6 @@
         <a-input
           v-model="form.tenantName"
           :placeholder="$t('please.prefix.input', { content: $t('security.tenant.tenant.name') })"
-          :disabled="form.tenantId !== undefined"
         />
       </a-form-model-item>
       <a-form-model-item :label="$t('security.tenant.tenant.key')" prop="tenantKey">
