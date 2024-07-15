@@ -16,6 +16,7 @@ public interface LoginExtension extends ExtensionPoint {
     class UserInfo {
         String username;
         String password;
+        boolean autoRegister = true;
     }
 
     /**

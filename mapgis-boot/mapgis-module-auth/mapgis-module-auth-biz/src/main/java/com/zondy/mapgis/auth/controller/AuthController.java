@@ -94,8 +94,8 @@ public class AuthController {
                     token = loginService.login(username);
                 } catch (Exception ignored) {
                 }
-                // 登录失败，该用户不存在，注册一个同名用户
-                if (token == null) {
+                // 登录失败，该用户不存在，如果该用户的自动注册属性为true，注册一个同名用户并重新登录
+                if (token == null && userInfo.isAutoRegister()) {
                     // 若能获取到密码信息，则使用该密码注册用户，否则用初始密码
                     String password = userInfo.getPassword() != null ? userInfo.getPassword() : sysServiceProxy.getInitPasswordConfig();
                     // 注册账号
