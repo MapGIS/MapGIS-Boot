@@ -18,6 +18,8 @@ import net.sf.jsqlparser.schema.Table;
 import net.sf.jsqlparser.statement.insert.Insert;
 import net.sf.jsqlparser.statement.select.PlainSelect;
 import net.sf.jsqlparser.statement.select.Select;
+import net.sf.jsqlparser.statement.select.Values;
+import net.sf.jsqlparser.statement.update.UpdateSet;
 import net.sf.jsqlparser.util.cnfexpression.MultiOrExpression;
 
 import java.util.ArrayList;
@@ -67,41 +69,39 @@ public class AppTenantLineInnerInterceptor extends TenantLineInnerInterceptor {
             }
         }
 
+        Expression tenantId = appTenantLineHandler.getTenantId();
         // fixed gitee pulls/141 duplicate update
-        List<Expression> duplicateUpdateColumns = insert.getDuplicateUpdateExpressionList();
+        List<UpdateSet> duplicateUpdateColumns = insert.getDuplicateUpdateSets();
         if (CollectionUtils.isNotEmpty(duplicateUpdateColumns)) {
             EqualsTo equalsTo = new EqualsTo();
             equalsTo.setLeftExpression(new StringValue(tenantIdColumn));
-            equalsTo.setRightExpression(appTenantLineHandler.getTenantId());
-            duplicateUpdateColumns.add(equalsTo);
+            equalsTo.setRightExpression(tenantId);
+            duplicateUpdateColumns.add(new UpdateSet(new Column(tenantIdColumn), tenantId));
         }
 
         Select select = insert.getSelect();
-        if (select != null && (select.getSelectBody() instanceof PlainSelect)) { //fix github issue 4998  修复升级到4.5版本的问题
-            this.processInsertSelect(select.getSelectBody(), (String) obj);
-        } else if (insert.getItemsList() != null) {
+        if (select instanceof PlainSelect) { //fix github issue 4998  修复升级到4.5版本的问题
+            this.processInsertSelect(select, (String) obj);
+        } else if (insert.getValues() != null) {
             // fixed github pull/295
-            ItemsList itemsList = insert.getItemsList();
-            Expression tenantId = appTenantLineHandler.getTenantId();
-            if (itemsList instanceof MultiExpressionList) {
-                ((MultiExpressionList) itemsList).getExpressionLists().forEach(el -> el.getExpressions().add(tenantId));
+            Values values = insert.getValues();
+            ExpressionList<Expression> expressions = (ExpressionList<Expression>) values.getExpressions();
+            if (expressions instanceof ParenthesedExpressionList) {
+                expressions.addExpression(tenantId);
             } else {
-                List<Expression> expressions = ((ExpressionList) itemsList).getExpressions();
                 if (CollectionUtils.isNotEmpty(expressions)) {//fix github issue 4998 jsqlparse 4.5 批量insert ItemsList不是MultiExpressionList 了，需要特殊处理
                     int len = expressions.size();
                     for (int i = 0; i < len; i++) {
                         Expression expression = expressions.get(i);
-                        if (expression instanceof RowConstructor) {
-                            ((RowConstructor) expression).getExprList().getExpressions().add(tenantId);
-                        } else if (expression instanceof Parenthesis) {
-                            RowConstructor rowConstructor = new RowConstructor()
-                                    .withExprList(new ExpressionList(((Parenthesis) expression).getExpression(), tenantId));
+                        if (expression instanceof Parenthesis) {
+                            ExpressionList rowConstructor = new RowConstructor<>()
+                                    .withExpressions(new ExpressionList<>(((Parenthesis) expression).getExpression(), tenantId));
                             expressions.set(i, rowConstructor);
+                        } else if (expression instanceof ParenthesedExpressionList) {
+                            ((ParenthesedExpressionList) expression).addExpression(tenantId);
                         } else {
-                            if (len - 1 == i) { // (?,?) 只有最后一个expre的时候才拼接tenantId
-                                expressions.add(tenantId);
-                                addSharedTenantExpressions(tanantIdLongValue, sharedTable, expressions);
-                            }
+                            expressions.add(tenantId);
+                            addSharedTenantExpressions(tanantIdLongValue, sharedTable, expressions);
                         }
                     }
                 } else {
