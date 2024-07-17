@@ -31,6 +31,13 @@
             <artifactId>httpasyncclient</artifactId>
         </dependency>
 
+        <!-- Spring Cloud Commons 按需引入 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-commons</artifactId>
+            <optional>true</optional>
+        </dependency>
+
         <!-- 核心模块 -->
         <dependency>
             <groupId>com.zondy.mapgis</groupId>

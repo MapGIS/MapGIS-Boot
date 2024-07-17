@@ -74,4 +74,9 @@ public class LoginUser implements Serializable {
      * 用户信息
      */
     private SysUser user;
+
+    /**
+     * 租户标识
+     */
+    private String tenantKey;
 }

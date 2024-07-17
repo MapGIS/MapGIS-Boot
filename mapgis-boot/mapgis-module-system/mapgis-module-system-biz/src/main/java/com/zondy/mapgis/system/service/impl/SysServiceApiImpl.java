@@ -77,6 +77,8 @@ public class SysServiceApiImpl implements ISysServiceApi {
         sysUserVo.setUser(sysUser);
         sysUserVo.setRoles(roles);
         sysUserVo.setPermissions(permissions);
+        SysTenant sysTenant = tenantService.selectSysTenantByTenantId(sysUser.getTenantId());
+        sysUserVo.setTenantKey(sysTenant.getTenantKey());
         return R.ok(sysUserVo);
     }
 

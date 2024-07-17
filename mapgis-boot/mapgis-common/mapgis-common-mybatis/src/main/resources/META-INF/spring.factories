@@ -1,2 +1,2 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  com.zondy.mapgis.common.mybatis.config.MybatisPlusConfig
+  com.zondy.mapgis.common.mybatis.config.MybatisPlusAutoConfig

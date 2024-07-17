@@ -56,7 +56,7 @@ public class MetricUtil {
             if (ms > MAX_DURATION_MS) {
                 logger.warn("{},time={}", logTitleFunc.apply(t), ms);
             } else {
-                EnvUtils.debug("{},time={}", logTitleFunc.apply(t), ms);
+                logger.debug("{},time={}", logTitleFunc.apply(t), ms);
             }
         });
     }
@@ -76,7 +76,7 @@ public class MetricUtil {
             if (ms > MAX_DURATION_MS) {
                 logger.warn("{},time={}", logTitle, ms);
             } else {
-                EnvUtils.debug("{},time={}", logTitle, ms);
+                logger.debug("{},time={}", logTitle, ms);
             }
         });
     }
@@ -110,7 +110,7 @@ public class MetricUtil {
             if (ms > MAX_DURATION_MS) {
                 logger.warn("{},time={}", logTitle, ms);
             } else {
-                EnvUtils.debug("{},time={}", logTitle, ms);
+                logger.debug("{},time={}", logTitle, ms);
             }
         });
     }

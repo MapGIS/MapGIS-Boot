@@ -13,6 +13,11 @@ public class SecurityConstants {
     public static final String DETAILS_TENANT_ID = "tenant_id";
 
     /**
+     * 租户标识字段
+     */
+    public static final String DETAILS_TENANT_KEY = "tenant_key";
+
+    /**
      * 用户ID字段
      */
     public static final String DETAILS_USER_ID = "user_id";

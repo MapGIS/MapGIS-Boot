@@ -13,6 +13,7 @@ import java.util.*;
  * @since 2022/3/15 18:00
  */
 public class StringUtils extends org.apache.commons.lang3.StringUtils {
+    private static final AntPathMatcher matcher = new AntPathMatcher();
     /**
      * 空字符串
      */
@@ -532,7 +533,6 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
      * @return
      */
     public static boolean isMatch(String pattern, String url) {
-        AntPathMatcher matcher = new AntPathMatcher();
         return matcher.match(pattern, url);
     }
 

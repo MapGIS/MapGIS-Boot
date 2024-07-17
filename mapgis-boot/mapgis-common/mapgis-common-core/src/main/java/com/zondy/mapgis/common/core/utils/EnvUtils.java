@@ -5,8 +5,6 @@ import cn.hutool.setting.dialect.Props;
 import com.sun.management.OperatingSystemMXBean;
 import com.zondy.mapgis.common.core.constant.Constants;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.core.env.Environment;
 
 import java.io.File;
@@ -65,11 +63,6 @@ public class EnvUtils {
      * 系统CPU架构：mips64el（国产龙芯）
      */
     public static final boolean IS_LONGXIN_LINUX = System.getProperty("os.arch").toLowerCase().contains("mips64el");
-
-    /**
-     * 调试时，在配置文件中添加配置开启调试日志'logging.level.DEBUG_LOG=debug'，默认关闭
-     */
-    public static final Logger LOGGER = LoggerFactory.getLogger("DEBUG_LOG");
 
     /**
      * 控制台输出被禁用属性名
@@ -152,11 +145,10 @@ public class EnvUtils {
     /**
      * 是否是单体版模式
      *
-     * @param env 环境对象
      * @return 结果
      */
-    public static boolean isSingleServiceMode(Environment env) {
-        return "ehcache".equals(env.getProperty("spring.cache.type"));
+    public static boolean isSingleServiceMode() {
+        return "single".equals(System.getProperty("mapgis.runMode"));
     }
 
     /**
@@ -373,15 +365,4 @@ public class EnvUtils {
         }
     }
 
-    public static void debug(String var1) {
-        if (LOGGER.isDebugEnabled()) {
-            LOGGER.debug(var1);
-        }
-    }
-
-    public static void debug(String var1, Object... var2) {
-        if (LOGGER.isDebugEnabled()) {
-            LOGGER.debug(var1, var2);
-        }
-    }
 }

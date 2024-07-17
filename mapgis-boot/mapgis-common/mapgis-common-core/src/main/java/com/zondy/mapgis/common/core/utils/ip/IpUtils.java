@@ -3,14 +3,14 @@ package com.zondy.mapgis.common.core.utils.ip;
 import cn.hutool.core.util.StrUtil;
 import com.zondy.mapgis.common.core.utils.ServletUtils;
 import com.zondy.mapgis.common.core.utils.StringUtils;
-import org.springframework.http.server.reactive.ServerHttpRequest;
 
 import javax.servlet.http.HttpServletRequest;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 
 /**
- * 获取IP方法
+ * servlet容器下获取IP方法
+ * reactive容器使用ReactiveIpUtils，解决reactive环境下不需要servlet依赖的问题
  *
  * @author xiongbo
  * @since 2022/3/15 18:00
@@ -85,56 +85,6 @@ public class IpUtils {
         ip = nomorize(ip);
 
         return getMultistageReverseProxyIp(ip);
-    }
-
-    /**
-     * 获取客户端IP
-     *
-     * @param request 请求对象
-     * @return IP地址
-     */
-    public static String getIpAddr(ServerHttpRequest request) {
-        // 根据 HttpHeaders 获取 请求 IP地址
-        String ip = request.getHeaders().getFirst("X-Forwarded-For");
-        if (StringUtils.isEmpty(ip) || UNKNOWN.equalsIgnoreCase(ip)) {
-            ip = request.getHeaders().getFirst("x-forwarded-for");
-            if (ip != null && ip.length() != 0 && !UNKNOWN.equalsIgnoreCase(ip)) {
-                // 多次反向代理后会有多个ip值，第一个ip才是真实ip
-                if (ip.contains(IP_UTILS_FLAG)) {
-                    ip = ip.split(IP_UTILS_FLAG)[0];
-                }
-            }
-        }
-        if (ip == null || ip.length() == 0 || UNKNOWN.equalsIgnoreCase(ip)) {
-            ip = request.getHeaders().getFirst("Proxy-Client-IP");
-        }
-        if (ip == null || ip.length() == 0 || UNKNOWN.equalsIgnoreCase(ip)) {
-            ip = request.getHeaders().getFirst("WL-Proxy-Client-IP");
-        }
-        if (ip == null || ip.length() == 0 || UNKNOWN.equalsIgnoreCase(ip)) {
-            ip = request.getHeaders().getFirst("HTTP_CLIENT_IP");
-        }
-        if (ip == null || ip.length() == 0 || UNKNOWN.equalsIgnoreCase(ip)) {
-            ip = request.getHeaders().getFirst("HTTP_X_FORWARDED_FOR");
-        }
-        if (ip == null || ip.length() == 0 || UNKNOWN.equalsIgnoreCase(ip)) {
-            ip = request.getHeaders().getFirst("X-Real-IP");
-        }
-        // 兼容k8s集群获取ip
-        if (StringUtils.isEmpty(ip) || UNKNOWN.equalsIgnoreCase(ip)) {
-            ip = request.getRemoteAddress().getAddress().getHostAddress();
-            if (LOCALHOST_IP1.equalsIgnoreCase(ip) || LOCALHOST_IP.equalsIgnoreCase(ip)) {
-                // 根据网卡取本机配置的IP
-                InetAddress iNet = null;
-                try {
-                    iNet = InetAddress.getLocalHost();
-                } catch (UnknownHostException e) {
-
-                }
-                ip = iNet.getHostAddress();
-            }
-        }
-        return ip;
     }
 
     /**
@@ -347,7 +297,7 @@ public class IpUtils {
         String[] s1 = ipWildCard.split("\\.");
         String[] s2 = ip.split("\\.");
         boolean isMatchedSeg = true;
-        for (int i = 0; i < s1.length && !s1[i].equals("*"); i++) {
+        for (int i = 0; i < s1.length && !"*".equals(s1[i]); i++) {
             if (!s1[i].equals(s2[i])) {
                 isMatchedSeg = false;
                 break;

@@ -55,6 +55,14 @@ public class SecurityContextHolder {
         set(SecurityConstants.DETAILS_TENANT_ID, tenantId);
     }
 
+    public static String getTenantKey() {
+        return Convert.toStr(get(SecurityConstants.DETAILS_TENANT_KEY), UserConstants.DEFAULT_TENANT_KEY);
+    }
+
+    public static void setTenantKey(String tenantKey) {
+        set(SecurityConstants.DETAILS_TENANT_KEY, tenantKey);
+    }
+
     public static Long getUserId() {
         return Convert.toLong(get(SecurityConstants.DETAILS_USER_ID), 0L);
     }

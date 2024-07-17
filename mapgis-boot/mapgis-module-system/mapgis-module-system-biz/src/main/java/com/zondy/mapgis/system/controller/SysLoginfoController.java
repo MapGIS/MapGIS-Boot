@@ -52,7 +52,7 @@ public class SysLoginfoController extends BaseController {
         List<String> ids = new ArrayList<>();
 
         // 单体版模式
-        if (EnvUtils.isSingleServiceMode(env)) {
+        if (EnvUtils.isSingleServiceMode()) {
             ids.add(env.resolvePlaceholders("${mapgis.product.full-name}-server"));
         } else {
             List<SysGatewayRoute> list = sysGatewayRouteService.selectSysGatewayRouteList(new SysGatewayRoute());

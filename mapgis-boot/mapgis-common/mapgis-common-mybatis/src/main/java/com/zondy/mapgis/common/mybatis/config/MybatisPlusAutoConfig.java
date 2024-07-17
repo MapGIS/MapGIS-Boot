@@ -27,7 +27,7 @@ import java.util.Properties;
 // 指定要扫描的Mapper类的包的路径
 @MapperScan("com.zondy.mapgis.**.mapper")
 @EnableConfigurationProperties({TenantProperties.class})
-public class MybatisPlusConfig {
+public class MybatisPlusAutoConfig {
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor(TenantProperties properties) {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();

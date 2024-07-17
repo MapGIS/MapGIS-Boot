@@ -22,6 +22,8 @@ public class MapApplication implements CommandLineRunner {
     private SysEventPublisher sysEventPublisher;
 
     public static void main(String[] args) {
+        //设置当前运行模式为单体版
+        System.setProperty("mapgis.runMode", "single");
         SpringApplication.run(MapApplication.class, args);
     }
 

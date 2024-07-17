@@ -3,6 +3,7 @@ package com.zondy.mapgis.common.core.utils;
 import cn.hutool.core.lang.Dict;
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -104,5 +105,13 @@ public class JsonUtils {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public static boolean isTypeJSONArray(String str) {
+        return StrUtil.isBlank(str) ? false : StrUtil.isWrap(StrUtil.trim(str), '[', ']');
+    }
+
+    public static boolean isTypeJSONObject(String str) {
+        return StrUtil.isBlank(str) ? false : StrUtil.isWrap(StrUtil.trim(str), '{', '}');
     }
 }

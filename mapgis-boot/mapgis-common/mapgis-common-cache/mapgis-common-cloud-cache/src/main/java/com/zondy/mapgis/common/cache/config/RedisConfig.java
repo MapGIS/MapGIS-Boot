@@ -34,7 +34,6 @@ public class RedisConfig extends CachingConfigurerSupport {
     private final GenericJackson2JsonRedisSerializer jsonRedisSerializer = SerializationUtils.createJacksonRedisSerializer();
 
     @Bean
-    @SuppressWarnings(value = {"unchecked", "rawtypes"})
     public RedisTemplate<Object, Object> redisTemplate(RedisConnectionFactory connectionFactory, RedisKeySerializer redisKeySerializer) {
         RedisTemplate<Object, Object> template = new RedisTemplate<>();
         template.setConnectionFactory(connectionFactory);

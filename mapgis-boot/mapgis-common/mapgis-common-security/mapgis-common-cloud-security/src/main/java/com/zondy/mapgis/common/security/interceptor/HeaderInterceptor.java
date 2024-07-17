@@ -43,6 +43,13 @@ public class HeaderInterceptor implements AsyncHandlerInterceptor {
                 AuthUtil.verifyLoginUserExpire(loginUser);
                 SecurityContextHolder.set(SecurityConstants.LOGIN_USER, loginUser);
 
+                String tenantKey = ServletUtils.getHeader(request, SecurityConstants.DETAILS_TENANT_KEY);
+                if (StringUtils.isEmpty(tenantKey)) {
+                    SecurityUtils.setTenantKey(String.valueOf(loginUser.getTenantKey()));
+                } else {
+                    SecurityUtils.setTenantKey(tenantKey);
+                }
+
                 // 校验租户ID
                 String tenantId = ServletUtils.getHeader(request, SecurityConstants.DETAILS_TENANT_ID);
                 if (StringUtils.isEmpty(tenantId)) {

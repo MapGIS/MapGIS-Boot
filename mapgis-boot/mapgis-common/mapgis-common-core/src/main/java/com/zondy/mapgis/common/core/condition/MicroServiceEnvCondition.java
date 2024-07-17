@@ -15,7 +15,6 @@ import org.springframework.core.type.AnnotatedTypeMetadata;
 public class MicroServiceEnvCondition implements Condition {
     @Override
     public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {
-        Environment env = context.getEnvironment();
-        return !EnvUtils.isSingleServiceMode(env);
+        return !EnvUtils.isSingleServiceMode();
     }
 }

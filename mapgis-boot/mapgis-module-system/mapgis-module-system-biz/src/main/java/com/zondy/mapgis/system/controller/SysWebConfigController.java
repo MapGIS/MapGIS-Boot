@@ -54,7 +54,7 @@ public class SysWebConfigController {
 
         systemConfig.put("version", PlatformVersion.getVersion());
         systemConfig.put("devPlatform", DevPlatform.getName());
-        systemConfig.put("serviceArch", EnvUtils.isSingleServiceMode(SpringUtils.getBean(Environment.class)) ? "SingleService" : "MicroService");
+        systemConfig.put("serviceArch", EnvUtils.isSingleServiceMode() ? "SingleService" : "MicroService");
         systemConfig.put("osName", props.getProperty("os.name"));
         systemConfig.put("osVersion", props.getProperty("os.version"));
         systemConfig.put("osUsername", props.getProperty("USERNAME"));

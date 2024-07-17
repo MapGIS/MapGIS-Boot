@@ -45,6 +45,13 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
             authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
             SecurityContextHolder.getContext().setAuthentication(authenticationToken);
 
+            String tenantkey = ServletUtils.getHeader(request, SecurityConstants.DETAILS_TENANT_KEY);
+            if (StringUtils.isEmpty(tenantkey)) {
+                SecurityUtils.setTenantKey(String.valueOf(loginUser.getTenantKey()));
+            } else {
+                SecurityUtils.setTenantKey(tenantkey);
+            }
+
             // 校验租户ID
             String tenantId = ServletUtils.getHeader(request, SecurityConstants.DETAILS_TENANT_ID);
             if (StringUtils.isEmpty(tenantId)) {

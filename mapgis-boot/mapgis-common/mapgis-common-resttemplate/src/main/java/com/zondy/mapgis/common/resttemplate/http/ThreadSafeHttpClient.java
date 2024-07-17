@@ -8,7 +8,9 @@ import org.apache.http.HttpEntity;
 import org.apache.http.HttpStatus;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.methods.HttpPost;
 import org.apache.http.client.methods.HttpUriRequest;
+import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.util.EntityUtils;
 
@@ -55,6 +57,17 @@ public class ThreadSafeHttpClient {
         } catch (IOException ignored) {
         }
         return 0;
+    }
+
+    public static String requestForString(final HttpUriRequest request, boolean quietly) {
+        try {
+            return getInstance().requestForStringInternal(request);
+        } catch (IOException e) {
+            if (!quietly) {
+                log.warn("HTTP ERROR -- URL：" + (request != null ? request.getURI().toString() : ""), e);
+            }
+        }
+        return null;
     }
 
     public static String getForString(String url) {
@@ -135,4 +148,21 @@ public class ThreadSafeHttpClient {
         return false;
     }
 
+    public static String postForString(String url, String data) {
+        return postForString(url, data, true);
+    }
+
+    public static String postForString(String url, String data, boolean quietly) {
+        HttpPost httpPost = new HttpPost(url);
+        httpPost.setEntity(new StringEntity(data, StandardCharsets.UTF_8));
+        long start = System.currentTimeMillis();
+        try {
+            return getInstance().requestForStringInternal(httpPost);
+        } catch (IOException e) {
+            if (!quietly) {
+                log.warn("HTTP ERROR -- POST -- URL：" + httpPost.getURI().toString() + " elapse:" + (System.currentTimeMillis() - start) + "ms", e);
+            }
+        }
+        return null;
+    }
 }

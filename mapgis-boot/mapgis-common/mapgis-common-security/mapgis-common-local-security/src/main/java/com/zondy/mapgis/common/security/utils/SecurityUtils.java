@@ -39,6 +39,25 @@ public class SecurityUtils extends BaseSecurityUtils {
         return com.zondy.mapgis.common.core.context.SecurityContextHolder.getTenantId();
     }
 
+
+    /**
+     * 设置租户标识
+     *
+     * @param tenantKey 租户标识
+     */
+    public static void setTenantKey(String tenantKey) {
+        com.zondy.mapgis.common.core.context.SecurityContextHolder.setTenantKey(tenantKey);
+    }
+
+    /**
+     * 获取租户标识
+     *
+     * @return 租户标识
+     */
+    public static String getTenantKey() {
+        return com.zondy.mapgis.common.core.context.SecurityContextHolder.getTenantKey();
+    }
+
     /**
      * 获取用户ID
      */

@@ -107,4 +107,9 @@ public class UserConstants {
      * 默认租户ID为1
      */
     public static final long DEFAULT_TENANT_ID = 1L;
+
+    /**
+     * 默认租户标识为system-tenant
+     */
+    public static final String DEFAULT_TENANT_KEY = "system-tenant";
 }
