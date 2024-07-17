@@ -27,3 +27,4 @@ feign:
 logging:
   file:
     name: ${xxx.home:home}/logs/${mapgis.product.full-name}-gateway-server
+  config: classpath:com/zondy/mapgis/common/core/logback/logback-defaults.xml

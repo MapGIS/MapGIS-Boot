@@ -3,7 +3,6 @@ package com.zondy.mapgis.common.core.condition;
 import com.zondy.mapgis.common.core.utils.EnvUtils;
 import org.springframework.context.annotation.Condition;
 import org.springframework.context.annotation.ConditionContext;
-import org.springframework.core.env.Environment;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 
 /**

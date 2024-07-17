@@ -1,1 +1,2 @@
 com.zondy.mapgis.common.mybatis.config.MybatisPlusAutoConfig
+com.zondy.mapgis.common.mybatis.config.SingleDataSourceAutoConfiguration

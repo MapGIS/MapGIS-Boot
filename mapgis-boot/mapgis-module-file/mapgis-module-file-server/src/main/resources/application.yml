@@ -2,3 +2,4 @@
 logging:
   file:
     name: ${xxx.home:home}/logs/${mapgis.product.full-name}-file-server
+  config: classpath:com/zondy/mapgis/common/core/logback/logback-defaults.xml

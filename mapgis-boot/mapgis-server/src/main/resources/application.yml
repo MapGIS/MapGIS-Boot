@@ -29,6 +29,7 @@ server:
 logging:
   file:
     name: ${xxx.home:home}/logs/${mapgis.product.full-name}-server
+  config: classpath:com/zondy/mapgis/common/core/logback/logback-defaults.xml
 
 # Spring配置
 spring:

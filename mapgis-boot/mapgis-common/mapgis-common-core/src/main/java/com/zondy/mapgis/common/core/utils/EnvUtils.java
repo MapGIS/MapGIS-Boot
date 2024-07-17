@@ -364,5 +364,4 @@ public class EnvUtils {
             return stream.map(t -> t.toFile().getName()).max(Comparator.naturalOrder()).orElse(null);
         }
     }
-
 }

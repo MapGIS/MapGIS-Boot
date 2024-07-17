@@ -1,15 +1,21 @@
 package com.zondy.mapgis.common.mybatis.config;
 
+import com.baomidou.mybatisplus.annotation.DbType;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.OptimisticLockerInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.zondy.mapgis.common.core.mybatis.JsonbTypeHandler;
 import com.zondy.mapgis.common.mybatis.config.properties.TenantProperties;
 import com.zondy.mapgis.common.mybatis.handler.AppTenantLineHandler;
 import com.zondy.mapgis.common.mybatis.handler.AppTenantLineInnerInterceptor;
 import org.apache.ibatis.mapping.DatabaseIdProvider;
 import org.apache.ibatis.mapping.VendorDatabaseIdProvider;
 import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationListener;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
@@ -66,5 +72,19 @@ public class MybatisPlusAutoConfig {
         properties.setProperty("PostgreSQL", "postgresql");
         databaseIdProvider.setProperties(properties);
         return databaseIdProvider;
+    }
+
+    @Bean
+    public ApplicationListener<ApplicationReadyEvent> mybatisPlusApplicationReadyEventListener() {
+        return event -> {
+            //为JsonTypeHandle设置数据库类型和ObjectMapper
+            ApplicationContext applicationContext = event.getApplicationContext();
+            String dbType = applicationContext.getEnvironment().getProperty("xxx.datasource.type", "postgresql");
+            JsonbTypeHandler.setDbType(DbType.getDbType(dbType));
+            ObjectMapper objectMapper = applicationContext.getBeanProvider(ObjectMapper.class).getIfAvailable();
+            if (objectMapper != null) {
+                JsonbTypeHandler.setObjectMapper(objectMapper);
+            }
+        };
     }
 }

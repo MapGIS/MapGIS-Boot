@@ -36,7 +36,6 @@ public class SecurityUtils extends BaseSecurityUtils {
         return SecurityContextHolder.getTenantId();
     }
 
-
     /**
      * 设置租户标识
      *
