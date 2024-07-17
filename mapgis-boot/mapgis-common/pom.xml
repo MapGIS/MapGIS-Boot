@@ -33,6 +33,7 @@
         <module>mapgis-common-json</module>
         <module>mapgis-common-sensitive</module>
         <module>mapgis-common-plugin</module>
+        <module>mapgis-common-async</module>
     </modules>
 
     <artifactId>mapgis-common</artifactId>

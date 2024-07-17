@@ -29,8 +29,8 @@ public class ScheduledConfig implements SchedulingConfigurer {
     public ThreadPoolTaskScheduler taskScheduler() {
         ThreadPoolTaskScheduler scheduler = new ThreadPoolTaskScheduler();
         int cpuCount = Runtime.getRuntime().availableProcessors();
-        // 根据任务数来控制 2-4
-        scheduler.setPoolSize(Math.min(4, Math.max(2, cpuCount)));
+        // 根据任务数来控制 2-16
+        scheduler.setPoolSize(Math.min(16, Math.max(2, cpuCount)));
         scheduler.setDaemon(true);
         scheduler.setThreadNamePrefix("timer-");
         return scheduler;

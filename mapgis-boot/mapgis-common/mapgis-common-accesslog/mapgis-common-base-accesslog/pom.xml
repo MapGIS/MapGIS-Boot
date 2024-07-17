@@ -23,6 +23,12 @@
             <artifactId>mapgis-common-core</artifactId>
         </dependency>
 
+        <!-- MapGIS Common Async -->
+        <dependency>
+            <groupId>com.zondy.mapgis</groupId>
+            <artifactId>mapgis-common-async</artifactId>
+        </dependency>
+
         <!-- MapGIS System Base Api -->
         <dependency>
             <groupId>com.zondy.mapgis</groupId>

@@ -101,8 +101,12 @@ public class RedisCacheServiceImpl implements ICacheService {
      */
     @Override
     public <T> T getCacheObject(final String key) {
-        ValueOperations<String, T> operation = redisTemplate.opsForValue();
-        return operation.get(key);
+        try {
+            ValueOperations<String, T> operation = redisTemplate.opsForValue();
+            return operation.get(key);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /**

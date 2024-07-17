@@ -1,4 +1,4 @@
-package com.zondy.mapgis.common.accesslog.config;
+package com.zondy.mapgis.common.async.config;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.aop.interceptor.AsyncUncaughtExceptionHandler;

@@ -5,7 +5,7 @@ import com.zondy.mapgis.common.accesslog.recorder.AsyncHttpAccessRecorder;
 import com.zondy.mapgis.common.core.utils.DateUtils;
 import com.zondy.mapgis.common.core.utils.JsonUtils;
 import com.zondy.mapgis.common.core.utils.StringUtils;
-import com.zondy.mapgis.common.core.utils.ip.IpUtils;
+import com.zondy.mapgis.common.core.utils.ip.ReactiveIpUtils;
 import com.zondy.mapgis.system.api.domain.SysHttpAccess;
 import lombok.extern.slf4j.Slf4j;
 import org.reactivestreams.Publisher;
@@ -68,7 +68,7 @@ public class HttpAccessFilter implements GlobalFilter, Ordered {
                         if (Arrays.stream(monitors).anyMatch(t -> matcher.match(t, uri))) {
                             SysHttpAccess httpAccess = new SysHttpAccess();
                             httpAccess.setAccessTime(accessTime);
-                            httpAccess.setIpaddr(IpUtils.getIpAddr(request));
+                            httpAccess.setIpaddr(ReactiveIpUtils.getClientIp(request));
                             httpAccess.setMethod(request.getMethodValue());
                             httpAccess.setQueryString(getQueryString(request));
                             httpAccess.setUrl(request.getURI().getPath());

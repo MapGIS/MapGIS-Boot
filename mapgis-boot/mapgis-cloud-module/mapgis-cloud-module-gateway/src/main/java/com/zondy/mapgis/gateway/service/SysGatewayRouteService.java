@@ -79,7 +79,7 @@ public class SysGatewayRouteService implements ApplicationEventPublisherAware {
             String status = route.getStatus();
 
             log.info("gateway route: id={}, status={}, {}", route.getId(), route.getStatus(), route.toString());
-            if (status.equals("0")) {
+            if ("0".equals(status)) {
                 addRoute(route);
             } else {
                 deleteRoute(route.getId());

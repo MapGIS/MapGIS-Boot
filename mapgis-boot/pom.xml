@@ -592,6 +592,13 @@
                 <version>${project.version}</version>
             </dependency>
 
+            <!-- MapGIS Common Async -->
+            <dependency>
+                <groupId>com.zondy.mapgis</groupId>
+                <artifactId>mapgis-common-async</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
             <!-- MapGIS System Base Api -->
             <dependency>
                 <groupId>com.zondy.mapgis</groupId>

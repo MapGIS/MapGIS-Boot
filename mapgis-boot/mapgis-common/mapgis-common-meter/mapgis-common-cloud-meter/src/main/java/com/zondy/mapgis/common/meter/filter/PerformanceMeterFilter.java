@@ -2,7 +2,7 @@ package com.zondy.mapgis.common.meter.filter;
 
 import com.zondy.mapgis.common.core.constant.SecurityConstants;
 import com.zondy.mapgis.common.core.utils.StringUtils;
-import com.zondy.mapgis.common.core.utils.ip.IpUtils;
+import com.zondy.mapgis.common.core.utils.ip.ReactiveIpUtils;
 import com.zondy.mapgis.system.api.ISysServiceApi;
 import com.zondy.mapgis.system.api.domain.SysServerPerformanceData;
 import org.reactivestreams.Publisher;
@@ -53,7 +53,7 @@ public class PerformanceMeterFilter implements GlobalFilter, Ordered {
                     serverPerformanceData.setAccessTimeMillis(start);
                     serverPerformanceData.setTime(System.currentTimeMillis() - start);
                     serverPerformanceData.setUrl(request.getURI().getPath());
-                    serverPerformanceData.setRemoteAddr(IpUtils.getIpAddr(request));
+                    serverPerformanceData.setRemoteAddr(ReactiveIpUtils.getClientIp(request));
                     serverPerformanceData.setMethod(request.getMethodValue());
                     serverPerformanceData.setQueryString(getQueryString(request));
                     serverPerformanceData.setResponseStatus((long) response.getStatusCode().value());

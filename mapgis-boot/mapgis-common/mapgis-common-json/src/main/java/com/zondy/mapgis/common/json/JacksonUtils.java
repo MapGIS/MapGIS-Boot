@@ -71,7 +71,7 @@ public class JacksonUtils {
     public static <T> T fromJson(String json, Class<T> className) {
         T t = null;
         try {
-            if (StringUtils.hasText(json)) {
+            if (StringUtils.hasText(json) && !"{}".equals(json.trim())) {
                 t = DEFAULT_OBJECT_MAPPER_CACHE.readValue(json, className);
             }
         } catch (Exception e) {
@@ -107,7 +107,7 @@ public class JacksonUtils {
     public static <T> T fromJson(String json, TypeReference<T> typeReference) {
         T t = null;
         try {
-            if (StringUtils.hasText(json)) {
+            if (StringUtils.hasText(json) && !"{}".equals(json.trim())) {
                 t = DEFAULT_OBJECT_MAPPER_CACHE.readValue(json, typeReference);
             }
         } catch (Exception e) {

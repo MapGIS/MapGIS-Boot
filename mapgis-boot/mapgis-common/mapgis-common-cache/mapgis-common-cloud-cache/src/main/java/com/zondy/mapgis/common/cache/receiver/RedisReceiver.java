@@ -2,7 +2,6 @@ package com.zondy.mapgis.common.cache.receiver;
 
 import com.zondy.mapgis.common.cache.listener.IRedisListener;
 import com.zondy.mapgis.common.core.constant.Constants;
-import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.utils.spring.SpringUtils;
 import org.springframework.beans.BeansException;
 import org.springframework.stereotype.Component;
@@ -27,11 +26,8 @@ public class RedisReceiver {
 
         try {
             IRedisListener redisListener = SpringUtils.getBean(listenerName.toString());
-            if (StringUtils.isNotNull(redisListener)) {
-                redisListener.onMessage(message);
-            }
+            redisListener.onMessage(message);
         } catch (BeansException exception) {
-
         }
     }
 }

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 
 /**
  * @author xiongbo
@@ -25,7 +26,7 @@ public class RedisKeySerializer implements RedisSerializer<String> {
     public String name;
 
     public RedisKeySerializer() {
-        this(Charset.forName("UTF8"));
+        this(StandardCharsets.UTF_8);
     }
 
     public RedisKeySerializer(Charset charset) {

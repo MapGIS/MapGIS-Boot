@@ -28,7 +28,7 @@ public class SwaggerProvider {
     public void refreshApis() {
         List<RouteDefinition> definitions = routeDefinitionLocator.getRouteDefinitions().collectList().block();
 
-        definitions.stream().filter(routeDefinition -> !routeDefinition.getId().equals("openapi"))
+        definitions.stream().filter(routeDefinition -> !"openapi".equals(routeDefinition.getId()))
                 .forEach(routeDefinition -> routeDefinition.getPredicates().stream()
                         .filter(predicateDefinition -> "Path".equalsIgnoreCase(predicateDefinition.getName()))
                         .forEach(predicateDefinition -> {
