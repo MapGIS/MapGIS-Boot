@@ -91,7 +91,7 @@ public class SysWebConfigController {
             osName = "linux";
         }
 
-        if (osArch.equalsIgnoreCase("amd64")) {
+        if ("amd64".equalsIgnoreCase(osArch)) {
             osArch = "x86_64";
         }
 

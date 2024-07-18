@@ -31,6 +31,7 @@ public class MinioSysFileServiceImpl extends FileStorageServiceImpl {
      * @return 访问地址
      * @throws Exception
      */
+    @Override
     public String uploadFile(MultipartFile file) throws Exception {
         String fileName = FileUploadUtils.extractFilename(file);
         InputStream inputStream = file.getInputStream();

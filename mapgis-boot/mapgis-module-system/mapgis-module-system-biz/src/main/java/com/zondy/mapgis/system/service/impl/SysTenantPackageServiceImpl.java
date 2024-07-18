@@ -85,6 +85,7 @@ public class SysTenantPackageServiceImpl extends ServiceImpl<SysTenantPackageMap
      *
      * @return 租户套餐集合
      */
+    @Override
     public List<SysTenantPackage> getSimpleList() {
         return sysTenantPackageMapper.getSimpleList();
     }
@@ -206,6 +207,7 @@ public class SysTenantPackageServiceImpl extends ServiceImpl<SysTenantPackageMap
      * @param tenantPackageId 租户套餐主键
      * @return
      */
+    @Override
     public void checkTenantPackage(Long tenantPackageId) {
         SysTenantPackage sysTenantPackage = selectSysTenantPackageByTenantPackageId(tenantPackageId);
 

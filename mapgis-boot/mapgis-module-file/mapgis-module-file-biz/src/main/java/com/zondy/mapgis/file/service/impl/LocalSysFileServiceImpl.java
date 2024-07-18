@@ -23,6 +23,7 @@ public class LocalSysFileServiceImpl extends FileStorageServiceImpl {
      * @return 访问地址
      * @throws Exception 异常
      */
+    @Override
     public String uploadFile(MultipartFile file) throws Exception {
         String name = FileUploadUtils.upload(fileProperties.getFullPath(), file, null);
         return fileProperties.getDomain() + fileProperties.getPrefix() + name;

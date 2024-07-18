@@ -29,7 +29,7 @@ public class SystemInitListener implements ApplicationListener<ApplicationReadyE
     public void onApplicationEvent(ApplicationReadyEvent applicationReadyEvent) {
         String context = "AnnotationConfigServletWebServerApplicationContext";
 
-        if (applicationReadyEvent.getApplicationContext().getDisplayName().indexOf(context) > -1) {
+        if (applicationReadyEvent.getApplicationContext().getDisplayName().contains(context)) {
             sysGatewayRouteService.refreshRoutesCache();
 
             HashMap<String, Object> message = new HashMap<>();

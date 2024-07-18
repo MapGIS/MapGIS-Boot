@@ -104,7 +104,7 @@ public class Constants {
     /**
      * Redis通道名称
      */
-    public static final String REDIS_TOPIC_NAME = "redis_topic";
+    public static final String REDIS_TOPIC_NAME = "mapgis-xxx-topic";
 
     /**
      * Redis Listener监听器名称key

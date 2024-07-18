@@ -160,7 +160,7 @@ public interface ISysServiceApi {
      * @param source 请求来源
      * @return 角色ID列表
      */
-    @GetMapping("/system/api/user/{userId}/roles")
+    @GetMapping("/system/api/users/{userId}/roles")
     public R<List<Long>> selectRolesByUserId(@PathVariable("userId") Long userId,
                                              @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 

@@ -34,6 +34,7 @@ public class FastDfsSysFileServiceImpl extends FileStorageServiceImpl {
      * @return 访问地址
      * @throws Exception
      */
+    @Override
     public String uploadFile(MultipartFile file) throws Exception {
         InputStream inputStream = file.getInputStream();
         StorePath storePath = storageClient.uploadFile(inputStream, file.getSize(),

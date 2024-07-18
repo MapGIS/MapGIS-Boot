@@ -43,7 +43,7 @@ public class SysTenant extends BaseEntity {
     private String tenantName;
 
     /**
-     * 角色权限
+     * 租户标识
      */
     @Schema(description = "租户标识")
     @Excel(name = "租户标识")

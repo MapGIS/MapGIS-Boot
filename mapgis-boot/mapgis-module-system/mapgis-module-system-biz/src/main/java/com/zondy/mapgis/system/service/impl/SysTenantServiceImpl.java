@@ -110,6 +110,7 @@ public class SysTenantServiceImpl implements ISysTenantService {
      * @param sysTenant 租户
      * @return 结果
      */
+    @Override
     public boolean checkTenantNameUnique(SysTenant sysTenant) {
         Long tenantId = StringUtils.isNull(sysTenant.getTenantId()) ? -1L : sysTenant.getTenantId();
         SysTenant info = sysTenantMapper.checkTenantNameUnique(sysTenant.getTenantName());
@@ -125,6 +126,7 @@ public class SysTenantServiceImpl implements ISysTenantService {
      * @param sysTenant 租户
      * @return 结果
      */
+    @Override
     public boolean checkTenantKeyUnique(SysTenant sysTenant) {
         Long tenantId = StringUtils.isNull(sysTenant.getTenantId()) ? -1L : sysTenant.getTenantId();
         SysTenant info = sysTenantMapper.checkTenantKeyUnique(sysTenant.getTenantKey());

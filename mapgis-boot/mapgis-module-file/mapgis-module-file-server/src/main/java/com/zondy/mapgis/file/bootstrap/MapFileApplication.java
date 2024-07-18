@@ -21,7 +21,7 @@ import org.springframework.context.annotation.Import;
 @EnableCustomSwagger3
 @EnableMapFeignClients
 @SpringBootApplication
-@Import(ResourcesConfig.class)
+@Import({ResourcesConfig.class})
 public class MapFileApplication implements CommandLineRunner {
     @Autowired
     private UpdateSystemLogConfigListener updateSystemLogConfigListener;

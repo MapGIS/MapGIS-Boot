@@ -21,7 +21,7 @@ import org.springframework.context.annotation.Import;
 @EnableCustomSwagger3
 @EnableMapFeignClients
 @SpringBootApplication
-@Import(ScheduleConfig.class)
+@Import({ScheduleConfig.class})
 public class MapJobApplication implements CommandLineRunner {
     @Autowired
     private UpdateSystemLogConfigListener updateSystemLogConfigListener;
