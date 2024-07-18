@@ -132,6 +132,11 @@ public class Constants {
     public static final String UPDATE_HTTP_ACCESS_LOG_CONFIG_LISTENER = "updateHttpAccessLogConfigListener";
 
     /**
+     * 更新系统用户的监听器名称
+     */
+    public static final String UPDATE_SYS_USER_LISTENER = "updateSysUserListener";
+
+    /**
      * Home根目录
      */
     public static final String SERVER_HOME_PROPERTY_NAME = "xxx.home";

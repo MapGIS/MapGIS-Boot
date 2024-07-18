@@ -9,6 +9,7 @@ import com.zondy.mapgis.common.core.utils.spring.SpringUtils;
 import com.zondy.mapgis.common.datascope.annotation.DataScope;
 import com.zondy.mapgis.common.security.utils.SecurityUtils;
 import com.zondy.mapgis.system.api.domain.*;
+import com.zondy.mapgis.system.api.event.SysUserChangedEvent;
 import com.zondy.mapgis.system.api.service.ISysUserService;
 import com.zondy.mapgis.system.domain.SysPost;
 import com.zondy.mapgis.system.domain.SysUserGroupUser;
@@ -19,6 +20,7 @@ import com.zondy.mapgis.system.service.ISysDeptService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -70,6 +72,9 @@ public class SysUserServiceImpl implements ISysUserService {
 
     @Autowired
     protected Validator validator;
+
+    @Autowired
+    private ApplicationEventPublisher publisher;
 
     /**
      * 根据条件分页查询用户列表
@@ -314,7 +319,9 @@ public class SysUserServiceImpl implements ISysUserService {
         userGroupUserMapper.deleteSysUserGroupUserByUserId(userId);
         // 新增用户与用户组关联
         insertUserUserGroup(user);
-        return userMapper.updateUser(user);
+        int ret = userMapper.updateUser(user);
+        publishUserUpdateEvent(userId);
+        return ret;
     }
 
     /**
@@ -328,6 +335,7 @@ public class SysUserServiceImpl implements ISysUserService {
     public void insertUserAuth(Long userId, Long[] roleIds) {
         userRoleMapper.deleteUserRoleByUserId(userId);
         insertUserRole(userId, roleIds);
+        publishUserUpdateEvent(userId);
     }
 
     /**
@@ -343,6 +351,7 @@ public class SysUserServiceImpl implements ISysUserService {
         userGroupUserMapper.deleteSysUserGroupUserByUserId(userId);
         // 新增用户与用户组关联
         insertUserUserGroup(userId, userGroupIds);
+        publishUserUpdateEvent(userId);
     }
 
     /**
@@ -353,7 +362,9 @@ public class SysUserServiceImpl implements ISysUserService {
      */
     @Override
     public int updateUserStatus(SysUser user) {
-        return userMapper.updateUser(user);
+        int ret = userMapper.updateUser(user);
+        publishUserUpdateEvent(user.getUserId());
+        return ret;
     }
 
     /**
@@ -497,7 +508,9 @@ public class SysUserServiceImpl implements ISysUserService {
         userRoleMapper.deleteUserRoleByUserId(userId);
         // 删除用户与岗位表
         userPostMapper.deleteUserPostByUserId(userId);
-        return userMapper.deleteUserById(userId);
+        int ret = userMapper.deleteUserById(userId);
+        publishUserDeleteEvent(new Long[]{userId});
+        return ret;
     }
 
     /**
@@ -517,7 +530,9 @@ public class SysUserServiceImpl implements ISysUserService {
         userRoleMapper.deleteUserRole(userIds);
         // 删除用户与岗位关联
         userPostMapper.deleteUserPost(userIds);
-        return userMapper.deleteUserByIds(userIds);
+        int rows = userMapper.deleteUserByIds(userIds);
+        publishUserDeleteEvent(userIds);
+        return rows;
     }
 
     /**
@@ -578,5 +593,19 @@ public class SysUserServiceImpl implements ISysUserService {
             successMsg.insert(0, "恭喜您，数据已全部导入成功！共 " + successNum + " 条，数据如下：");
         }
         return successMsg.toString();
+    }
+
+    /**
+     * 发布用户更新事件
+     */
+    public void publishUserUpdateEvent(long userId) {
+        publisher.publishEvent(new SysUserChangedEvent(this, userId));
+    }
+
+    /**
+     * 发布用户删除事件
+     */
+    public void publishUserDeleteEvent(Long[] userIds) {
+        publisher.publishEvent(new SysUserChangedEvent(this, userIds, true));
     }
 }

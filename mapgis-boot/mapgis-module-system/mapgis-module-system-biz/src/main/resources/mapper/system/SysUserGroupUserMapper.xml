@@ -16,6 +16,15 @@
         </foreach>
     </insert>
 
+    <select id="selectSysUserGroupUserListByUserGroupIds" parameterType="Long[]" resultMap="SysUserGroupUserResult">
+        select user_id, user_group_id
+        from sys_user_group_user
+        where user_group_id in
+        <foreach item="userGroupId" collection="array" open="(" separator="," close=")">
+            #{userGroupId}
+        </foreach>
+    </select>
+
     <delete id="deleteSysUserGroupUserByUserGroupId" parameterType="Long">
         delete
         from sys_user_group_user

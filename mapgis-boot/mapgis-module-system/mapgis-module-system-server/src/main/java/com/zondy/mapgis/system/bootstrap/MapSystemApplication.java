@@ -5,6 +5,7 @@ import com.zondy.mapgis.common.core.constant.Constants;
 import com.zondy.mapgis.common.security.annotation.EnableMapConfig;
 import com.zondy.mapgis.common.security.annotation.EnableMapFeignClients;
 import com.zondy.mapgis.common.swagger.annotation.EnableCustomSwagger3;
+import com.zondy.mapgis.system.listener.SysUserChangedListener;
 import com.zondy.mapgis.system.listener.SystemInitListener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -25,7 +26,7 @@ import java.util.HashMap;
 @EnableCustomSwagger3
 @EnableMapFeignClients
 @SpringBootApplication(exclude = {LdapAutoConfiguration.class})
-@Import(SystemInitListener.class)
+@Import({SystemInitListener.class, SysUserChangedListener.class})
 public class MapSystemApplication implements CommandLineRunner {
     @Autowired
     private ICacheService cacheService;

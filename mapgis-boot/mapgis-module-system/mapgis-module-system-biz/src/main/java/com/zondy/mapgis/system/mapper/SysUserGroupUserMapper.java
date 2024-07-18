@@ -20,6 +20,14 @@ public interface SysUserGroupUserMapper {
     public int batchSysUserGroupUser(List<SysUserGroupUser> sysUserGroupUserList);
 
     /**
+     * 根据用户组id数组获取用户组下所有用户关联信息
+     *
+     * @param userGroupIds 用户组id数组
+     * @return 用户组下所有用户关联信息
+     */
+    public List<SysUserGroupUser> selectSysUserGroupUserListByUserGroupIds(Long[] userGroupIds);
+
+    /**
      * 删除用户组和用户关联
      *
      * @param userGroupId 用户组和用户关联主键

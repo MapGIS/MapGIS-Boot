@@ -100,6 +100,11 @@ public class RemoteSysServiceApiFallbackFactory implements FallbackFactory<ISysS
             }
 
             @Override
+            public R<SysUser> getSysUserById(Long userId, String source) {
+                return R.fail("获取指定用户详情失败:" + throwable.getMessage());
+            }
+
+            @Override
             public R<Map<String, Object>> getMonitorInfo(@RequestHeader(SecurityConstants.FROM_SOURCE) String source) {
                 return R.fail("获取实时监控信息失败:" + throwable.getMessage());
             }
@@ -114,6 +119,12 @@ public class RemoteSysServiceApiFallbackFactory implements FallbackFactory<ISysS
             @Override
             public R<SysTenant> getTenantInfo(Long tenantId, String source) {
                 return R.fail("获取租户信息失败:" + throwable.getMessage());
+            }
+
+
+            @Override
+            public R<List<SysTenant>> getTenantList(SysTenant sysTenant, String source) {
+                return R.fail("获取所有租户信息失败:" + throwable.getMessage());
             }
         };
     }

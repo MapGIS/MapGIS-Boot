@@ -164,6 +164,18 @@ public class SysServiceApiController extends BaseController {
     }
 
     /**
+     * 获取指定用户的角色列表
+     *
+     * @param userId 用户id
+     * @return 角色ID列表
+     */
+    @InnerAuth
+    @GetMapping("/users/{userId}")
+    public R<SysUser> getSysUserById(@PathVariable("userId") Long userId) {
+        return sysServiceApi.getSysUserById(userId, "");
+    }
+
+    /**
      * 获取实时的监控信息
      *
      * @return 监控信息
@@ -197,5 +209,17 @@ public class SysServiceApiController extends BaseController {
     @GetMapping("/tenant/{tenantId}")
     R<SysTenant> getTenantInfo(@PathVariable("tenantId") Long tenantId) {
         return sysServiceApi.getTenantInfo(tenantId, "");
+    }
+
+    /**
+     * 获取所有租户信息
+     *
+     * @param sysTenant 查询条件
+     * @return 所有租户信息
+     */
+    @InnerAuth
+    @PostMapping("/tenant/list")
+    R<List<SysTenant>> getTenantInfo(@RequestBody SysTenant sysTenant) {
+        return sysServiceApi.getTenantList(sysTenant, "");
     }
 }

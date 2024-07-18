@@ -8,6 +8,7 @@ import com.zondy.mapgis.common.security.utils.SecurityUtils;
 import com.zondy.mapgis.system.api.domain.SysRole;
 import com.zondy.mapgis.system.api.domain.SysUser;
 import com.zondy.mapgis.system.api.domain.SysUserRole;
+import com.zondy.mapgis.system.api.event.SysUserChangedEvent;
 import com.zondy.mapgis.system.api.service.ISysRoleService;
 import com.zondy.mapgis.system.domain.SysRoleDept;
 import com.zondy.mapgis.system.domain.SysRoleMenu;
@@ -16,6 +17,7 @@ import com.zondy.mapgis.system.mapper.SysRoleMapper;
 import com.zondy.mapgis.system.mapper.SysRoleMenuMapper;
 import com.zondy.mapgis.system.mapper.SysUserRoleMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,6 +43,9 @@ public class SysRoleServiceImpl implements ISysRoleService {
 
     @Autowired
     private SysRoleDeptMapper roleDeptMapper;
+
+    @Autowired
+    private ApplicationEventPublisher publisher;
 
     /**
      * 根据条件分页查询角色数据
@@ -338,7 +343,9 @@ public class SysRoleServiceImpl implements ISysRoleService {
     @Override
     public int deleteAuthUser(SysUserRole userRole) {
         checkUserAllowed(userRole.getUserId());
-        return userRoleMapper.deleteUserRoleInfo(userRole);
+        int rows = userRoleMapper.deleteUserRoleInfo(userRole);
+        publishUserUpdateEvent(new Long[]{userRole.getUserId()});
+        return rows;
     }
 
     /**
@@ -353,7 +360,9 @@ public class SysRoleServiceImpl implements ISysRoleService {
         for (Long userId : userIds) {
             checkUserAllowed(userId);
         }
-        return userRoleMapper.deleteUserRoleInfos(roleId, userIds);
+        int rows = userRoleMapper.deleteUserRoleInfos(roleId, userIds);
+        publishUserUpdateEvent(userIds);
+        return rows;
     }
 
     /**
@@ -373,7 +382,9 @@ public class SysRoleServiceImpl implements ISysRoleService {
             ur.setRoleId(roleId);
             list.add(ur);
         }
-        return userRoleMapper.batchUserRole(list);
+        int rows = userRoleMapper.batchUserRole(list);
+        publishUserUpdateEvent(userIds);
+        return rows;
     }
 
     /**
@@ -385,5 +396,12 @@ public class SysRoleServiceImpl implements ISysRoleService {
         if (userId != null && 1L == userId) {
             throw new ServiceException("不允许操作超级管理员用户");
         }
+    }
+
+    /**
+     * 发布用户更新事件
+     */
+    public void publishUserUpdateEvent(Long[] userIds) {
+        publisher.publishEvent(new SysUserChangedEvent(this, userIds));
     }
 }

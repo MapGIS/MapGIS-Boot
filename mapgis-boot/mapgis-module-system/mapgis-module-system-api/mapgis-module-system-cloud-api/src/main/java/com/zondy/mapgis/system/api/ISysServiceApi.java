@@ -154,6 +154,17 @@ public interface ISysServiceApi {
     public R<Boolean> saveAccessLog(@RequestBody SysHttpAccess httpAccess, @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 
     /**
+     * 获取指定用户的详情
+     *
+     * @param userId 用户id
+     * @param source 请求来源
+     * @return 用户的详情
+     */
+    @GetMapping("/system/api/users/{userId}")
+    public R<SysUser> getSysUserById(@PathVariable("userId") Long userId,
+                                     @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
+
+    /**
      * 获取指定用户的角色列表
      *
      * @param userId 用户id
@@ -193,4 +204,15 @@ public interface ISysServiceApi {
     @GetMapping("/system/api/tenant/{tenantId}")
     R<SysTenant> getTenantInfo(@PathVariable("tenantId") Long tenantId,
                                @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
+
+    /**
+     * 获取所有租户信息
+     *
+     * @param sysTenant 查询条件
+     * @param source    请求来源
+     * @return 所有租户信息
+     */
+    @PostMapping("/system/api/tenant/list")
+    R<List<SysTenant>> getTenantList(@RequestBody SysTenant sysTenant,
+                                     @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 }

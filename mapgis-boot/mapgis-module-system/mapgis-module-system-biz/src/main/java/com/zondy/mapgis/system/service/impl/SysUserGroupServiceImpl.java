@@ -3,6 +3,7 @@ package com.zondy.mapgis.system.service.impl;
 import com.zondy.mapgis.common.core.constant.UserConstants;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.system.api.domain.SysUserGroup;
+import com.zondy.mapgis.system.api.event.SysUserChangedEvent;
 import com.zondy.mapgis.system.domain.SysUserGroupRole;
 import com.zondy.mapgis.system.domain.SysUserGroupUser;
 import com.zondy.mapgis.system.mapper.SysUserGroupMapper;
@@ -10,10 +11,13 @@ import com.zondy.mapgis.system.mapper.SysUserGroupRoleMapper;
 import com.zondy.mapgis.system.mapper.SysUserGroupUserMapper;
 import com.zondy.mapgis.system.service.ISysUserGroupService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 用户组Service业务层处理
@@ -31,6 +35,9 @@ public class SysUserGroupServiceImpl implements ISysUserGroupService {
 
     @Autowired
     private SysUserGroupRoleMapper sysUserGroupRoleMapper;
+
+    @Autowired
+    private ApplicationEventPublisher publisher;
 
     /**
      * 查询所有用户组
@@ -93,6 +100,8 @@ public class SysUserGroupServiceImpl implements ISysUserGroupService {
         insertUserGroupUser(sysUserGroup);
         // 新增用户组与与角色关联
         insertUserGroupRole(sysUserGroup);
+
+        publishUserUpdateEvent(sysUserGroup.getUserIds());
         return rows;
     }
 
@@ -105,6 +114,8 @@ public class SysUserGroupServiceImpl implements ISysUserGroupService {
     @Override
     public int updateSysUserGroup(SysUserGroup sysUserGroup) {
         Long userGroupId = sysUserGroup.getUserGroupId();
+        // 之前关联的用户id信息
+        List<SysUserGroupUser> oldUserGroupUserList = sysUserGroupUserMapper.selectSysUserGroupUserListByUserGroupIds(new Long[]{userGroupId});
         // 删除用户组与用户关联
         sysUserGroupUserMapper.deleteSysUserGroupUserByUserGroupId(userGroupId);
         // 新增用户组与用户关联
@@ -113,7 +124,14 @@ public class SysUserGroupServiceImpl implements ISysUserGroupService {
         sysUserGroupRoleMapper.deleteSysUserGroupRoleByUserGroupId(userGroupId);
         // 新增用户组与角色关联
         insertUserGroupRole(sysUserGroup);
-        return sysUserGroupMapper.updateSysUserGroup(sysUserGroup);
+        int rows = sysUserGroupMapper.updateSysUserGroup(sysUserGroup);
+
+        // 之前关联的userId及现在关联的userId均要通知变更
+        List<Long> userIds = oldUserGroupUserList.stream().map(SysUserGroupUser::getUserId).collect(Collectors.toList());
+        userIds.addAll(Arrays.asList(sysUserGroup.getUserIds()));
+        publishUserUpdateEvent(userIds.toArray(new Long[0]));
+
+        return rows;
     }
 
     /**
@@ -124,11 +142,16 @@ public class SysUserGroupServiceImpl implements ISysUserGroupService {
      */
     @Override
     public int deleteSysUserGroupByUserGroupIds(Long[] userGroupIds) {
+        // 之前关联的用户id信息
+        List<SysUserGroupUser> oldUserGroupUserList = sysUserGroupUserMapper.selectSysUserGroupUserListByUserGroupIds(userGroupIds);
         // 删除用户组与用户关联
         sysUserGroupUserMapper.deleteSysUserGroupUserByUserGroupIds(userGroupIds);
         // 删除用户组与角色关联
         sysUserGroupRoleMapper.deleteSysUserGroupRoleByUserGroupIds(userGroupIds);
-        return sysUserGroupMapper.deleteSysUserGroupByUserGroupIds(userGroupIds);
+        int rows = sysUserGroupMapper.deleteSysUserGroupByUserGroupIds(userGroupIds);
+        // 通知之前已关联的用户id
+        publishUserUpdateEvent(oldUserGroupUserList.stream().map(SysUserGroupUser::getUserId).toArray(Long[]::new));
+        return rows;
     }
 
     /**
@@ -139,11 +162,16 @@ public class SysUserGroupServiceImpl implements ISysUserGroupService {
      */
     @Override
     public int deleteSysUserGroupByUserGroupId(Long userGroupId) {
+        // 之前关联的用户id信息
+        List<SysUserGroupUser> oldUserGroupUserList = sysUserGroupUserMapper.selectSysUserGroupUserListByUserGroupIds(new Long[]{userGroupId});
         // 删除用户组与用户关联
         sysUserGroupUserMapper.deleteSysUserGroupUserByUserGroupId(userGroupId);
         // 删除用户组与角色关联
         sysUserGroupRoleMapper.deleteSysUserGroupRoleByUserGroupId(userGroupId);
-        return sysUserGroupMapper.deleteSysUserGroupByUserGroupId(userGroupId);
+        int rows = sysUserGroupMapper.deleteSysUserGroupByUserGroupId(userGroupId);
+        // 通知之前已关联的用户id
+        publishUserUpdateEvent(oldUserGroupUserList.stream().map(SysUserGroupUser::getUserId).toArray(Long[]::new));
+        return rows;
     }
 
     /**
@@ -202,5 +230,12 @@ public class SysUserGroupServiceImpl implements ISysUserGroupService {
             }
             sysUserGroupRoleMapper.batchSysUserGroupRole(list);
         }
+    }
+
+    /**
+     * 发布用户更新事件
+     */
+    private void publishUserUpdateEvent(Long[] userIds) {
+        publisher.publishEvent(new SysUserChangedEvent(this, userIds));
     }
 }

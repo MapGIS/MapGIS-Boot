@@ -196,6 +196,11 @@ public class SysServiceApiImpl implements ISysServiceApi {
     }
 
     @Override
+    public R<SysUser> getSysUserById(Long userId, String source) {
+        return R.ok(userService.selectUserById(userId));
+    }
+
+    @Override
     public R<Map<String, Object>> getMonitorInfo(String source) {
         return R.ok(sysServerMonitorService.getMonitorInfo());
     }
@@ -205,9 +210,13 @@ public class SysServiceApiImpl implements ISysServiceApi {
         return R.ok(sysServerMonitorService.getMonitorInfoBetweenTime(beginTime, endTime));
     }
 
-
     @Override
     public R<SysTenant> getTenantInfo(Long tenantId, String source) {
         return R.ok(tenantService.selectSysTenantByTenantId(tenantId));
+    }
+
+    @Override
+    public R<List<SysTenant>> getTenantList(SysTenant sysTenant, String source) {
+        return R.ok(tenantService.selectSysTenantList(sysTenant));
     }
 }
