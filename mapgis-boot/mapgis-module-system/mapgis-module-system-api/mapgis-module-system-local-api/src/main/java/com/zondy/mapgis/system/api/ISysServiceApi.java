@@ -140,6 +140,15 @@ public interface ISysServiceApi {
     public R<List<Long>> selectRolesByUserId(Long userId, String source);
 
     /**
+     * 获取指定用户的详情
+     *
+     * @param userId 用户id
+     * @param source 请求来源
+     * @return 用户的详情
+     */
+    public R<SysUser> getSysUserById(Long userId, String source);
+
+    /**
      * 获取实时的监控信息
      *
      * @return 监控信息
@@ -163,4 +172,13 @@ public interface ISysServiceApi {
      * @return 租户信息
      */
     R<SysTenant> getTenantInfo(Long tenantId, String source);
+
+    /**
+     * 获取所有租户信息
+     *
+     * @param sysTenant 查询条件
+     * @param source    请求来源
+     * @return 所有租户信息
+     */
+    R<List<SysTenant>> getTenantList(SysTenant sysTenant, String source);
 }
