@@ -121,7 +121,6 @@ public class RemoteSysServiceApiFallbackFactory implements FallbackFactory<ISysS
                 return R.fail("获取租户信息失败:" + throwable.getMessage());
             }
 
-
             @Override
             public R<List<SysTenant>> getTenantList(SysTenant sysTenant, String source) {
                 return R.fail("获取所有租户信息失败:" + throwable.getMessage());

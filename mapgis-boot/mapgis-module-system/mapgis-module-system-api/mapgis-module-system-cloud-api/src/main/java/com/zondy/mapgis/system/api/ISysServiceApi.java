@@ -154,17 +154,6 @@ public interface ISysServiceApi {
     public R<Boolean> saveAccessLog(@RequestBody SysHttpAccess httpAccess, @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 
     /**
-     * 获取指定用户的详情
-     *
-     * @param userId 用户id
-     * @param source 请求来源
-     * @return 用户的详情
-     */
-    @GetMapping("/system/api/users/{userId}")
-    public R<SysUser> getSysUserById(@PathVariable("userId") Long userId,
-                                     @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
-
-    /**
      * 获取指定用户的角色列表
      *
      * @param userId 用户id
@@ -174,6 +163,17 @@ public interface ISysServiceApi {
     @GetMapping("/system/api/users/{userId}/roles")
     public R<List<Long>> selectRolesByUserId(@PathVariable("userId") Long userId,
                                              @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
+
+    /**
+     * 获取指定用户的详情
+     *
+     * @param userId 用户id
+     * @param source 请求来源
+     * @return 用户的详情
+     */
+    @GetMapping("/system/api/users/{userId}")
+    public R<SysUser> getSysUserById(@PathVariable("userId") Long userId,
+                                     @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 
     /**
      * 获取实时的监控信息

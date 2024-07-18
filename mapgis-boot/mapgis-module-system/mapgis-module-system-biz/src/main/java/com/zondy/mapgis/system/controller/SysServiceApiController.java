@@ -164,10 +164,10 @@ public class SysServiceApiController extends BaseController {
     }
 
     /**
-     * 获取指定用户的角色列表
+     * 获取指定用户的详情
      *
      * @param userId 用户id
-     * @return 角色ID列表
+     * @return 用户的详情
      */
     @InnerAuth
     @GetMapping("/users/{userId}")
