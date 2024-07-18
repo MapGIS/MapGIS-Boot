@@ -109,6 +109,13 @@
             <artifactId>mapgis-common-plugin</artifactId>
         </dependency>
 
+        <!-- MapGIS Common WebResources -->
+        <dependency>
+            <groupId>com.zondy.mapgis</groupId>
+            <artifactId>mapgis-common-webresources</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
         <!-- 系统模块 -->
         <dependency>
             <groupId>com.zondy.mapgis</groupId>

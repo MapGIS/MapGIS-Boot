@@ -34,6 +34,7 @@
         <module>mapgis-common-sensitive</module>
         <module>mapgis-common-plugin</module>
         <module>mapgis-common-async</module>
+        <module>mapgis-common-webresources</module>
     </modules>
 
     <artifactId>mapgis-common</artifactId>

@@ -73,4 +73,8 @@ public class BaseStaticResourceController {
     public ResponseEntity<?> dispatchManagerHtml() {
         return getFrontResource(ResourceConstants.MANAGER_UI_LOCATION + "/index.html");
     }
+
+    public ResponseEntity<?> dispatchWebHtml() {
+        return getFrontResource(ResourceConstants.WEB_UI_LOCATION + "/index.html");
+    }
 }

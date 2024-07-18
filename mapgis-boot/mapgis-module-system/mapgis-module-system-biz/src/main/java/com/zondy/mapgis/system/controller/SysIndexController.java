@@ -42,4 +42,14 @@ public class SysIndexController extends BaseStaticResourceController {
     public ResponseEntity<?> getManagerFrontend() {
         return dispatchManagerHtml();
     }
+
+    /**
+     * 系统Web应用首页
+     *
+     * @return
+     */
+    @GetMapping("/${mapgis.product.name}/web/**")
+    public ResponseEntity<?> getWebFrontend() {
+        return dispatchWebHtml();
+    }
 }
