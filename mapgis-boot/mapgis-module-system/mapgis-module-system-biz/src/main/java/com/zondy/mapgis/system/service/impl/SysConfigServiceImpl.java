@@ -147,22 +147,29 @@ public class SysConfigServiceImpl implements ISysConfigService {
 
             message.put(Constants.REDIS_LISTENER_NAME, Constants.UPDATE_CAS_CONFIG_LISTENER);
             cacheService.convertAndSend(Constants.REDIS_TOPIC_NAME, message);
-        }
-
-        if (config.getConfigKey().equals(ConfigConstants.CONFIG_KEY_LOG)) {
+        } else if (config.getConfigKey().equals(ConfigConstants.CONFIG_KEY_LOG)) {
             // 需要通知系统日志配置更新（单体版有效）
             sysEventPublisher.publishConfigEvent(SysEventConstants.UPDATE_SYSTEM_LOG, null);
 
             // 需要通知HTTP访问日志配置更新（单体版有效）
             sysEventPublisher.publishConfigEvent(SysEventConstants.UPDATE_HTTP_ACCESS_LOG, null);
 
-            // 下面借助Redis的事假机制通知CAS配置更新（微服务版有效）
+            // 下面借助Redis的事假机制通知日志配置更新（微服务版有效）
             HashMap<String, Object> message = new HashMap<>();
 
             message.put(Constants.REDIS_LISTENER_NAME, Constants.UPDATE_SYSTEM_LOG_CONFIG_LISTENER);
             cacheService.convertAndSend(Constants.REDIS_TOPIC_NAME, message);
 
             message.put(Constants.REDIS_LISTENER_NAME, Constants.UPDATE_HTTP_ACCESS_LOG_CONFIG_LISTENER);
+            cacheService.convertAndSend(Constants.REDIS_TOPIC_NAME, message);
+        } else {
+            // 需要通知系统配置更新（单体版有效）
+            sysEventPublisher.publishConfigEvent(SysEventConstants.UPDATE_SYS_CONFIG, config.getConfigKey());
+
+            // 下面借助Redis的事假机制通知系统配置更新（微服务版有效）
+            HashMap<String, Object> message = new HashMap<>();
+            message.put(Constants.REDIS_LISTENER_NAME, Constants.UPDATE_SYS_CONFIG_LISTENER);
+            message.put(Constants.REDIS_KEY_SYS_CONFIG_KEY, config.getConfigKey());
             cacheService.convertAndSend(Constants.REDIS_TOPIC_NAME, message);
         }
         return row;

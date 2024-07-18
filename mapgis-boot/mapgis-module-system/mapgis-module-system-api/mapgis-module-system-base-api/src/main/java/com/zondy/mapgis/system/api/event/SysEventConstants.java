@@ -21,4 +21,9 @@ public class SysEventConstants {
      * 更新访问日志配置
      */
     public static final String UPDATE_HTTP_ACCESS_LOG = "UPDATE_HTTP_ACCESS_LOG";
+
+    /**
+     * 更新系统配置
+     */
+    public static final String UPDATE_SYS_CONFIG = "UPDATE_SYS_CONFIG";
 }

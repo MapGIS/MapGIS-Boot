@@ -37,7 +37,8 @@ public class SystemInitListener implements ApplicationListener<ApplicationReadyE
             String[] events = {
                     Constants.UPDATE_CAS_CONFIG_LISTENER,
                     Constants.UPDATE_SYSTEM_LOG_CONFIG_LISTENER,
-                    Constants.UPDATE_HTTP_ACCESS_LOG_CONFIG_LISTENER};
+                    Constants.UPDATE_HTTP_ACCESS_LOG_CONFIG_LISTENER,
+                    Constants.REFRESH_ROUTES_LISTENER};
 
             for (String event : events) {
                 message.put(Constants.REDIS_LISTENER_NAME, event);

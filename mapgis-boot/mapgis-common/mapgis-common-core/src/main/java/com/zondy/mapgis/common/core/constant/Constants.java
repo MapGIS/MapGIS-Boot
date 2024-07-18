@@ -112,6 +112,11 @@ public class Constants {
     public static final String REDIS_LISTENER_NAME = "listenerName";
 
     /**
+     * Redis消息中系统配置键名称
+     */
+    public static final String REDIS_KEY_SYS_CONFIG_KEY = "sysConfigKey";
+
+    /**
      * 刷新网关路由表的监听器名称
      */
     public static final String REFRESH_ROUTES_LISTENER = "refreshRoutesListener";
@@ -130,6 +135,11 @@ public class Constants {
      * 更新HTTP访问日志配置的监听器名称
      */
     public static final String UPDATE_HTTP_ACCESS_LOG_CONFIG_LISTENER = "updateHttpAccessLogConfigListener";
+
+    /**
+     * 更新系统配置的监听器名称
+     */
+    public static final String UPDATE_SYS_CONFIG_LISTENER = "updateSysConfigListener";
 
     /**
      * 更新系统用户的监听器名称
