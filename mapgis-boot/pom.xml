@@ -62,7 +62,7 @@
         <velocity.version>2.3</velocity.version>
         <grok.version>0.1.9</grok.version>
         <guava.version>30.0-jre</guava.version>
-        <mybatis-plus.version>3.5.6</mybatis-plus.version>
+        <mybatis-plus.version>3.5.7</mybatis-plus.version>
         <mybatis-plus-join.version>1.4.12</mybatis-plus-join.version>
         <xstream.version>1.4.17</xstream.version>
         <jts.version>1.18.2</jts.version>
