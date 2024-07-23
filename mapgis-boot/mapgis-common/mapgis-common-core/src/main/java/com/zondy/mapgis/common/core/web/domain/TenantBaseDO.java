@@ -14,7 +14,6 @@ import lombok.experimental.Accessors;
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
 public abstract class TenantBaseDO extends BaseDO {
-
     /**
      * 租户id
      */
