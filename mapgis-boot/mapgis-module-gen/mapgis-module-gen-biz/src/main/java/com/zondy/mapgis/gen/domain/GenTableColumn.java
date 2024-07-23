@@ -1,6 +1,5 @@
 package com.zondy.mapgis.gen.domain;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.web.domain.TenantEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -195,7 +194,7 @@ public class GenTableColumn extends TenantEntity {
     public static boolean isSuperColumn(String javaField) {
         return StringUtils.equalsAnyIgnoreCase(javaField,
                 // BaseEntity
-                "createBy", "createTime", "updateBy", "updateTime", "remark",
+                "createBy", "createTime", "updateBy", "updateTime",
                 // TreeEntity
                 "parentName", "parentId", "orderNum", "ancestors");
     }

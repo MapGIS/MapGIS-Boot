@@ -3,11 +3,15 @@ package ${packageName}.domain;
 #foreach ($import in $importList)
 import ${import};
 #end
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.zondy.mapgis.common.core.annotation.Excel;
 #if($table.crud || $table.sub)
-import com.zondy.mapgis.common.core.web.domain.BaseEntity;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.zondy.mapgis.common.core.web.domain.BaseDO;
 #elseif($table.tree)
-import com.zondy.mapgis.common.core.web.domain.TreeEntity;
+import com.zondy.mapgis.common.core.web.domain.TreeBaseDO;
 #end
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -21,13 +25,14 @@ import lombok.experimental.Accessors;
  * @date ${datetime}
  */
 #if($table.crud || $table.sub)
-    #set($Entity="BaseEntity")
+    #set($Entity="BaseDO")
 #elseif($table.tree)
-    #set($Entity="TreeEntity")
+    #set($Entity="TreeBaseDO")
 #end
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
+@TableName("${tableName}")
 @Schema(name = "${functionName}对象")
 public class ${ClassName} extends ${Entity} {
     private static final long serialVersionUID = 1L;
@@ -54,6 +59,9 @@ public class ${ClassName} extends ${Entity} {
     @Excel(name = "${comment}")
 #end
 #end
+#if($column.pk)
+    @TableId(type = IdType.AUTO)
+#end
     private $column.javaType $column.javaField;
 
 #end
@@ -62,7 +70,8 @@ public class ${ClassName} extends ${Entity} {
     /**
      * $table.subTable.functionName信息
      */
+    @Schema(description = "$table.subTable.functionName列表")
+    @TableField(exist = false)
     private List<${subClassName}> ${subclassName}List;
-
 #end
 }

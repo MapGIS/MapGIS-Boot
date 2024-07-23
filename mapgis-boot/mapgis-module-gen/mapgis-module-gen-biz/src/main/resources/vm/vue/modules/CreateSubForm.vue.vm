@@ -2,7 +2,7 @@
   <!-- 增加修改 -->
   <pop-dialog
     :mode="formMode"
-    :title="subTable.functionName"
+    title="$subTable.functionName"
     width="35%"
     :visible="open"
     @ok="submitForm"

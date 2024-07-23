@@ -1,16 +1,11 @@
 package ${packageName}.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-#foreach ($column in $columns)
-#if($column.javaField == 'createTime' || $column.javaField == 'updateTime')
-import com.zondy.mapgis.common.core.utils.DateUtils;
-#break
-#end
-#end
-#if($table.sub)
-import java.util.ArrayList;
-
 import com.zondy.mapgis.common.core.utils.StringUtils;
+#if($table.sub)
+import java.util.Arrays;
 import org.springframework.transaction.annotation.Transactional;
 import ${packageName}.domain.${subClassName};
 #end
@@ -21,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * ${functionName}Service业务层处理
@@ -34,17 +30,6 @@ public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${C
     private ${ClassName}Mapper ${className}Mapper;
 
     /**
-     * 查询${functionName}
-     *
-     * @param ${pkColumn.javaField} ${functionName}主键
-     * @return ${functionName}
-     */
-    @Override
-    public ${ClassName} select${ClassName}By${pkColumn.capJavaField}(${pkColumn.javaType} ${pkColumn.javaField}) {
-        return ${className}Mapper.select${ClassName}By${pkColumn.capJavaField}(${pkColumn.javaField});
-    }
-
-    /**
      * 查询${functionName}列表
      *
      * @param ${className} ${functionName}
@@ -52,7 +37,31 @@ public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${C
      */
     @Override
     public List<${ClassName}> select${ClassName}List(${ClassName} ${className}) {
-        return ${className}Mapper.select${ClassName}List(${className});
+        List<${ClassName}> ${className}List = ${className}Mapper.selectList(buildQueryWrapper(${className}));
+#if($table.sub)
+        if (StringUtils.isNotNull(${className}List)) {
+            for (${ClassName} temp : ${className}List) {
+                List<${subClassName}> ${subclassName}List = ${className}Mapper.select${subClassName}By${pkColumn.capJavaField}(temp.get${pkColumn.capJavaField}());
+                temp.set${subClassName}List(${subclassName}List);
+            }
+        }
+#end
+        return ${className}List;
+    }
+
+#if($table.sub)
+    /**
+     * 查询${functionName}
+     *
+     * @param ${pkColumn.javaField} ${functionName}主键
+     * @return ${functionName}
+     */
+    @Override
+    public ${ClassName} select${ClassName}By${pkColumn.capJavaField}(${pkColumn.javaType} ${pkColumn.javaField}) {
+        ${ClassName} ${className} = ${className}Mapper.selectById(${pkColumn.javaField});
+        List<${subClassName}> ${subclassName}List = ${className}Mapper.select${subClassName}By${pkColumn.capJavaField}(${pkColumn.javaField});
+        ${className}.set${subClassName}List(${subclassName}List);
+        return ${className};
     }
 
     /**
@@ -61,23 +70,12 @@ public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${C
      * @param ${className} ${functionName}
      * @return 结果
      */
-#if($table.sub)
     @Transactional
-#end
     @Override
     public int insert${ClassName}(${ClassName} ${className}) {
-#foreach ($column in $columns)
-#if($column.javaField == 'createTime')
-        ${className}.setCreateTime(DateUtils.getNowDate());
-#end
-#end
-#if($table.sub)
-        int rows = ${className}Mapper.insert${ClassName}(${className});
+        int rows = ${className}Mapper.insert(${className});
         insert${subClassName}(${className});
         return rows;
-#else
-        return ${className}Mapper.insert${ClassName}(${className});
-#end
     }
 
     /**
@@ -86,21 +84,12 @@ public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${C
      * @param ${className} ${functionName}
      * @return 结果
      */
-#if($table.sub)
     @Transactional
-#end
     @Override
     public int update${ClassName}(${ClassName} ${className}) {
-#foreach ($column in $columns)
-#if($column.javaField == 'updateTime')
-        ${className}.setUpdateTime(DateUtils.getNowDate());
-#end
-#end
-#if($table.sub)
         ${className}Mapper.delete${subClassName}By${subTableFkClassName}(${className}.get${pkColumn.capJavaField}());
         insert${subClassName}(${className});
-#end
-        return ${className}Mapper.update${ClassName}(${className});
+        return ${className}Mapper.updateById(${className});
     }
 
     /**
@@ -109,15 +98,14 @@ public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${C
      * @param ${pkColumn.javaField}s 需要删除的${functionName}主键
      * @return 结果
      */
-#if($table.sub)
     @Transactional
-#end
     @Override
     public int delete${ClassName}By${pkColumn.capJavaField}s(${pkColumn.javaType}[] ${pkColumn.javaField}s) {
-#if($table.sub)
-        ${className}Mapper.delete${subClassName}By${subTableFkClassName}s(${pkColumn.javaField}s);
-#end
-        return ${className}Mapper.delete${ClassName}By${pkColumn.capJavaField}s(${pkColumn.javaField}s);
+        List<${pkColumn.javaType}> ${pkColumn.javaField}List = Arrays.asList(${pkColumn.javaField}s);
+        for (${pkColumn.javaType} ${pkColumn.javaField} : ${pkColumn.javaField}List) {
+            ${className}Mapper.delete${subClassName}By${subTableFkClassName}(${pkColumn.javaField});
+        }
+        return ${className}Mapper.deleteBatchIds(${pkColumn.javaField}List);
     }
 
     /**
@@ -126,17 +114,12 @@ public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${C
      * @param ${pkColumn.javaField} ${functionName}主键
      * @return 结果
      */
-#if($table.sub)
     @Transactional
-#end
     @Override
     public int delete${ClassName}By${pkColumn.capJavaField}(${pkColumn.javaType} ${pkColumn.javaField}) {
-#if($table.sub)
         ${className}Mapper.delete${subClassName}By${subTableFkClassName}(${pkColumn.javaField});
-#end
-        return ${className}Mapper.delete${ClassName}By${pkColumn.capJavaField}(${pkColumn.javaField});
+        return ${className}Mapper.deleteById(${pkColumn.javaField});
     }
-    #if($table.sub)
 
     /**
      * 新增${subTable.functionName}信息
@@ -146,16 +129,43 @@ public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${C
     public void insert${subClassName}(${ClassName} ${className}) {
         List<${subClassName}> ${subclassName}List = ${className}.get${subClassName}List();
         ${pkColumn.javaType} ${pkColumn.javaField} = ${className}.get${pkColumn.capJavaField}();
-        if (StringUtils.isNotNull(${subclassName}List)) {
-            List<${subClassName}> list = new ArrayList<${subClassName}>();
+        if (StringUtils.isNotEmpty(${subclassName}List)) {
             for (${subClassName} ${subclassName} : ${subclassName}List) {
                 ${subclassName}.set${subTableFkClassName}(${pkColumn.javaField});
-                list.add(${subclassName});
             }
-            if (list.size() > 0) {
-                ${className}Mapper.batch${subClassName}(list);
-            }
+            ${className}Mapper.batchInsert${subClassName}(${subclassName}List);
         }
     }
 #end
+
+    private LambdaQueryWrapper<${ClassName}> buildQueryWrapper(${ClassName} query) {
+        Map<String, Object> params = query.getParams();
+        LambdaQueryWrapper<${ClassName}> lqw = Wrappers.lambdaQuery();
+#foreach($column in $columns)
+#if($column.query)
+    #set($queryType=$column.queryType)
+    #set($javaField=$column.javaField)
+    #set($javaType=$column.javaType)
+    #set($columnName=$column.columnName)
+    #set($AttrName=$column.javaField.substring(0,1).toUpperCase() + ${column.javaField.substring(1)})
+    #set($mpMethod=$column.queryType.toLowerCase())
+    #if($queryType != 'BETWEEN')
+        #if($javaType == 'String')
+            #set($condition='StringUtils.isNotBlank(query.get'+$AttrName+'())')
+        #else
+            #set($condition='query.get'+$AttrName+'() != null')
+        #end
+        lqw.$mpMethod($condition, ${ClassName}::get$AttrName, query.get$AttrName());
+    #else
+        lqw.between(params.get("begin$AttrName") != null && params.get("end$AttrName") != null,
+                ${ClassName}::get$AttrName, params.get("begin$AttrName"), params.get("end$AttrName"));
+    #end
+#end
+#if($column.javaField == 'createTime')
+    #set($AttrName=$column.javaField.substring(0,1).toUpperCase() + ${column.javaField.substring(1)})
+        lqw.orderByDesc(${ClassName}::get$AttrName);
+#end
+#end
+        return lqw;
+    }
 }

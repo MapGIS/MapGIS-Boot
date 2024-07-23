@@ -1,6 +1,7 @@
 package com.zondy.mapgis.common.mybatis.config;
 
 import com.baomidou.mybatisplus.annotation.DbType;
+import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.OptimisticLockerInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
@@ -9,6 +10,7 @@ import com.zondy.mapgis.common.core.mybatis.JsonbTypeHandler;
 import com.zondy.mapgis.common.mybatis.config.properties.TenantProperties;
 import com.zondy.mapgis.common.mybatis.handler.AppTenantLineHandler;
 import com.zondy.mapgis.common.mybatis.handler.AppTenantLineInnerInterceptor;
+import com.zondy.mapgis.common.mybatis.handler.DefaultDBFieldHandler;
 import org.apache.ibatis.mapping.DatabaseIdProvider;
 import org.apache.ibatis.mapping.VendorDatabaseIdProvider;
 import org.mybatis.spring.annotation.MapperScan;
@@ -86,5 +88,13 @@ public class MybatisPlusAutoConfig {
                 JsonbTypeHandler.setObjectMapper(objectMapper);
             }
         };
+    }
+
+    /**
+     * 元对象字段填充控制器
+     */
+    @Bean
+    public MetaObjectHandler metaObjectHandler() {
+        return new DefaultDBFieldHandler();
     }
 }

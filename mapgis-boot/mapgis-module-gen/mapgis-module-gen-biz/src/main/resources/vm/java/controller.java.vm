@@ -4,6 +4,10 @@ import com.zondy.mapgis.common.controllerprefix.annotation.ManagerRestController
 import com.zondy.mapgis.common.core.utils.poi.ExcelUtil;
 import com.zondy.mapgis.common.core.web.controller.BaseController;
 import com.zondy.mapgis.common.core.web.domain.AjaxResult;
+#if($table.crud || $table.sub)
+import com.zondy.mapgis.common.core.web.page.TableDataInfo;
+#elseif($table.tree)
+#end
 import com.zondy.mapgis.common.log.annotation.Log;
 import com.zondy.mapgis.common.log.enums.BusinessType;
 import com.zondy.mapgis.common.security.annotation.RequiresPermissions;
@@ -14,12 +18,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.service.I${ClassName}Service;
-#if($table.crud || $table.sub)
-import com.zondy.mapgis.common.core.web.page.TableDataInfo;
-#elseif($table.tree)
-#end
-
 import javax.servlet.http.HttpServletResponse;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -41,18 +41,18 @@ public class ${ClassName}Controller extends BaseController {
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:list')")
     @RequiresPermissions("${permissionPrefix}:list")
     @GetMapping("/list")
-    #if($table.crud || $table.sub)
+#if($table.crud || $table.sub)
     public TableDataInfo list(${ClassName} ${className}) {
         startPage();
         List<${ClassName}> list = ${className}Service.select${ClassName}List(${className});
         return getDataTable(list);
     }
-    #elseif($table.tree)
-        public AjaxResult list(${ClassName} ${className}) {
-            List<${ClassName}> list = ${className}Service.select${ClassName}List(${className});
-            return success(list);
-        }
-    #end
+#elseif($table.tree)
+    public AjaxResult list(${ClassName} ${className}) {
+        List<${ClassName}> list = ${className}Service.select${ClassName}List(${className});
+        return success(list);
+    }
+#end
 
     /**
      * 导出${functionName}列表
@@ -76,7 +76,11 @@ public class ${ClassName}Controller extends BaseController {
     @RequiresPermissions("${permissionPrefix}:query")
     @GetMapping(value = "/{${pkColumn.javaField}}")
     public AjaxResult getInfo(@PathVariable("${pkColumn.javaField}") ${pkColumn.javaType} ${pkColumn.javaField}) {
+#if($table.sub)
         return success(${className}Service.select${ClassName}By${pkColumn.capJavaField}(${pkColumn.javaField}));
+#else
+        return success(${className}Service.getById(${pkColumn.javaField}));
+#end
     }
 
     /**
@@ -88,7 +92,11 @@ public class ${ClassName}Controller extends BaseController {
     @Log(title = "${functionName}", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody ${ClassName} ${className}) {
+#if($table.sub)
         return toAjax(${className}Service.insert${ClassName}(${className}));
+#else
+        return toAjax(${className}Service.save(${className}));
+#end
     }
 
     /**
@@ -100,7 +108,11 @@ public class ${ClassName}Controller extends BaseController {
     @Log(title = "${functionName}", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody ${ClassName} ${className}) {
+#if($table.sub)
         return toAjax(${className}Service.update${ClassName}(${className}));
+#else
+        return toAjax(${className}Service.updateById(${className}));
+#end
     }
 
     /**
@@ -112,6 +124,10 @@ public class ${ClassName}Controller extends BaseController {
     @Log(title = "${functionName}", businessType = BusinessType.DELETE)
     @DeleteMapping("/{${pkColumn.javaField}s}")
     public AjaxResult remove(@PathVariable ${pkColumn.javaType}[] ${pkColumn.javaField}s) {
+#if($table.sub)
         return toAjax(${className}Service.delete${ClassName}By${pkColumn.capJavaField}s(${pkColumn.javaField}s));
+#else
+        return toAjax(${className}Service.removeByIds(Arrays.asList(${pkColumn.javaField}s)));
+#end
     }
 }

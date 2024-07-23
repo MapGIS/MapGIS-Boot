@@ -105,6 +105,8 @@ export default {
   computed: {},
   watch: {},
   methods: {
+    /** 查询列表 */
+    getList() {},
     // 关闭模态框
     close() {
       this.visible = false

@@ -58,7 +58,7 @@
 #set($requiredCount = $requiredCount + 1)
 #end
 #set($dictType=$column.dictType)
-      <a-form-model-item label="${comment}" prop="${field}" #if($column.insert && !$column.edit)v-if="formType === 1"#end#if(!$column.insert && $column.edit)v-if="formType === 2"#end>
+      <a-form-model-item label="${comment}" prop="${field}"#if($column.insert && !$column.edit) v-if="formType === 1"#end#if(!$column.insert && $column.edit) v-if="formType === 2"#end>
 #if("" != $treeParentCode && $column.javaField == $treeParentCode)
         <a-tree-select
           v-model="form.${field}"
@@ -71,14 +71,14 @@
         >
         </a-tree-select>
 #elseif($column.htmlType == "input")
-        <a-input v-model="form.${field}" :placeholder="$t('please.prefix.input', { content: '${comment}'})" />
+        <a-input v-model="form.${field}" :placeholder="$t('please.prefix.input', { content: '${comment}' })" />
 #elseif($column.htmlType == "imageUpload")
         <file-upload v-model="form.${field}" type="image"></file-upload>
 #elseif($column.htmlType == "fileUpload")
         <file-upload v-model="form.${field}" type="file"></file-upload>
 #elseif($column.htmlType == "editor")
 #set($hasRichText=1)
-        <editor ref="${field}Editor" v-model="form.${field}" />
+        <editor v-model="form.${field}" />
 #elseif($column.htmlType == "select" && "" != $dictType)
         <a-select :placeholder="$t('please.prefix.select', { content: '${comment}'})" v-model="form.${field}">
           <a-select-option v-for="(d, index) in ${field}Options" :key="index" :value="d.dictValue" >{{ d.dictLabel }}</a-select-option>
@@ -96,7 +96,7 @@
           <a-select-option v-for="(d, index) in ${field}Options" :key="index" :value="d.dictValue" >{{ d.dictLabel }}</a-select-option>
         </a-select>
 #elseif($column.htmlType == "checkbox" && $dictType)
-        <a-select :placeholder="$t('please.prefix.select', { content: '${comment}'})" v-model="form.${field}">
+        <a-select :placeholder="$t('please.prefix.select', { content: '${comment}' })" v-model="form.${field}">
           <a-select-option value="" >{{ $t('please.select.dict.gen') }}</a-select-option>
         </a-select>
 #elseif($column.htmlType == "radio" && "" != $dictType)
@@ -185,13 +185,6 @@ export default {
       subList: [],
 #end
       formTitle: '',
-#foreach ($column in $columns)
-#if($column.insert || $column.edit)
-#if($column.htmlType == "editor")
-      ${column.javaField}Editor: '',
-#end
-#end
-#end
       // 表单参数
       form: {
 #foreach ($column in $columns)
@@ -199,9 +192,9 @@ export default {
 #if($column.htmlType == "radio")
         $column.javaField: #if($column.javaType == "Integer" || $column.javaType == "Long")0#else'0'#end#if($foreach.count != $columns.size()),#end
 #elseif($column.htmlType == "checkbox")
-        $column.javaField: []#if($foreach.count != $columns.size()),#end
+        $column.javaField: []#if($foreach.count != $columns.size())#end#if($foreach.count != $columns.size()),#end
 #else
-        $column.javaField: null#if($foreach.count != $columns.size()),#end
+        $column.javaField: null#if($foreach.count != $columns.size())#end#if($foreach.count != $columns.size()),#end
 #end
 
 #end
@@ -263,9 +256,9 @@ export default {
 #if($column.htmlType == "radio")
         $column.javaField: #if($column.javaType == "Integer" || $column.javaType == "Long")0#else'0'#end#if($foreach.count != $columns.size()),#end
 #elseif($column.htmlType == "checkbox")
-        $column.javaField: []#if($foreach.count != $columns.size()),#end
+        $column.javaField: []#if($foreach.count != $columns.size())#end#if($foreach.count != $columns.size()),#end
 #else
-        $column.javaField: null#if($foreach.count != $columns.size()),#end
+        $column.javaField: null#if($foreach.count != $columns.size())#end#if($foreach.count != $columns.size()),#end
 #end
 
 #end
@@ -331,13 +324,6 @@ export default {
     },
     /** 提交按钮 */
     submitForm: function () {
-#foreach ($column in $columns)
-#if($column.insert || $column.edit)
-#if($column.htmlType == "editor")
-      this.form.${column.javaField} = this.${column.javaField}Editor.getValue()
-#end
-#end
-#end
       this.#[[$]]#refs.form.validate(valid => {
         if (valid) {
           this.submitLoading = true

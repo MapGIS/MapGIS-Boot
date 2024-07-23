@@ -3,8 +3,11 @@ package ${packageName}.domain;
 #foreach ($import in $subImportList)
 import ${import};
 #end
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.zondy.mapgis.common.core.annotation.Excel;
-import com.zondy.mapgis.common.core.web.domain.BaseEntity;
+import com.zondy.mapgis.common.core.web.domain.BaseDO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -19,8 +22,9 @@ import lombok.experimental.Accessors;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
+@TableName("${subTableName}")
 @Schema(name = "${subTable.functionName}对象")
-public class ${subClassName} extends BaseEntity {
+public class ${subClassName} extends BaseDO {
     private static final long serialVersionUID = 1L;
 
 #foreach ($column in $subTable.columns)
@@ -44,6 +48,9 @@ public class ${subClassName} extends BaseEntity {
 #else
     @Excel(name = "${comment}")
 #end
+#end
+#if($column.pk)
+    @TableId(type= IdType.AUTO)
 #end
     private $column.javaType $column.javaField;
 

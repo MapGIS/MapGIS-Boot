@@ -1,6 +1,7 @@
 package com.zondy.mapgis.common.core.web.domain;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
 /**
@@ -10,6 +11,7 @@ import lombok.experimental.Accessors;
  * @since 2023/10/23 10:08
  */
 @Data
+@EqualsAndHashCode(callSuper = true)
 @Accessors(chain = true)
 public class TenantEntity extends BaseEntity {
     /**
