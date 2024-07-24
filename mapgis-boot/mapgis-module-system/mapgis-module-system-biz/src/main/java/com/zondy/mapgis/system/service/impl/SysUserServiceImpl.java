@@ -275,6 +275,7 @@ public class SysUserServiceImpl implements ISysUserService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public int insertUser(SysUser user) {
+        user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
         // 新增用户信息
         int rows = userMapper.insertUser(user);
         // 新增用户岗位关联

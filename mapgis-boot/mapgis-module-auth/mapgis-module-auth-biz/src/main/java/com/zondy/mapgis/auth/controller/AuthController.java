@@ -111,6 +111,7 @@ public class AuthController {
                     return ajax;
                 }
             }
+            return AjaxResult.error("用户不存在");
         }
         return AjaxResult.error("token认证扩展插件获取异常");
     }

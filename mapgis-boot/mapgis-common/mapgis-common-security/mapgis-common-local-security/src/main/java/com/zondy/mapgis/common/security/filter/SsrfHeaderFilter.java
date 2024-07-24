@@ -51,8 +51,12 @@ public class SsrfHeaderFilter implements Filter {
         if (StrUtil.isBlank(referer)) {
             return true;
         }
-        // 如果 referer 包含 host 或者 host 包含应用端口，也认为是有效的
-        if (StrUtil.isNotBlank(referer) && referer.contains(host) || host.contains(":" + port)) {
+        // host 包含应用端口，被认为是有效的
+        if (host.contains(":" + port)) {
+            return true;
+        }
+        // 如果 referer 包含 host，也认为是有效的
+        if (StrUtil.isNotBlank(referer) && referer.contains(host)) {
             return true;
         }
         // 判断白名单中是否包含

@@ -3,6 +3,8 @@ package com.zondy.mapgis.common.core.web.page;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import lombok.Data;
 import lombok.experimental.Accessors;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * 分页数据
@@ -52,6 +54,10 @@ public class PageDomain {
                 isAsc = "asc";
             } else if ("descending".equals(isAsc)) {
                 isAsc = "desc";
+            }
+            // 校验isAsc参数，解决安全漏洞
+            if (!"asc".equals(isAsc) && !"desc".equals(isAsc)) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "参数isAsc不合法，只能是asc或者desc");
             }
             this.isAsc = isAsc;
         }
