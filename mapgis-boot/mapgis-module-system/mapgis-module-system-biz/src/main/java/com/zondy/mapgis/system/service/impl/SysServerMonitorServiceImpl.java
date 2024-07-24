@@ -1,9 +1,11 @@
 package com.zondy.mapgis.system.service.impl;
 
+import cn.hutool.core.date.DateException;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.NumberUtil;
 import com.baomidou.dynamic.datasource.annotation.DS;
+import com.zondy.mapgis.common.core.exception.ServiceException;
 import com.zondy.mapgis.common.core.utils.DateUtils;
 import com.zondy.mapgis.common.core.utils.EnvUtils;
 import com.zondy.mapgis.common.core.utils.StringUtils;
@@ -99,6 +101,14 @@ public class SysServerMonitorServiceImpl implements ISysServerMonitorService {
 
     @Override
     public Map<String, Object> getMonitorInfoBetweenTime(String beginTime, String endTime) {
+        try {
+            DateUtil.parse(beginTime);
+            DateUtil.parse(endTime);
+        } catch (DateException e) {
+            e.printStackTrace();
+            throw new ServiceException("日期类型字符串不合法");
+        }
+
         Map<String, Object> timeParam = new HashMap<>();
         timeParam.put("beginTime", beginTime);
         timeParam.put("endTime", endTime);

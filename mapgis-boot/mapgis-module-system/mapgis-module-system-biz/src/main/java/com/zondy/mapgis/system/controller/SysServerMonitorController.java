@@ -34,7 +34,7 @@ public class SysServerMonitorController {
     @Operation(summary = "获取指定时间周期内的服务器监控详细信息")
     @PreAuthorize("@ss.hasPermi('monitor:server:list')")
     @GetMapping("/server/range")
-    public AjaxResult getServerInfoBetweenTime(@RequestParam("beginTime") String beginTime, @RequestParam("endTime") String endTime) throws Exception {
+    public AjaxResult getServerInfoBetweenTime(@RequestParam("beginTime") String beginTime, @RequestParam("endTime") String endTime) {
         return AjaxResult.success(serverMonitorService.getMonitorInfoBetweenTime(beginTime, endTime));
     }
 }

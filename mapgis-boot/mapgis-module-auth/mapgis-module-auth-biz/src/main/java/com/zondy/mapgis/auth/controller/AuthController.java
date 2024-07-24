@@ -8,6 +8,7 @@ import com.zondy.mapgis.common.captcha.service.IValidateCodeService;
 import com.zondy.mapgis.common.controllerprefix.annotation.ManagerRestController;
 import com.zondy.mapgis.common.core.constant.TokenConstants;
 import com.zondy.mapgis.common.core.utils.crypto.RsaUtils;
+import com.zondy.mapgis.common.core.utils.html.EscapeUtil;
 import com.zondy.mapgis.common.core.web.domain.AjaxResult;
 import com.zondy.mapgis.system.api.domain.SysAuthExtraConfig;
 import com.zondy.mapgis.system.api.domain.SysLoginConfig;
@@ -58,7 +59,7 @@ public class AuthController {
         // 生成令牌
         LoginBody decryptedLoginBody = new LoginBody();
 
-        decryptedLoginBody.setUsername(loginBody.getUsername());
+        decryptedLoginBody.setUsername(EscapeUtil.clean(loginBody.getUsername()));
         try {
             decryptedLoginBody.setPassword(RsaUtils.decryptByPrivateKey(loginBody.getPassword()));
         } catch (Exception e) {
