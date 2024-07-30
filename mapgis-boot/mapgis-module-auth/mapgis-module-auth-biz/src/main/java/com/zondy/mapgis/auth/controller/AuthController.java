@@ -110,6 +110,7 @@ public class AuthController {
                     ajax.put(TokenConstants.TOKEN, token);
                     return ajax;
                 }
+                return AjaxResult.error("token验证失败");
             }
             return AjaxResult.error("用户不存在");
         }

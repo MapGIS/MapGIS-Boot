@@ -63,6 +63,8 @@ public abstract class BaseLoginService {
 
         // 用户登录验证
         LoginUser loginUser = authenticateLogin(username, password);
+        finallyDisposeOnAuthenticateLogin();
+
         // 成功登录之后操作
         afterSuccessLogin(loginUser, username);
         // 生成token
