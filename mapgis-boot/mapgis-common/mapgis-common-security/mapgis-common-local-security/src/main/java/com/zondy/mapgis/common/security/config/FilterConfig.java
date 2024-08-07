@@ -3,9 +3,7 @@ package com.zondy.mapgis.common.security.config;
 import cn.hutool.core.util.StrUtil;
 import com.zondy.mapgis.common.core.config.properties.ApiPathProperties;
 import com.zondy.mapgis.common.repeatsubmit.filter.RepeatableFilter;
-import com.zondy.mapgis.common.security.filter.RefererCheckFilter;
-import com.zondy.mapgis.common.security.filter.SsrfHeaderFilter;
-import com.zondy.mapgis.common.security.filter.XssFilter;
+import com.zondy.mapgis.common.security.filter.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -78,6 +76,23 @@ public class FilterConfig {
         registration.addUrlPatterns("/*");
         registration.setName("SSRFHeaderFilter");
         registration.setOrder(Ordered.HIGHEST_PRECEDENCE);
+        return registration;
+    }
+
+    @Bean
+    public FilterRegistrationBean<Filter> allowHeaderSecurityFilter(SecurityProperties securityProperties) {
+        FilterRegistrationBean<Filter> registration = new FilterRegistrationBean<>();
+        registration.setFilter(new AllowHeaderFilter(securityProperties.getAllowHeader()));
+        registration.setName("allowHeaderSecurityFilter");
+        return registration;
+    }
+
+    @ConditionalOnProperty(value = "security.hostHeader.checkEnabled", havingValue = "true")
+    @Bean
+    public FilterRegistrationBean<Filter> hostHeaderSecurityFilter(SecurityProperties securityProperties) {
+        FilterRegistrationBean<Filter> registration = new FilterRegistrationBean<>();
+        registration.setFilter(new HostHeaderFilter(securityProperties.getHostHeader()));
+        registration.setName("hostHeaderSecurityFilter");
         return registration;
     }
 

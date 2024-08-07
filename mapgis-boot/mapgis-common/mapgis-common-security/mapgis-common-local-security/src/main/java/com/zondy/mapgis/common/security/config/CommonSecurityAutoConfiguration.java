@@ -14,6 +14,6 @@ import org.springframework.context.annotation.Import;
 @Configuration
 @ComponentScan({"com.zondy.mapgis.common.security.config", "com.zondy.mapgis.common.security.handler", "com.zondy.mapgis.common.security.service"})
 @Import({ShutdownManager.class})
-@EnableConfigurationProperties({CsrfProperties.class})
+@EnableConfigurationProperties({CsrfProperties.class, SecurityProperties.class})
 public class CommonSecurityAutoConfiguration {
 }
