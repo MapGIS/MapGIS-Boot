@@ -35,6 +35,13 @@
             <artifactId>jjwt</artifactId>
         </dependency>
 
+        <!-- springdoc -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-common</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
         <!-- MapGIS System Base Api -->
         <dependency>
             <groupId>com.zondy.mapgis</groupId>

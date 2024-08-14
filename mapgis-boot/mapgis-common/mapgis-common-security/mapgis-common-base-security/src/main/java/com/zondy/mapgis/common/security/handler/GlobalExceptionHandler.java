@@ -15,6 +15,7 @@ import com.zondy.mapgis.common.core.utils.html.EscapeUtil;
 import com.zondy.mapgis.common.core.web.domain.AjaxResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springdoc.api.OpenApiResourceNotFoundException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.BindException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -214,6 +215,17 @@ public class GlobalExceptionHandler {
     public AjaxResult handleUserException(UserException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.info("请求地址'{}',发生用户异常.", requestURI, e);
+        return AjaxResult.error(e.getMessage());
+    }
+
+    /**
+     * 拦截Swagger资源异常
+     */
+    @ExceptionHandler(OpenApiResourceNotFoundException.class)
+    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+    public AjaxResult handleUserException(OpenApiResourceNotFoundException e, HttpServletRequest request) {
+        String requestURI = request.getRequestURI();
+        log.info("请求地址'{}',发生Swagger资源异常.", requestURI, e);
         return AjaxResult.error(e.getMessage());
     }
 }
