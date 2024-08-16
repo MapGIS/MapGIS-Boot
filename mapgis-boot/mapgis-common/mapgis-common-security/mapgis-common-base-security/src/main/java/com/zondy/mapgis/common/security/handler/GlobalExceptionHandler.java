@@ -2,7 +2,6 @@ package com.zondy.mapgis.common.security.handler;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
-import com.zondy.mapgis.common.core.constant.HttpStatus;
 import com.zondy.mapgis.common.core.exception.InnerAuthException;
 import com.zondy.mapgis.common.core.exception.ReadonlyModeException;
 import com.zondy.mapgis.common.core.exception.ServiceException;
@@ -16,6 +15,7 @@ import com.zondy.mapgis.common.core.web.domain.AjaxResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springdoc.api.OpenApiResourceNotFoundException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.BindException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -27,6 +27,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.validation.ValidationException;
 import java.nio.file.AccessDeniedException;
 
 /**
@@ -43,37 +45,40 @@ public class GlobalExceptionHandler {
      * 权限校验异常
      */
     @ExceptionHandler(AccessDeniedException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
     public AjaxResult handleAccessDeniedException(AccessDeniedException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.info("请求地址'{}',权限校验失败'{}'", requestURI, e.getMessage());
-        return AjaxResult.error(HttpStatus.FORBIDDEN, "没有权限，请联系管理员授权");
+        return AjaxResult.error(HttpStatus.FORBIDDEN.value(), "没有权限，请联系管理员授权");
     }
 
     /**
      * 权限码异常
      */
     @ExceptionHandler(NotPermissionException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
     public AjaxResult handleNotPermissionException(NotPermissionException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.info("请求地址'{}',权限码校验失败'{}'", requestURI, e.getMessage());
-        return AjaxResult.error(HttpStatus.FORBIDDEN, "没有访问权限，请联系管理员授权");
+        return AjaxResult.error(HttpStatus.FORBIDDEN.value(), "没有访问权限，请联系管理员授权");
     }
 
     /**
      * 角色权限异常
      */
     @ExceptionHandler(NotRoleException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
     public AjaxResult handleNotRoleException(NotRoleException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.info("请求地址'{}',角色权限校验失败'{}'", requestURI, e.getMessage());
-        return AjaxResult.error(HttpStatus.FORBIDDEN, "没有访问权限，请联系管理员授权");
+        return AjaxResult.error(HttpStatus.FORBIDDEN.value(), "没有访问权限，请联系管理员授权");
     }
 
     /**
      * 请求方式不支持
      */
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
-    @ResponseStatus(org.springframework.http.HttpStatus.METHOD_NOT_ALLOWED)
+    @ResponseStatus(HttpStatus.METHOD_NOT_ALLOWED)
     public AjaxResult handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException e,
                                                           HttpServletRequest request) {
         String requestURI = request.getRequestURI();
@@ -95,7 +100,7 @@ public class GlobalExceptionHandler {
      * 请求路径中缺少必需的路径变量
      */
     @ExceptionHandler(MissingPathVariableException.class)
-    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
     public AjaxResult handleMissingPathVariableException(MissingPathVariableException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.error("请求路径中缺少必需的路径变量'{}',发生系统异常.", requestURI, e);
@@ -106,7 +111,7 @@ public class GlobalExceptionHandler {
      * 请求参数类型不匹配
      */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
     public AjaxResult handleMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         String value = Convert.toStr(e.getValue());
@@ -121,10 +126,20 @@ public class GlobalExceptionHandler {
      * 拦截未知的运行时异常
      */
     @ExceptionHandler(RuntimeException.class)
-    public AjaxResult handleRuntimeException(RuntimeException e, HttpServletRequest request) {
+    public AjaxResult handleRuntimeException(RuntimeException e, HttpServletRequest request, HttpServletResponse response) {
         String requestURI = request.getRequestURI();
-        log.error("请求地址'{}',发生未知异常.", requestURI, e);
-        return AjaxResult.error(e.getMessage());
+        Throwable cause = e.getCause();
+
+        if (cause != null && cause instanceof UserException) {
+            log.info("请求地址'{}', 用户异常:{}.", requestURI, e.getMessage());
+            // 用户登录相关异常，返回400
+            int code = HttpStatus.BAD_REQUEST.value();
+            response.setStatus(code);
+            return AjaxResult.error(code, e.getMessage());
+        } else {
+            log.error("请求地址'{}',发生未知异常.", requestURI, e);
+            return AjaxResult.error(e.getMessage());
+        }
     }
 
     /**
@@ -141,22 +156,22 @@ public class GlobalExceptionHandler {
      * 自定义验证异常
      */
     @ExceptionHandler(BindException.class)
-    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
     public AjaxResult handleBindException(BindException e) {
         log.info("数据绑定异常:" + e.getMessage());
         String message = e.getAllErrors().get(0).getDefaultMessage();
-        return AjaxResult.error(message);
+        return AjaxResult.error(HttpStatus.BAD_REQUEST.value(), message);
     }
 
     /**
      * 自定义验证异常
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Object handleMethodArgumentNotValidException(MethodArgumentNotValidException e) {
         log.info("参数无效异常:" + e.getMessage());
         String message = e.getBindingResult().getFieldError().getDefaultMessage();
-        return AjaxResult.error(message);
+        return AjaxResult.error(HttpStatus.BAD_REQUEST.value(), message);
     }
 
     /**
@@ -179,18 +194,17 @@ public class GlobalExceptionHandler {
      * JSON中不识别的属性异常
      */
     @ExceptionHandler(UnrecognizedPropertyException.class)
-    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
     public AjaxResult handleUnrecognizedPropertyException(UnrecognizedPropertyException e, HttpServletRequest request) {
-        String requestURI = request.getRequestURI();
         log.error("请求参数中不识别的属性: {},发生系统异常.", e.getPropertyName());
-        return AjaxResult.error(String.format("请求参数中不识别的属性：'%s'", e.getPropertyName()));
+        return AjaxResult.error(HttpStatus.BAD_REQUEST.value(), String.format("请求参数中不识别的属性：'%s'", e.getPropertyName()));
     }
 
     /**
      * JSON序列化异常
      */
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
     public AjaxResult handleHttpMessageNotReadableException(HttpMessageNotReadableException e, HttpServletRequest request) {
         if (e.getCause() instanceof UnrecognizedPropertyException) {
             return handleUnrecognizedPropertyException((UnrecognizedPropertyException) e.getCause(), request);
@@ -203,7 +217,7 @@ public class GlobalExceptionHandler {
                 message = e.getMessage();
             }
             log.error("参数不匹配,JSON序列化异常: " + message);
-            return AjaxResult.error(message);
+            return AjaxResult.error(HttpStatus.BAD_REQUEST.value(), message);
         }
     }
 
@@ -211,21 +225,30 @@ public class GlobalExceptionHandler {
      * 拦截用户异常
      */
     @ExceptionHandler(UserException.class)
-    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
     public AjaxResult handleUserException(UserException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.info("请求地址'{}',发生用户异常.", requestURI, e);
-        return AjaxResult.error(e.getMessage());
+        return AjaxResult.error(HttpStatus.BAD_REQUEST.value(), e.getMessage());
+    }
+
+    /**
+     * 校验异常
+     */
+    @ExceptionHandler(ValidationException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Object handleValidationException(ValidationException e) {
+        return AjaxResult.error(HttpStatus.BAD_REQUEST.value(), e.getMessage());
     }
 
     /**
      * 拦截Swagger资源异常
      */
     @ExceptionHandler(OpenApiResourceNotFoundException.class)
-    @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
     public AjaxResult handleUserException(OpenApiResourceNotFoundException e, HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         log.info("请求地址'{}',发生Swagger资源异常.", requestURI, e);
-        return AjaxResult.error(e.getMessage());
+        return AjaxResult.error(HttpStatus.BAD_REQUEST.value(), e.getMessage());
     }
 }
