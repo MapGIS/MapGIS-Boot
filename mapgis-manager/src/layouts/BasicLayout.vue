@@ -1,5 +1,6 @@
 <template>
   <pro-layout
+    v-if="loaded"
     :menus="menus"
     :collapsed="collapsed"
     :mediaQuery="query"
@@ -100,6 +101,7 @@ export default {
   mixins: [baseMixin, serverMixin],
   data() {
     return {
+      loaded: false,
       // preview.pro.antdv.com only use.
       isProPreviewSite: process.env.VUE_APP_PREVIEW === 'true',
       menus: [],
@@ -209,6 +211,9 @@ export default {
     this.settings.tableBordered = this.tableBordered
     this.settings.hideFooter = this.hideFooter
     this.settings.hideBreadcrumb = this.hideBreadcrumb
+
+    // settings来源于浏览器缓存，加载完后再更新
+    this.loaded = true
 
     this.collapsed = this.sideCollapsed
     const userAgent = navigator.userAgent

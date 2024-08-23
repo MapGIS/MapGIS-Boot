@@ -26,18 +26,18 @@ const renderMenu = (h, item, i18nRender, mode) => {
   return null
 }
 
-const renderSubMenu = (h, item, i18nRender) => {
+const renderSubMenu = (h, item, i18nRender, mode) => {
   return (
     <SubMenu
       key={item.name}
       title={
         <span>
-          {renderIcon(h, item.meta.icon)}
+          {renderIcon(h, item.meta.icon, mode)}
           <span>{renderTitle(h, item.meta.title, i18nRender)}</span>
         </span>
       }
     >
-      {!item.hideChildrenInMenu && item.children.map(cd => renderMenu(h, cd, i18nRender))}
+      {!item.hideChildrenInMenu && item.children.map(cd => renderMenu(h, cd, i18nRender, mode))}
     </SubMenu>
   )
 }

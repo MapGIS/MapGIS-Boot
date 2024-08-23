@@ -87,9 +87,14 @@ const HeaderView = {
     const isTop = layout === 'topmenu' || layout === 'mixmenu' || layout === 'mixmenu-center'
 
     let { fixedHeader } = this.$props
+    let isFirstMenus = false
 
     if (layout === 'mixmenu') {
       fixedHeader = true
+    }
+
+    if (layout === 'mixmenu' || layout === 'mixmenu-center') {
+      isFirstMenus = true
     }
 
     const needSettingWidth = fixedHeader && hasSiderMenu && !isTop && !isMobile
@@ -112,7 +117,7 @@ const HeaderView = {
           }}
           class={className}
         >
-          {renderContent(h, { ...props, menus: this.currentMenus, isFirstMenus: true })}
+          {renderContent(h, { ...props, menus: this.currentMenus, isFirstMenus })}
         </Header>
       </VueFragment>
     ) : null
