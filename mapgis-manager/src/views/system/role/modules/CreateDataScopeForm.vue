@@ -296,6 +296,12 @@ export default {
     },
     /** 提交按钮（数据权限） */
     submitDataScope: function () {
+      if (this.updateDisable) {
+        this.openDataScope = false
+        this.$emit('ok')
+        return
+      }
+
       if (this.form.roleId !== undefined) {
         this.form.deptIds = this.getDeptAllCheckedKeys()
         this.submitLoading = true

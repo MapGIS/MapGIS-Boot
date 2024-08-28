@@ -332,6 +332,12 @@ export default {
     },
     /** 提交按钮 */
     submitForm: function () {
+      if (this.updateDisable) {
+        this.open = false
+        this.$emit('ok')
+        return
+      }
+
       this.$refs.form.validate(valid => {
         if (valid) {
           this.submitLoading = true
