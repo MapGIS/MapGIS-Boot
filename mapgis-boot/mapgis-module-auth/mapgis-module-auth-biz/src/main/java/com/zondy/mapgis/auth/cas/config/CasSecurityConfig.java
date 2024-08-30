@@ -4,6 +4,7 @@ import com.zondy.mapgis.auth.cas.handler.CasAuthenticationSuccessHandlerImpl;
 import com.zondy.mapgis.auth.cas.service.CasUserDetailsServiceImpl;
 import com.zondy.mapgis.common.core.config.ProductConfig;
 import com.zondy.mapgis.common.core.config.properties.ApiPathProperties;
+import com.zondy.mapgis.common.core.utils.spring.SpringUtils;
 import com.zondy.mapgis.common.security.config.PermitAllUrlProperties;
 import com.zondy.mapgis.common.security.filter.JwtAuthenticationTokenFilter;
 import com.zondy.mapgis.common.security.handler.AuthenticationEntryPointImpl;
@@ -19,12 +20,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.ServletListenerRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.cas.ServiceProperties;
 import org.springframework.security.cas.authentication.CasAuthenticationProvider;
 import org.springframework.security.cas.web.CasAuthenticationFilter;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -107,12 +108,10 @@ public class CasSecurityConfig {
     private PermitAllUrlProperties permitAllUrl;
 
     /**
-     * 身份验证实现
-     *
-     * @throws Exception
+     * 自定义身份验证实现
      */
     @Bean
-    public AuthenticationManager authenticationManager() {
+    public ProviderManager customProviderManager() {
         DaoAuthenticationProvider daoAuthenticationProvider = new DaoAuthenticationProvider();
         daoAuthenticationProvider.setUserDetailsService(userDetailsService);
         daoAuthenticationProvider.setPasswordEncoder(bCryptPasswordEncoder());
@@ -208,7 +207,8 @@ public class CasSecurityConfig {
     public CasAuthenticationFilter casAuthenticationFilter() throws Exception {
         CasAuthenticationFilter casAuthenticationFilter = new CasAuthenticationFilter();
         casAuthenticationFilter.setFilterProcessesUrl(apiPathProperties.getServicesPrefix() + "/auth/casLogin/login");
-        casAuthenticationFilter.setAuthenticationManager(authenticationManager());
+        AuthenticationConfiguration authenticationConfiguration = SpringUtils.getBean(AuthenticationConfiguration.class);
+        casAuthenticationFilter.setAuthenticationManager(authenticationConfiguration.getAuthenticationManager());
         casAuthenticationFilter.setAuthenticationSuccessHandler(casAuthenticationSuccessHandler);
         // casAuthenticationFilter.setFilterProcessesUrl在SysConfigEvent事件响应中动态设置
         return casAuthenticationFilter;

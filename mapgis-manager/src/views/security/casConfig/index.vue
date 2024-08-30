@@ -22,7 +22,7 @@
           <a-input v-model="form.casServiceHostUrl" placeholder="http://{host}:{port}" />
         </a-form-model-item>
         <a-form-model-item :label="$t('security.cas.service.web.url')" prop="casServiceWebUrl">
-          <a-input v-model="form.casServiceWebUrl" placeholder="http://{host}:{port}" />
+          <a-input v-model="form.casServiceWebUrl" :placeholder="webUrlPlaceholder" />
         </a-form-model-item>
         <a-form-model-item :wrapper-col="{ lg: { span: 10, offset: 7 }, sm: { span: 17, offset: 7 } }">
           <a-button
@@ -87,11 +87,16 @@ export default {
       }
     }
   },
+  computed: {
+    webUrlPlaceholder() {
+      return `http://{host}:{port}${window._CONFIG['routerBase']}`
+    }
+  },
   async mounted() {
     const configInfoResult = await getConfigByKey('security.cas')
     this.configInfo = configInfoResult.data
     defaultConfigValue.casServiceHostUrl = document.location.origin + window._CONFIG['domainURL']
-    defaultConfigValue.casServiceWebUrl = document.location.origin
+    defaultConfigValue.casServiceWebUrl = this.getDefaultWebUrl()
     const configValue = merge(defaultConfigValue, this.configInfo && JSON.parse(this.configInfo.configValue || '{}'))
 
     this.form = Object.assign({}, this.form, { ...configValue })
@@ -99,6 +104,9 @@ export default {
     this.configLoaded = true
   },
   methods: {
+    getDefaultWebUrl() {
+      return document.location.origin + window._CONFIG['routerBase']
+    },
     handleChange(e) {
       this.$set(this.form, 'enabled', e.target.checked)
     },
