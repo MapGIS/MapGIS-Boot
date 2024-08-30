@@ -4,6 +4,7 @@ import com.zondy.mapgis.auth.cas.handler.CasAuthenticationSuccessHandlerImpl;
 import com.zondy.mapgis.auth.cas.service.CasUserDetailsServiceImpl;
 import com.zondy.mapgis.common.core.config.ProductConfig;
 import com.zondy.mapgis.common.core.config.properties.ApiPathProperties;
+import com.zondy.mapgis.common.security.config.PermitAllUrlProperties;
 import com.zondy.mapgis.common.security.filter.JwtAuthenticationTokenFilter;
 import com.zondy.mapgis.common.security.handler.AuthenticationEntryPointImpl;
 import com.zondy.mapgis.common.security.handler.LogoutSuccessHandlerImpl;
@@ -100,6 +101,12 @@ public class CasSecurityConfig {
     private SysServiceProxy sysServiceProxy;
 
     /**
+     * 允许匿名访问的地址
+     */
+    @Autowired
+    private PermitAllUrlProperties permitAllUrl;
+
+    /**
      * 身份验证实现
      *
      * @throws Exception
@@ -145,6 +152,8 @@ public class CasSecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 // 过滤请求
                 .authorizeHttpRequests((requests) -> {
+                    // 注解标记允许匿名访问的url
+                    permitAllUrl.getUrls().forEach(url -> requests.antMatchers(url).permitAll());
                     // 对于登录login 注册register 验证码captchaImage 允许匿名访问
                     requests.antMatchers(strManagerPrefix + "/auth/login",
                                     strManagerPrefix + "/auth/customLogin",
