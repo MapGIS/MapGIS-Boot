@@ -7,7 +7,7 @@
   position: relative;
   width: 100%;
   height: @layout-header-height;
-  box-shadow: @box-shadow-base;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.12);
   transition: background 0.3s, width 0.2s;
 
   &.light {
@@ -15,6 +15,10 @@
     h1 {
       color: #002140;
     }
+  }
+
+  &.night {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 1);
   }
 
   &-main {
