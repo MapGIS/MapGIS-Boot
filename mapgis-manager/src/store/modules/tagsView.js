@@ -1,5 +1,5 @@
 const state = {
-  cachedViews: ['RouteView']
+  cachedViews: ['RouteView', 'InnerLink']
 }
 
 const mutations = {

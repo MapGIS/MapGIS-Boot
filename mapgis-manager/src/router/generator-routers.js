@@ -14,6 +14,7 @@ const constantRouterComponents = {
   RouteView: () => import('@/layouts/RouteView'),
   PageView: PageView,
   UserLayout: UserLayout, // 登陆注册页面的通用布局
+  InnerLink: () => import('@/layouts/InnerLink'),
 
   // 你需要动态引入的页面组件
   Index: () => import('@/views/index'),
@@ -148,11 +149,14 @@ export const generator = (routerMap, parent) => {
         // 三级菜单处理
         item.component = 'RouteView'
         item.path = `${(parent && parent.path) || ''}/${item.path}`
+      } else if (item.component === 'InnerLink') {
+        item.component = 'InnerLink'
+        item.path = `${(parent && parent.path) || ''}/${item.path}`
       }
     }
     // 是否为微应用
     const isMircoApp = item.component === 'system/microPage/index'
-    const isInnerLink = item.meta && item.meta.routerType === 'innerLink'
+    const isInnerLink = item.meta && item.component === 'InnerLink'
     if (item.isFrame === 0) {
       item.target = '_blank'
     }
@@ -170,7 +174,8 @@ export const generator = (routerMap, parent) => {
         icon: allIcon[icon + 'Icon'] || icon,
         hiddenHeaderContent: hiddenHeaderContent,
         // 目前只能通过判断path的http链接来判断是否外链
-        target: isInnerLink ? '_self' : validURL(item.path) ? '_blank' : '',
+        target: validURL(item.path) ? '_blank' : '',
+        link: isInnerLink ? item.meta.link : '',
         permission: item.name,
         keepAlive: noCache === undefined ? false : !noCache,
         hidden: hidden,

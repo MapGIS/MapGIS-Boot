@@ -173,17 +173,11 @@ public class SysMenuServiceImpl implements ISysMenuService {
                 childrenList.add(children);
                 router.setChildren(childrenList);
             } else if (menu.getParentId().intValue() == 0 && isInnerLink(menu)) {
-                router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon()));
-                router.setPath("/");
-                List<RouterVo> childrenList = new ArrayList<RouterVo>();
-                RouterVo children = new RouterVo();
                 String routerPath = innerLinkReplaceEach(menu.getPath());
-                children.setPath(routerPath);
-                children.setComponent(UserConstants.INNER_LINK);
-                children.setName(StringUtils.capitalize(routerPath));
-                children.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), menu.getPath()));
-                childrenList.add(children);
-                router.setChildren(childrenList);
+                router.setPath(routerPath);
+                router.setComponent(UserConstants.INNER_LINK);
+                router.setName(StringUtils.capitalize(routerPath));
+                router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), menu.getPath()));
             }
             routers.add(router);
         }
