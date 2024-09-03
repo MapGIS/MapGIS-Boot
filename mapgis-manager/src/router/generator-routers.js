@@ -156,10 +156,43 @@ export const generator = (routerMap, parent) => {
     }
     // 是否为微应用
     const isMircoApp = item.component === 'system/microPage/index'
-    const isInnerLink = item.meta && item.component === 'InnerLink'
-    if (item.isFrame === 0) {
-      item.target = '_blank'
+    let isInnerLink = item.meta && item.component === 'InnerLink'
+
+    if (!isInnerLink) {
+      // 如果不是InnerLink，但是又设置的是有效的链接，则需要根据打开方式来进行不同的处理
+      item.target = ''
+
+      // 目前只能通过判断path的http链接来判断是否外链
+      if (validURL(item.path)) {
+        item.target = '_blank'
+        if (item.meta) {
+          // 0 新页面 1 当前页面 2 内嵌
+          switch (item.meta.openType) {
+            case 0:
+              item.target = '_blank'
+              break
+            case 1:
+              item.target = '_self'
+              break
+            case 2: {
+              item.target = ''
+              item.component = 'InnerLink'
+              item.meta.link = item.path
+              item.path = item.path
+                .replace('http://', '')
+                .replace('https://', '')
+                .replace('www.', '')
+                .replace('.', '/')
+                .replace(':', '/')
+              item.path = `${(parent && parent.path) || ''}/${item.path}`
+              isInnerLink = true
+              break
+            }
+          }
+        }
+      }
     }
+
     const currentRouter = {
       // 如果路由设置了 path，则作为默认 path，否则 路由地址 动态拼接生成如 /dashboard/workplace
       path: item.path || `${(parent && parent.path) || ''}/${item.key}`,
@@ -173,8 +206,7 @@ export const generator = (routerMap, parent) => {
         title: title,
         icon: allIcon[icon + 'Icon'] || icon,
         hiddenHeaderContent: hiddenHeaderContent,
-        // 目前只能通过判断path的http链接来判断是否外链
-        target: validURL(item.path) ? '_blank' : '',
+        target: item.target,
         link: isInnerLink ? item.meta.link : '',
         permission: item.name,
         keepAlive: noCache === undefined ? false : !noCache,

@@ -20,5 +20,9 @@ export default {
   'security.menu.whether.to.show.description': '选择隐藏则路由将不会出现在侧边栏，但仍然可以访问',
   'security.menu.status.description': '选择停用则路由将不会出现在侧边栏，也不能被访问',
   'security.menu.whether.to.cache.description':
-    "选择是则会被'keep-alive'缓存，需要匹配组件的'name'和地址保持一致，仅在多页签下有效"
+    "选择是则会被'keep-alive'缓存，需要匹配组件的'name'和地址保持一致，仅在多页签下有效",
+  'security.menu.link.open.type': '外链打开方式',
+  'security.menu.link.open.type.new': '新页面',
+  'security.menu.link.open.type.cur': '当前页面',
+  'security.menu.link.open.type.embedded': '内嵌'
 }

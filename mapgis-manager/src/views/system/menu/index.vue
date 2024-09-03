@@ -54,6 +54,7 @@
         :menuOptions="menuOptions"
         :statusOptions="statusOptions"
         :visibleOptions="visibleOptions"
+        :openTypeOptions="openTypeOptions"
         @ok="getList"
         @select-tree="getTreeselect"
       />
@@ -118,6 +119,20 @@ export default {
       // 状态数据字典
       statusOptions: [],
       visibleOptions: [],
+      openTypeOptions: [
+        {
+          label: this.$t('security.menu.link.open.type.new'),
+          value: 0
+        },
+        {
+          label: this.$t('security.menu.link.open.type.cur'),
+          value: 1
+        },
+        {
+          label: this.$t('security.menu.link.open.type.embedded'),
+          value: 2
+        }
+      ],
       queryParam: {
         menuName: undefined,
         visible: undefined

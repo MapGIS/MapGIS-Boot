@@ -41,6 +41,12 @@ public class MetaVo {
     @Schema(description = "内链地址（http(s)://开头）")
     private String link;
 
+    /**
+     * 打开方式（0新页面 1当前页面 2内嵌）
+     */
+    @Schema(description = "打开方式（0新页面 1当前页面 2内嵌）")
+    private Integer openType;
+
     public MetaVo(String title, String icon) {
         this.title = title;
         this.icon = icon;
@@ -52,18 +58,20 @@ public class MetaVo {
         this.noCache = noCache;
     }
 
-    public MetaVo(String title, String icon, String link) {
+    public MetaVo(String title, String icon, String link, Integer openType) {
         this.title = title;
         this.icon = icon;
         this.link = link;
+        this.openType = openType;
     }
 
-    public MetaVo(String title, String icon, boolean noCache, String link) {
+    public MetaVo(String title, String icon, boolean noCache, String link, Integer openType) {
         this.title = title;
         this.icon = icon;
         this.noCache = noCache;
         if (StringUtils.ishttp(link)) {
             this.link = link;
         }
+        this.openType = openType;
     }
 }

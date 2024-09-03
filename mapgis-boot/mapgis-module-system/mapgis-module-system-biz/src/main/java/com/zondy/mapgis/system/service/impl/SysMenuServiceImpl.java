@@ -155,7 +155,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
             router.setPath(getRouterPath(menu));
             router.setComponent(getComponent(menu));
             router.setQueryString(menu.getQueryString());
-            router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), StringUtils.equals("1", menu.getIsCache()), menu.getPath()));
+            router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), StringUtils.equals("1", menu.getIsCache()), menu.getPath(), menu.getOpenType()));
             List<SysMenu> cMenus = menu.getChildren();
             if (StringUtils.isNotEmpty(cMenus) && UserConstants.TYPE_DIR.equals(menu.getMenuType())) {
                 router.setAlwaysShow(true);
@@ -168,7 +168,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
                 children.setPath(menu.getPath());
                 children.setComponent(menu.getComponent());
                 children.setName(StringUtils.capitalize(menu.getPath()));
-                children.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), StringUtils.equals("1", menu.getIsCache()), menu.getPath()));
+                children.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), StringUtils.equals("1", menu.getIsCache()), menu.getPath(), menu.getOpenType()));
                 children.setQueryString(menu.getQueryString());
                 childrenList.add(children);
                 router.setChildren(childrenList);
@@ -177,7 +177,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
                 router.setPath(routerPath);
                 router.setComponent(UserConstants.INNER_LINK);
                 router.setName(StringUtils.capitalize(routerPath));
-                router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), menu.getPath()));
+                router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), menu.getPath(), menu.getOpenType()));
             }
             routers.add(router);
         }

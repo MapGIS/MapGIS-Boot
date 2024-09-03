@@ -24,5 +24,9 @@ export default {
   'security.menu.status.description':
     'If you select Disable, the route will not appear in the sidebar and cannot be accessed',
   'security.menu.whether.to.cache.description':
-    "If Yes is selected, it will be cached by 'keep alive'. It is necessary to match the 'name' and path of the component, which is only valid under multiple tabs“"
+    "If Yes is selected, it will be cached by 'keep alive'. It is necessary to match the 'name' and path of the component, which is only valid under multiple tabs“",
+  'security.menu.link.open.type': 'External Link Open Type',
+  'security.menu.link.open.type.new': 'New Page',
+  'security.menu.link.open.type.cur': 'Current Page',
+  'security.menu.link.open.type.embedded': 'Embedded'
 }

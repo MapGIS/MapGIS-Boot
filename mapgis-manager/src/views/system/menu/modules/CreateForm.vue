@@ -66,6 +66,14 @@
           <a-radio-button value="1">{{ $t('no') }}</a-radio-button>
         </a-radio-group>
       </a-form-model-item>
+      <a-form-model-item prop="openType" v-if="form.isFrame == '0'">
+        <span slot="label"> {{ $t('security.menu.link.open.type') }} </span>
+        <a-select v-model="form.openType">
+          <a-select-option v-for="option in openTypeOptions" :key="option.value">
+            {{ option.label }}
+          </a-select-option>
+        </a-select>
+      </a-form-model-item>
       <a-form-model-item prop="path" v-if="form.menuType != 'F'">
         <span slot="label">
           {{ $t('security.menu.route.path') }}
@@ -114,9 +122,9 @@
           </a-tooltip>
         </span>
         <a-radio-group v-model="form.visible" button-style="solid">
-          <a-radio-button v-for="(d, index) in visibleOptions" :key="index" :value="d.dictValue">{{
-            d.dictLabel
-          }}</a-radio-button>
+          <a-radio-button v-for="(d, index) in visibleOptions" :key="index" :value="d.dictValue">
+            {{ d.dictLabel }}
+          </a-radio-button>
         </a-radio-group>
       </a-form-model-item>
       <a-form-model-item prop="status" v-if="form.menuType != 'F'">
@@ -128,9 +136,9 @@
           </a-tooltip>
         </span>
         <a-radio-group v-model="form.status" button-style="solid">
-          <a-radio-button v-for="(d, index) in statusOptions" :key="index" :value="d.dictValue">{{
-            d.dictLabel
-          }}</a-radio-button>
+          <a-radio-button v-for="(d, index) in statusOptions" :key="index" :value="d.dictValue">
+            {{ d.dictLabel }}
+          </a-radio-button>
         </a-radio-group>
       </a-form-model-item>
       <a-form-model-item prop="isCache" v-if="form.menuType == 'C'">
@@ -180,6 +188,10 @@ export default {
     menuOptions: {
       type: Array,
       required: true
+    },
+    openTypeOptions: {
+      type: Array,
+      required: true
     }
   },
   components: {
@@ -203,7 +215,8 @@ export default {
         isFrame: '1',
         isCache: '0',
         visible: '0',
-        status: '0'
+        status: '0',
+        openType: 0
       },
       open: false,
       rules: {
@@ -260,7 +273,8 @@ export default {
         isFrame: '1',
         isCache: '0',
         visible: '0',
-        status: '0'
+        status: '0',
+        openType: 0
       }
     },
     /** 新增按钮操作 */

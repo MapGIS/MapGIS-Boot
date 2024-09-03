@@ -123,6 +123,12 @@ public class SysMenu extends BaseEntity {
     private String icon;
 
     /**
+     * 打开方式（0新页面 1当前页面 2内嵌）
+     */
+    @Schema(description = "打开方式（0新页面 1当前页面 2内嵌）")
+    private Integer openType;
+
+    /**
      * 子菜单
      */
     @Schema(description = "子菜单")
