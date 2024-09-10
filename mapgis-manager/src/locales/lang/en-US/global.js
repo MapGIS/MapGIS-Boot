@@ -37,6 +37,7 @@ export default {
   'delete.success': 'Delete Success',
   'delete.failed': 'Delete Failed',
   'currently.selected.number': 'The currently selected number is ',
+  'currently.selected.name': 'The currently selected name is ',
   'is.data': '',
   'confirm.export': 'Are you sure to export?',
   'export.condition.data.description':
@@ -44,6 +45,7 @@ export default {
   'confirm.clear': 'Are you sure to clear?',
   'clear.success': 'Clear Success',
   'modify.success': 'Modify Success',
+  'modify.faied': 'Modify Failed',
   'add.success': 'Add Success',
   'result.total': 'Total',
   'result.items': 'Items',
