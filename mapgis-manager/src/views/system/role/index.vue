@@ -87,7 +87,8 @@
         :data-source="list"
         :row-selection="{
           selectedRowKeys: selectedRowKeys,
-          onChange: onSelectChange
+          onChange: onSelectChange,
+          getCheckboxProps: onGetCheckboxProps
         }"
         :pagination="false"
         :bordered="tableBordered"
@@ -294,6 +295,13 @@ export default {
       this.ids = this.selectedRows.map(item => item.roleId)
       this.single = selectedRowKeys.length !== 1
       this.multiple = !selectedRowKeys.length
+    },
+    onGetCheckboxProps(record) {
+      return {
+        props: {
+          disabled: record.isSys !== 0
+        }
+      }
     },
     toggleAdvanced() {
       this.advanced = !this.advanced
