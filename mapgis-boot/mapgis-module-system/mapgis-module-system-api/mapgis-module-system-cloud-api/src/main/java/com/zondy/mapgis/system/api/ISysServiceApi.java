@@ -122,6 +122,16 @@ public interface ISysServiceApi {
                                             @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 
     /**
+     * 更新参数配置信息
+     *
+     * @param simpleConfig 参数配置信息
+     * @return 结果
+     */
+    @PutMapping("/system/api/config")
+    public R<Boolean> updateConfig(@RequestBody SysSimpleConfig simpleConfig,
+                                   @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
+
+    /**
      * 获取第三方登录配置列表
      *
      * @param type   第三方登录平台

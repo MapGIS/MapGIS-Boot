@@ -80,6 +80,11 @@ public class RemoteSysServiceApiFallbackFactory implements FallbackFactory<ISysS
             }
 
             @Override
+            public R<Boolean> updateConfig(SysSimpleConfig simpleConfig, String source) {
+                return R.fail("更新参数配置信息失败:" + throwable.getMessage());
+            }
+
+            @Override
             public R<SysAuthConfig> selectAuthConfigByType(String type, String source) {
                 return R.fail("获取第三方登录配置失败:" + throwable.getMessage());
             }

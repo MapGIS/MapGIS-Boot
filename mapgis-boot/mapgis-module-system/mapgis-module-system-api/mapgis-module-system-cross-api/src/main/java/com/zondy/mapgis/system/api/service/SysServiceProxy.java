@@ -149,14 +149,13 @@ public class SysServiceProxy {
     }
 
     /**
-     * 根据键名更新参数配置信息
+     * 更新参数配置信息
      *
-     * @param configKey 参数键名
-     * @param configKey 参数键值
-     * @return 更新结果
+     * @param simpleConfig 参数配置信息
+     * @return 结果
      */
-    public boolean updateConfigValueByKey(String configKey, String configValue) {
-        R<Boolean> updateResult = sysServiceApi.updateConfigValueByKey(configKey, configValue, SecurityConstants.INNER);
+    public boolean updateConfig(SysSimpleConfig simpleConfig) {
+        R<Boolean> updateResult = sysServiceApi.updateConfig(simpleConfig, SecurityConstants.INNER);
 
         if (R.FAIL == updateResult.getCode()) {
             throw new ServiceException(updateResult.getMsg());

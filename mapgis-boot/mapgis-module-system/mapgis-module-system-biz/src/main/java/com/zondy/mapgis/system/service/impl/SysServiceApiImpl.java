@@ -170,11 +170,11 @@ public class SysServiceApiImpl implements ISysServiceApi {
     }
 
     @Override
-    public R<Boolean> updateConfigValueByKey(String configKey, String configValue, String source) {
-        SysConfig sysConfig = configService.selectConfigByKey(configKey);
+    public R<Boolean> updateConfig(SysSimpleConfig simpleConfig, String source) {
+        SysConfig sysConfig = configService.selectConfigByKey(simpleConfig.getConfigKey());
 
         if (sysConfig != null) {
-            sysConfig.setConfigValue(configValue);
+            sysConfig.setConfigValue(simpleConfig.getConfigValue());
             sysConfig.setUpdateBy(SecurityUtils.getUsername());
 
             if (configService.updateConfig(sysConfig) > 0) {
