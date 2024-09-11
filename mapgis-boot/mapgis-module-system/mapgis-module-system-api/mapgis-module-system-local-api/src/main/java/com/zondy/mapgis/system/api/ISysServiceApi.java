@@ -104,6 +104,15 @@ public interface ISysServiceApi {
     public R<String> selectConfigValueByKey(String configKey, String source);
 
     /**
+     * 根据键名更新参数配置信息
+     *
+     * @param configKey 参数键名
+     * @param configKey 参数键值
+     * @return 结果
+     */
+    public R<Boolean> updateConfigValueByKey(String configKey, String configValue, String source);
+
+    /**
      * 获取第三方登录配置列表
      *
      * @param type   第三方登录平台

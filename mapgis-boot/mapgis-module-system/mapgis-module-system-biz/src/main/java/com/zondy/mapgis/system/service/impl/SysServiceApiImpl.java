@@ -3,10 +3,12 @@ package com.zondy.mapgis.system.service.impl;
 import com.zondy.mapgis.common.core.domain.R;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.meter.context.MetricContext;
+import com.zondy.mapgis.common.security.utils.SecurityUtils;
 import com.zondy.mapgis.system.api.ISysServiceApi;
 import com.zondy.mapgis.system.api.domain.*;
 import com.zondy.mapgis.system.api.model.LoginUser;
 import com.zondy.mapgis.system.api.service.*;
+import com.zondy.mapgis.system.domain.SysConfig;
 import com.zondy.mapgis.system.service.ISysAuthConfigService;
 import com.zondy.mapgis.system.service.ISysAuthUserService;
 import com.zondy.mapgis.system.service.ISysConfigService;
@@ -165,6 +167,22 @@ public class SysServiceApiImpl implements ISysServiceApi {
     @Override
     public R<String> selectConfigValueByKey(String configKey, String source) {
         return R.ok(configService.selectConfigValueByKey(configKey));
+    }
+
+    @Override
+    public R<Boolean> updateConfigValueByKey(String configKey, String configValue, String source) {
+        SysConfig sysConfig = configService.selectConfigByKey(configKey);
+
+        if (sysConfig != null) {
+            sysConfig.setConfigValue(configValue);
+            sysConfig.setUpdateBy(SecurityUtils.getUsername());
+
+            if (configService.updateConfig(sysConfig) > 0) {
+                return R.ok(true);
+            }
+        }
+
+        return R.fail("更新配置失败");
     }
 
     @Override

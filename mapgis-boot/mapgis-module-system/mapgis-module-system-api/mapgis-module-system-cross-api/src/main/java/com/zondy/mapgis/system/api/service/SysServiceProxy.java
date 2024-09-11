@@ -149,6 +149,23 @@ public class SysServiceProxy {
     }
 
     /**
+     * 根据键名更新参数配置信息
+     *
+     * @param configKey 参数键名
+     * @param configKey 参数键值
+     * @return 更新结果
+     */
+    public boolean updateConfigValueByKey(String configKey, String configValue) {
+        R<Boolean> updateResult = sysServiceApi.updateConfigValueByKey(configKey, configValue, SecurityConstants.INNER);
+
+        if (R.FAIL == updateResult.getCode()) {
+            throw new ServiceException(updateResult.getMsg());
+        }
+
+        return updateResult.getData();
+    }
+
+    /**
      * 获取配置
      *
      * @param key   配置key
