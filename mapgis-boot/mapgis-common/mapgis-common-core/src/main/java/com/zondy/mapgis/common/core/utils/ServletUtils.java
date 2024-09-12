@@ -22,10 +22,7 @@ import java.io.PrintWriter;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
-import java.util.Collections;
-import java.util.Enumeration;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 客户端工具类
@@ -307,13 +304,51 @@ public class ServletUtils {
         return getServerAddress(null);
     }
 
+    /**
+     * 获取服务基地址
+     * 支持代理服务器识别代理前的服务基地址
+     * 老的代理头：X-Forwarded-Proto/X-Forwarded-Host，从X-Forwarded-Proto中获取代理前的协议，从X-Forwarded-Host中获取代理前的Host地址，
+     * 需要在nginx中配置
+     * <pre>{@code
+     *   proxy_set_header X-Forwarded-Proto $scheme;
+     *   proxy_set_header X-Forwarded-Host $host:$server_port;
+     *   #或直接设置Host头
+     *   proxy_set_header Host $host:$server_port;
+     * }
+     * </pre>
+     * 新的代理头 Forwarded ，格式为 Forwarded: by=_HOST;for=_ADDR;host=_HOST;proto=_PROTO 多个用逗号分隔
+     * 参考 {@code https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Headers/Forwarded }
+     *
+     * @param request 请求对象
+     * @return 服务器基地址
+     */
     public static String getServerAddress(HttpServletRequest request) {
         if (request == null) {
             request = getRequest();
         }
         if (request != null) {
-            //支持从header‘X-Forwarded-Proto’中获取代理前的协议，需要在nginx中配置“proxy_set_header X-Forwarded-Proto $scheme;”
-            return StrUtil.blankToDefault(request.getHeader("X-Forwarded-Proto"), request.getScheme()) + "://" + request.getServerName() + ":" + request.getServerPort();
+            String forwarded = request.getHeader("Forwarded");
+            if (StrUtil.isNotBlank(forwarded)) {
+                Map<String, String> pairs = new HashMap<>();
+                Arrays.stream(forwarded.split(",")[0].split(";")).map(String::trim).forEach(t -> {
+                    if (t.contains("=")) {
+                        String[] kv = t.split("=");
+                        pairs.put(kv[0], kv[1]);
+                    }
+                });
+                String forwardHost = pairs.get("host");
+                String forwardProto = pairs.get("proto");
+                if (StrUtil.isNotBlank(forwardHost)) {
+                    return StrUtil.emptyToDefault(forwardProto, "http") + "://" + forwardHost;
+                }
+            } else {
+                String forwardHost = request.getHeader("X-Forwarded-Host");
+                if (StrUtil.isNotBlank(forwardHost)) {
+                    return StrUtil.emptyToDefault(request.getHeader("X-Forwarded-Proto"), "http") + "://" + forwardHost;
+                }
+            }
+            //可能仅设置了X-Forwarded-Proto
+            return StrUtil.emptyToDefault(request.getHeader("X-Forwarded-Proto"), request.getScheme()) + "://" + request.getServerName() + ":" + request.getServerPort();
         }
         return null;
     }
