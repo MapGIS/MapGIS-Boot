@@ -12,7 +12,7 @@ const ANTD = {
       menuColors: ['#000c17', '#001529', '#002140']
     },
     night: {
-      menuColors: ['#151515', '#1f1f1f', '#1e1e1e']
+      menuColors: ['#1f1f1f', '#292929', '#282828']
     }
   },
   theme: {
@@ -68,18 +68,18 @@ const ANTD = {
       'descriptions-bg': '#fafafa'
     },
     night: {
-      'layout-body-background': '#000',
-      'body-background': '#141414',
-      'component-background': '#141414',
+      'layout-body-background': '#121212',
+      'body-background': '#1e1e1e',
+      'component-background': '#1e1e1e',
       'heading-color': 'rgba(255, 255, 255, 0.85)',
       'text-color': 'rgba(255, 255, 255, 0.85)',
       'text-color-inverse': '#fefefe',
       'text-color-secondary': 'rgba(255, 255, 255, 0.45)',
       'shadow-color': 'rgba(255, 255, 255, 0.15)',
-      'border-color-split': '#303030',
-      'border-color-base': '#282828',
+      'border-color-split': '#3a3a3a',
+      'border-color-base': '#323232',
       'background-color-light': '#ffffff0a',
-      'background-color-base': '#2a2a2a',
+      'background-color-base': '#343434',
       'table-selected-row-bg': '#ffffff0a',
       'table-expanded-row-bg': '#ffffff0b',
       'checkbox-check-color': '#fefefe',
