@@ -45,7 +45,7 @@ export default {
       watermark_width: 300,
       watermark_height: 240,
       watermark_angle: 30,
-      watermark_color: 'black',
+      watermark_color: 'gray',
       watermark_alpha: 0.15,
       watermark_fontsize: '15px',
       watermark_x: 0,
