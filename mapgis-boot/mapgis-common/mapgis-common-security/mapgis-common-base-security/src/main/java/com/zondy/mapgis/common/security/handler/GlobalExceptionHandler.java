@@ -47,8 +47,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public AjaxResult handleAccessDeniedException(AccessDeniedException e, HttpServletRequest request) {
-        String requestURI = request.getRequestURI();
-        log.info("请求地址'{}',权限校验失败'{}'", requestURI, e.getMessage());
+        String requestUri = request.getRequestURI();
+        log.info("请求地址'{}',权限校验失败'{}'", requestUri, e.getMessage());
         return AjaxResult.error(HttpStatus.FORBIDDEN.value(), "没有权限，请联系管理员授权");
     }
 
@@ -58,8 +58,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NotPermissionException.class)
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public AjaxResult handleNotPermissionException(NotPermissionException e, HttpServletRequest request) {
-        String requestURI = request.getRequestURI();
-        log.info("请求地址'{}',权限码校验失败'{}'", requestURI, e.getMessage());
+        String requestUri = request.getRequestURI();
+        log.info("请求地址'{}',权限码校验失败'{}'", requestUri, e.getMessage());
         return AjaxResult.error(HttpStatus.FORBIDDEN.value(), "没有访问权限，请联系管理员授权");
     }
 
@@ -69,8 +69,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NotRoleException.class)
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public AjaxResult handleNotRoleException(NotRoleException e, HttpServletRequest request) {
-        String requestURI = request.getRequestURI();
-        log.info("请求地址'{}',角色权限校验失败'{}'", requestURI, e.getMessage());
+        String requestUri = request.getRequestURI();
+        log.info("请求地址'{}',角色权限校验失败'{}'", requestUri, e.getMessage());
         return AjaxResult.error(HttpStatus.FORBIDDEN.value(), "没有访问权限，请联系管理员授权");
     }
 
@@ -81,8 +81,8 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.METHOD_NOT_ALLOWED)
     public AjaxResult handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException e,
                                                           HttpServletRequest request) {
-        String requestURI = request.getRequestURI();
-        log.info("请求地址'{}',不支持'{}'请求", requestURI, e.getMethod());
+        String requestUri = request.getRequestURI();
+        log.info("请求地址'{}',不支持'{}'请求", requestUri, e.getMethod());
         return AjaxResult.error(e.getMessage());
     }
 
@@ -102,8 +102,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MissingPathVariableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public AjaxResult handleMissingPathVariableException(MissingPathVariableException e, HttpServletRequest request) {
-        String requestURI = request.getRequestURI();
-        log.error("请求路径中缺少必需的路径变量'{}',发生系统异常.", requestURI, e);
+        String requestUri = request.getRequestURI();
+        log.error("请求路径中缺少必需的路径变量'{}',发生系统异常.", requestUri, e);
         return AjaxResult.error(String.format("请求路径中缺少必需的路径变量[%s]", e.getVariableName()));
     }
 
@@ -113,12 +113,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public AjaxResult handleMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException e, HttpServletRequest request) {
-        String requestURI = request.getRequestURI();
+        String requestUri = request.getRequestURI();
         String value = Convert.toStr(e.getValue());
         if (StringUtils.isNotEmpty(value)) {
             value = EscapeUtil.clean(value);
         }
-        log.error("请求参数类型不匹配'{}',发生系统异常.", requestURI, e);
+        log.error("请求参数类型不匹配'{}',发生系统异常.", requestUri, e);
         return AjaxResult.error(String.format("请求参数类型不匹配，参数[%s]要求类型为：'%s'，但输入值为：'%s'", e.getName(), e.getRequiredType().getName(), value));
     }
 
@@ -127,17 +127,17 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(RuntimeException.class)
     public AjaxResult handleRuntimeException(RuntimeException e, HttpServletRequest request, HttpServletResponse response) {
-        String requestURI = request.getRequestURI();
+        String requestUri = request.getRequestURI();
         Throwable cause = e.getCause();
 
         if (cause != null && cause instanceof UserException) {
-            log.info("请求地址'{}', 用户异常:{}.", requestURI, e.getMessage());
+            log.info("请求地址'{}', 用户异常:{}.", requestUri, e.getMessage());
             // 用户登录相关异常，返回400
             int code = HttpStatus.BAD_REQUEST.value();
             response.setStatus(code);
             return AjaxResult.error(code, e.getMessage());
         } else {
-            log.error("请求地址'{}',发生未知异常.", requestURI, e);
+            log.error("请求地址'{}',发生未知异常.", requestUri, e);
             return AjaxResult.error(e.getMessage());
         }
     }
@@ -147,8 +147,8 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(Exception.class)
     public AjaxResult handleException(Exception e, HttpServletRequest request) {
-        String requestURI = request.getRequestURI();
-        log.error("请求地址'{}',发生系统异常.", requestURI, e);
+        String requestUri = request.getRequestURI();
+        log.error("请求地址'{}',发生系统异常.", requestUri, e);
         return AjaxResult.error(e.getMessage());
     }
 
@@ -227,8 +227,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(UserException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public AjaxResult handleUserException(UserException e, HttpServletRequest request) {
-        String requestURI = request.getRequestURI();
-        log.info("请求地址'{}',发生用户异常.", requestURI, e);
+        String requestUri = request.getRequestURI();
+        log.info("请求地址'{}',发生用户异常.", requestUri, e);
         return AjaxResult.error(HttpStatus.BAD_REQUEST.value(), e.getMessage());
     }
 
@@ -246,9 +246,9 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(OpenApiResourceNotFoundException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public AjaxResult handleUserException(OpenApiResourceNotFoundException e, HttpServletRequest request) {
-        String requestURI = request.getRequestURI();
-        log.info("请求地址'{}',发生Swagger资源异常.", requestURI, e);
+    public AjaxResult handleSwaggerException(OpenApiResourceNotFoundException e, HttpServletRequest request) {
+        String requestUri = request.getRequestURI();
+        log.info("请求地址'{}',发生Swagger资源异常.", requestUri, e);
         return AjaxResult.error(HttpStatus.BAD_REQUEST.value(), e.getMessage());
     }
 }
