@@ -553,6 +553,7 @@ CREATE TABLE `sys_menu`
     `status`       char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci      NULL DEFAULT '0' COMMENT '菜单状态（0正常 1停用）',
     `perms`        varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '权限标识',
     `icon`         varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '#' COMMENT '菜单图标',
+    `open_type`    int(1)                                                        NULL DEFAULT 0 COMMENT '打开方式（0新页面 1当前页面 2内嵌）',
     `create_by`    varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '创建者',
     `create_time`  datetime                                                      NULL DEFAULT NULL COMMENT '创建时间',
     `update_by`    varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT '' COMMENT '更新者',
@@ -569,365 +570,402 @@ CREATE TABLE `sys_menu`
 -- Records of sys_menu
 -- ----------------------------
 INSERT INTO `sys_menu`
-VALUES (1, '监控管理', 0, 1, 'monitor', NULL, '', 1, 0, 'M', '0', '0', '', 'monitor', 'admin', '2022-03-23 22:12:32', '', NULL,
+VALUES (1, '监控管理', 0, 1, 'monitor', NULL, '', 1, 0, 'M', '0', '0', '', 'monitor', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
         '监控管理目录');
 INSERT INTO `sys_menu`
-VALUES (2, '日志管理', 0, 2, 'log', NULL, '', 1, 0, 'M', '0', '0', '', 'log', 'admin', '2022-03-23 22:12:32', '', NULL, '日志管理目录');
+VALUES (2, '日志管理', 0, 2, 'log', NULL, '', 1, 0, 'M', '0', '0', '', 'log', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '日志管理目录');
 INSERT INTO `sys_menu`
-VALUES (3, '安全管理', 0, 3, 'security', NULL, '', 1, 0, 'M', '0', '0', '', 'safety-certificate', 'admin', '2022-03-23 22:12:32', '', NULL,
-        '安全管理目录');
+VALUES (3, '安全管理', 0, 3, 'security', NULL, '', 1, 0, 'M', '0', '0', '', 'safety-certificate', 0, 'admin', '2022-03-23 22:12:32', '',
+        NULL, '安全管理目录');
 INSERT INTO `sys_menu`
-VALUES (4, '计划任务', 0, 4, 'schedule', NULL, '', 1, 0, 'M', '0', '0', '', 'job', 'admin', '2022-10-11 14:20:47', '', NULL,
+VALUES (4, '计划任务', 0, 4, 'schedule', NULL, '', 1, 0, 'M', '0', '0', '', 'job', 0, 'admin', '2022-10-11 14:20:47', '', NULL,
         '定时任务目录');
 INSERT INTO `sys_menu`
-VALUES (5, '消息中心', 0, 5, 'message', NULL, '', 1, 0, 'M', '0', '0', '', 'bell', 'admin', '2022-10-12 08:56:41', '', NULL,
+VALUES (5, '消息中心', 0, 5, 'message', NULL, '', 1, 0, 'M', '0', '0', '', 'bell', 0, 'admin', '2022-10-12 08:56:41', '', NULL,
         '消息中心目录');
 INSERT INTO `sys_menu`
-VALUES (6, '开发扩展', 0, 6, 'dev', NULL, '', 1, 0, 'M', '0', '0', '', 'tool', 'admin', '2022-03-23 22:12:32', '', NULL, '开发扩展目录');
+VALUES (6, '开发扩展', 0, 6, 'dev', NULL, '', 1, 0, 'M', '0', '0', '', 'tool', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '开发扩展目录');
 INSERT INTO `sys_menu`
-VALUES (7, '系统配置', 0, 7, 'config', NULL, '', 1, 0, 'M', '0', '0', '', 'setting', 'admin', '2022-10-11 18:33:09', '', NULL,
+VALUES (7, '系统配置', 0, 7, 'config', NULL, '', 1, 0, 'M', '0', '0', '', 'setting', 0, 'admin', '2022-10-11 18:33:09', '', NULL,
         '系统设置目录');
 INSERT INTO `sys_menu`
-VALUES (100, '在线用户', 1, 1, 'online', 'monitor/online/index', '', 1, 1, 'C', '0', '0', 'monitor:online:list', 'online', 'admin',
+VALUES (100, '在线用户', 1, 1, 'online', 'monitor/online/index', '', 1, 1, 'C', '0', '0', 'monitor:online:list', 'online', 0, 'admin',
         '2022-03-23 22:12:32', '', NULL, '在线用户菜单');
 INSERT INTO `sys_menu`
-VALUES (101, '服务器监控', 1, 2, 'server', 'monitor/server/index', '', 1, 1, 'C', '0', '0', 'monitor:server:list', 'server', 'admin',
+VALUES (101, '服务器监控', 1, 2, 'server', 'monitor/server/index', '', 1, 1, 'C', '0', '0', 'monitor:server:list', 'server', 0, 'admin',
         '2022-03-23 22:12:32', '', NULL, '服务器监控菜单');
 INSERT INTO `sys_menu`
-VALUES (102, '登录日志', 2, 1, 'logininfor', 'system/logininfor/index', '', 1, 1, 'C', '0', '0', 'system:logininfor:list', 'logininfor',
+VALUES (102, '登录日志', 2, 1, 'logininfor', 'system/logininfor/index', '', 1, 1, 'C', '0', '0', 'system:logininfor:list', 'logininfor', 0,
         'admin', '2022-03-23 22:12:32', '', NULL, '登录日志菜单');
 INSERT INTO `sys_menu`
-VALUES (103, '操作日志', 2, 2, 'operlog', 'system/operlog/index', '', 1, 1, 'C', '0', '0', 'system:operlog:list', 'form', 'admin',
+VALUES (103, '操作日志', 2, 2, 'operlog', 'system/operlog/index', '', 1, 1, 'C', '0', '0', 'system:operlog:list', 'form', 0, 'admin',
         '2022-03-23 22:12:32', '', NULL, '操作日志菜单');
 INSERT INTO `sys_menu`
-VALUES (104, '用户管理', 3, 2, 'user', 'system/user/index', '', 1, 0, 'C', '0', '0', 'system:user:list', 'user', 'admin',
+VALUES (104, '用户管理', 3, 2, 'user', 'system/user/index', '', 1, 0, 'C', '0', '0', 'system:user:list', 'user', 0, 'admin',
         '2022-03-23 22:12:32', '', NULL, '用户管理菜单');
 INSERT INTO `sys_menu`
-VALUES (105, '角色管理', 3, 4, 'role', 'system/role/index', '', 1, 0, 'C', '0', '0', 'system:role:list', 'peoples', 'admin',
+VALUES (105, '角色管理', 3, 4, 'role', 'system/role/index', '', 1, 0, 'C', '0', '0', 'system:role:list', 'peoples', 0, 'admin',
         '2022-03-23 22:12:32', '', NULL, '角色管理菜单');
 INSERT INTO `sys_menu`
-VALUES (106, '菜单管理', 3, 5, 'menu', 'system/menu/index', '', 1, 0, 'C', '0', '0', 'system:menu:list', 'treeTable', 'admin',
+VALUES (106, '菜单管理', 3, 5, 'menu', 'system/menu/index', '', 1, 0, 'C', '0', '0', 'system:menu:list', 'treeTable', 0, 'admin',
         '2022-03-23 22:12:32', '', NULL, '菜单管理菜单');
 INSERT INTO `sys_menu`
-VALUES (107, '部门管理', 3, 6, 'dept', 'system/dept/index', '', 1, 0, 'C', '0', '0', 'system:dept:list', 'tree', 'admin',
+VALUES (107, '部门管理', 3, 6, 'dept', 'system/dept/index', '', 1, 0, 'C', '0', '0', 'system:dept:list', 'tree', 0, 'admin',
         '2022-03-23 22:12:32', '', NULL, '部门管理菜单');
 INSERT INTO `sys_menu`
-VALUES (108, '岗位管理', 3, 7, 'post', 'system/post/index', '', 1, 0, 'C', '0', '0', 'system:post:list', 'post', 'admin',
+VALUES (108, '岗位管理', 3, 7, 'post', 'system/post/index', '', 1, 0, 'C', '0', '0', 'system:post:list', 'post', 0, 'admin',
         '2022-03-23 22:12:32', '', NULL, '岗位管理菜单');
 INSERT INTO `sys_menu`
-VALUES (109, '定时任务', 4, 1, 'job', 'monitor/job/index', '', 1, 0, 'C', '0', '0', 'monitor:job:list', 'job', 'admin',
+VALUES (109, '定时任务', 4, 1, 'job', 'monitor/job/index', '', 1, 0, 'C', '0', '0', 'monitor:job:list', 'job', 0, 'admin',
         '2022-03-23 22:12:32', '', NULL, '定时任务菜单');
 INSERT INTO `sys_menu`
-VALUES (110, '通知公告', 5, 1, 'notice', 'system/notice/index', '', 1, 1, 'C', '0', '0', 'system:notice:list', 'message', 'admin',
+VALUES (110, '通知公告', 5, 1, 'notice', 'system/notice/index', '', 1, 1, 'C', '0', '0', 'system:notice:list', 'message', 0, 'admin',
         '2022-03-23 22:12:32', '', NULL, '通知公告菜单');
 INSERT INTO `sys_menu`
-VALUES (111, '接口文档', 6, 1, 'swagger', 'tool/swagger/index', '', 1, 0, 'C', '0', '0', 'tool:swagger:list', 'swagger', 'admin',
+VALUES (111, '接口文档', 6, 1, 'swagger', 'tool/swagger/index', '', 1, 0, 'C', '0', '0', 'tool:swagger:list', 'swagger', 0, 'admin',
         '2022-03-23 22:12:32', '', NULL, '系统接口菜单');
 INSERT INTO `sys_menu`
-VALUES (112, '数据字典', 6, 2, 'dict', 'system/dict/index', '', 1, 0, 'C', '0', '0', 'system:dict:list', 'dict', 'admin',
+VALUES (112, '数据字典', 6, 2, 'dict', 'system/dict/index', '', 1, 0, 'C', '0', '0', 'system:dict:list', 'dict', 0, 'admin',
         '2022-03-23 22:12:32', '', NULL, '字典管理菜单');
 INSERT INTO `sys_menu`
-VALUES (113, '代码生成', 6, 3, 'gen', 'tool/gen/index', '', 1, 0, 'C', '0', '0', 'tool:gen:list', 'code', 'admin', '2022-03-23 22:12:32',
+VALUES (113, '代码生成', 6, 3, 'gen', 'tool/gen/index', '', 1, 0, 'C', '0', '0', 'tool:gen:list', 'code', 0, 'admin', '2022-03-23 22:12:32',
         '', NULL, '代码生成菜单');
 INSERT INTO `sys_menu`
 VALUES (114, '微应用路由配置', 6, 4, 'microApp', 'system/microApp/index', '', 1, 0, 'C', '0', '0', 'system:microApp:list',
-        'deployment-unit', 'admin', '2022-09-26 13:54:31', '', NULL, '微应用路由配置菜单');
+        'deployment-unit', 0, 'admin', '2022-09-26 13:54:31', '', NULL, '微应用路由配置菜单');
 INSERT INTO `sys_menu`
-VALUES (115, '安全配置', 3, 1, 'securityConfig', 'security/config/index', NULL, 1, 0, 'C', '0', '0', 'system:config:query', 'validCode',
+VALUES (115, '安全配置', 3, 1, 'securityConfig', 'security/config/index', NULL, 1, 0, 'C', '0', '0', 'system:config:query', 'validCode', 0,
         'admin', '2022-10-14 17:51:53', '', NULL, '安全配置菜单');
 INSERT INTO `sys_menu`
-VALUES (116, '基本配置', 7, 1, 'base', 'config/base/index', NULL, 1, 0, 'C', '0', '0', 'system:config:query', 'profile', 'admin',
+VALUES (116, '基本配置', 7, 1, 'base', 'config/base/index', NULL, 1, 0, 'C', '0', '0', 'system:config:query', 'profile', 0, 'admin',
         '2022-10-15 15:45:11', '', NULL, '基本配置菜单');
 INSERT INTO `sys_menu`
 VALUES (117, '第三方登录配置', 3, 8, 'oauth', 'security/authConfig/index', NULL, 1, 0, 'C', '0', '0', 'system:authConfig:list',
-        'security-scan', 'admin', '2022-10-21 16:11:18', '', NULL, '第三方登录配置菜单');
+        'security-scan', 0, 'admin', '2022-10-21 16:11:18', '', NULL, '第三方登录配置菜单');
 INSERT INTO `sys_menu`
-VALUES (118, 'CAS登录配置', 3, 9, 'cas', 'security/casConfig/index', NULL, 1, 0, 'C', '0', '0', 'system:config:query', 'cas', 'admin',
+VALUES (118, 'CAS登录配置', 3, 9, 'cas', 'security/casConfig/index', NULL, 1, 0, 'C', '0', '0', 'system:config:query', 'cas', 0, 'admin',
         '2022-10-27 14:55:00', '', NULL, 'CAS登录配置菜单');
 INSERT INTO `sys_menu`
-VALUES (119, '主题配置', 7, 2, 'theme', 'config/theme/index', NULL, 1, 0, 'C', '0', '0', '', 'skin', 'admin', '2022-10-31 11:39:51', '',
+VALUES (119, '主题配置', 7, 2, 'theme', 'config/theme/index', NULL, 1, 0, 'C', '0', '0', '', 'skin', 0, 'admin', '2022-10-31 11:39:51', '',
         NULL, '主题配置菜单');
 INSERT INTO `sys_menu`
-VALUES (120, 'LDAP登录配置', 3, 10, 'ldap', 'security/ldapConfig/index', NULL, 1, 0, 'C', '0', '0', 'system:config:query', 'ldap', 'admin',
-        '2022-11-03 14:55:44', '', NULL, 'LDAP登录配置菜单');
+VALUES (120, 'LDAP登录配置', 3, 10, 'ldap', 'security/ldapConfig/index', NULL, 1, 0, 'C', '0', '0', 'system:config:query', 'ldap', 0,
+        'admin', '2022-11-03 14:55:44', '', NULL, 'LDAP登录配置菜单');
 INSERT INTO `sys_menu`
-VALUES (121, '系统日志', 2, 3, 'systemlog', 'log/systemlog/index', NULL, 1, 1, 'C', '0', '0', 'system:systemlog:list', 'edit', 'admin',
+VALUES (121, '系统日志', 2, 3, 'systemlog', 'log/systemlog/index', NULL, 1, 1, 'C', '0', '0', 'system:systemlog:list', 'edit', 0, 'admin',
         '2022-11-23 11:07:53', '', NULL, '系统日志菜单');
 INSERT INTO `sys_menu`
-VALUES (122, '服务访问日志', 2, 4, 'assesslog', 'log/assesslog/index', NULL, 1, 1, 'C', '0', '0', 'system:assesslog:list', 'file-text',
+VALUES (122, '服务访问日志', 2, 4, 'assesslog', 'log/assesslog/index', NULL, 1, 1, 'C', '0', '0', 'system:assesslog:list', 'file-text', 0,
         'admin', '2022-11-28 17:23:54', '', NULL, '服务访问日志菜单');
 INSERT INTO `sys_menu`
-VALUES (123, '日志配置', 2, 5, 'logConfig', 'log/config/index', NULL, 1, 0, 'C', '0', '0', 'system:config:query', 'file-done', 'admin',
+VALUES (123, '日志配置', 2, 5, 'logConfig', 'log/config/index', NULL, 1, 0, 'C', '0', '0', 'system:config:query', 'file-done', 0, 'admin',
         '2022-11-30 11:45:39', '', NULL, '日志配置菜单');
 INSERT INTO `sys_menu`
 VALUES (124, '服务器性能监控', 1, 3, 'performance', 'monitor/performance/index', NULL, 1, 1, 'C', '0', '0',
-        'monitor:serverPerformance:list', 'fund', 'admin', '2022-12-06 10:54:54', '', NULL, '服务器性能监控菜单');
+        'monitor:serverPerformance:list', 'fund', 0, 'admin', '2022-12-06 10:54:54', '', NULL, '服务器性能监控菜单');
 INSERT INTO `sys_menu`
-VALUES (125, '用户组管理', 3, 3, 'usergroup', 'system/usergroup/index', NULL, 1, 0, 'C', '0', '0', 'system:usergroup:list', 'team', 'admin',
-        '2022-12-23 16:32:49', '', NULL, '用户组管理菜单');
+VALUES (125, '用户组管理', 3, 3, 'usergroup', 'system/usergroup/index', NULL, 1, 0, 'C', '0', '0', 'system:usergroup:list', 'team', 0,
+        'admin', '2022-12-23 16:32:49', '', NULL, '用户组管理菜单');
 INSERT INTO `sys_menu`
-VALUES (126, '文件管理', 0, 3, 'file', 'file/storage/index', '', 1, 0, 'C', '0', '0', 'file:storage:list', 'copy', 'admin',
+VALUES (126, '文件管理', 0, 3, 'file', 'file/storage/index', '', 1, 0, 'C', '0', '0', 'file:storage:list', 'copy', 0, 'admin',
         '2023-09-21 10:15:33', '', NULL, '文件管理菜单');
 INSERT INTO `sys_menu`
 VALUES (127, '租户套餐', 3, 1, 'tenantPackage', 'system/tenantPackage/index', '', 1, 0, 'C', '0', '0', 'system:tenantPackage:list',
-        'shopping-cart', 'admin', '2023-10-26 13:37:00', '', NULL, '租户套餐菜单');
+        'shopping-cart', 0, 'admin', '2023-10-26 13:37:00', '', NULL, '租户套餐菜单');
 INSERT INTO `sys_menu`
-VALUES (128, '租户管理', 3, 1, 'tenant', 'system/tenant/index', '', 1, 0, 'C', '0', '0', 'system:tenant:list', 'cluster', 'admin',
+VALUES (128, '租户管理', 3, 1, 'tenant', 'system/tenant/index', '', 1, 0, 'C', '0', '0', 'system:tenant:list', 'cluster', 0, 'admin',
         '2023-10-26 13:37:18', '', NULL, '租户管理菜单');
 INSERT INTO `sys_menu`
-VALUES (500, '微服务路由配置', 6, 5, 'route', 'system/route/index', '', 1, 0, 'C', '0', '0', 'system:route:list', 'route', 'admin',
+VALUES (500, '微服务路由配置', 6, 5, 'route', 'system/route/index', '', 1, 0, 'C', '0', '0', 'system:route:list', 'route', 0, 'admin',
         '2022-09-21 22:08:36', '', NULL, '微服务路由配置菜单');
 INSERT INTO `sys_menu`
-VALUES (1000, '在线查询', 100, 1, '', '', '', 1, 0, 'F', '0', '0', 'monitor:online:query', '#', 'admin', '2022-03-23 22:12:32', '', NULL,
+VALUES (1000, '在线查询', 100, 1, '', '', '', 1, 0, 'F', '0', '0', 'monitor:online:query', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1001, '批量强退', 100, 2, '', '', '', 1, 0, 'F', '0', '0', 'monitor:online:batchLogout', '#', 'admin', '2022-03-23 22:12:32', '',
+VALUES (1001, '批量强退', 100, 2, '', '', '', 1, 0, 'F', '0', '0', 'monitor:online:batchLogout', '#', 0, 'admin', '2022-03-23 22:12:32', '',
         NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1002, '单条强退', 100, 3, '', '', '', 1, 0, 'F', '0', '0', 'monitor:online:forceLogout', '#', 'admin', '2022-03-23 22:12:32', '',
+VALUES (1002, '单条强退', 100, 3, '', '', '', 1, 0, 'F', '0', '0', 'monitor:online:forceLogout', '#', 0, 'admin', '2022-03-23 22:12:32', '',
         NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1003, '登录查询', 102, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:logininfor:query', '#', 'admin', '2022-03-23 22:12:32', '', NULL,
+VALUES (1003, '登录查询', 102, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:logininfor:query', '#', 0, 'admin', '2022-03-23 22:12:32', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1004, '登录删除', 102, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:logininfor:remove', '#', 0, 'admin', '2022-03-23 22:12:32', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1005, '日志导出', 102, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:logininfor:export', '#', 0, 'admin', '2022-03-23 22:12:32', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1006, '账号解锁', 102, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:logininfor:unlock', '#', 0, 'admin', '2022-08-15 22:12:32', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1007, '操作查询', 103, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:operlog:query', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1004, '登录删除', 102, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:logininfor:remove', '#', 'admin', '2022-03-23 22:12:32', '',
+VALUES (1008, '操作删除', 103, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:operlog:remove', '#', 0, 'admin', '2022-03-23 22:12:32', '',
         NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1005, '日志导出', 102, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:logininfor:export', '#', 'admin', '2022-03-23 22:12:32', '',
+VALUES (1009, '日志导出', 103, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:operlog:export', '#', 0, 'admin', '2022-03-23 22:12:32', '',
         NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1006, '账号解锁', 102, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:logininfor:unlock', '#', 'admin', '2022-08-15 22:12:32', '',
-        NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1007, '操作查询', 103, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:operlog:query', '#', 'admin', '2022-03-23 22:12:32', '', NULL,
+VALUES (1010, '用户查询', 104, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:user:query', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1008, '操作删除', 103, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:operlog:remove', '#', 'admin', '2022-03-23 22:12:32', '', NULL,
+VALUES (1011, '用户新增', 104, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:user:add', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1012, '用户修改', 104, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:user:edit', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1009, '日志导出', 103, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:operlog:export', '#', 'admin', '2022-03-23 22:12:32', '', NULL,
+VALUES (1013, '用户删除', 104, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:user:remove', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1010, '用户查询', 104, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:user:query', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1011, '用户新增', 104, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:user:add', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1012, '用户修改', 104, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:user:edit', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1013, '用户删除', 104, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:user:remove', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1014, '用户导出', 104, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:user:export', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1015, '用户导入', 104, 6, '', '', '', 1, 0, 'F', '0', '0', 'system:user:import', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1016, '重置密码', 104, 7, '', '', '', 1, 0, 'F', '0', '0', 'system:user:resetPwd', '#', 'admin', '2022-03-23 22:12:32', '', NULL,
+VALUES (1014, '用户导出', 104, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:user:export', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1017, '角色查询', 105, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:role:query', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1018, '角色新增', 105, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:role:add', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1019, '角色修改', 105, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:role:edit', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1020, '角色删除', 105, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:role:remove', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1021, '角色导出', 105, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:role:export', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1022, '菜单查询', 106, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:menu:query', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1023, '菜单新增', 106, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:menu:add', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1024, '菜单修改', 106, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:menu:edit', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1025, '菜单删除', 106, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:menu:remove', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1026, '部门查询', 107, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:dept:query', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1027, '部门新增', 107, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:dept:add', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1028, '部门修改', 107, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:dept:edit', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1029, '部门删除', 107, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:dept:remove', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1030, '岗位导出', 108, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:post:export', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1031, '岗位查询', 108, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:post:query', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1032, '岗位新增', 108, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:post:add', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1033, '岗位修改', 108, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:post:edit', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1034, '岗位删除', 108, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:post:remove', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1035, '任务查询', 109, 1, '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:query', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1036, '任务新增', 109, 2, '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:add', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1037, '任务修改', 109, 3, '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:edit', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1038, '任务删除', 109, 4, '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:remove', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1039, '状态修改', 109, 5, '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:changeStatus', '#', 'admin', '2022-03-23 22:12:32', '',
-        NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1040, '任务导出', 109, 7, '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:export', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1041, '公告查询', 110, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:notice:query', '#', 'admin', '2022-03-23 22:12:32', '', NULL,
+VALUES (1015, '用户导入', 104, 6, '', '', '', 1, 0, 'F', '0', '0', 'system:user:import', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1042, '公告新增', 110, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:notice:add', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1043, '公告修改', 110, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:notice:edit', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1044, '公告删除', 110, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:notice:remove', '#', 'admin', '2022-03-23 22:12:32', '', NULL,
+VALUES (1016, '重置密码', 104, 7, '', '', '', 1, 0, 'F', '0', '0', 'system:user:resetPwd', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1045, '字典查询', 112, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:dict:query', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
+VALUES (1017, '角色查询', 105, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:role:query', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1046, '字典新增', 112, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:dict:add', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
+VALUES (1018, '角色新增', 105, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:role:add', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1047, '字典修改', 112, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:dict:edit', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
+VALUES (1019, '角色修改', 105, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:role:edit', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1048, '字典删除', 112, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:dict:remove', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
+VALUES (1020, '角色删除', 105, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:role:remove', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1049, '字典导出', 112, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:dict:export', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
+VALUES (1021, '角色导出', 105, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:role:export', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1050, '生成查询', 113, 1, '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:query', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
+VALUES (1022, '菜单查询', 106, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:menu:query', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1051, '生成修改', 113, 2, '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:edit', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
+VALUES (1023, '菜单新增', 106, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:menu:add', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1052, '生成删除', 113, 3, '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:remove', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
+VALUES (1024, '菜单修改', 106, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:menu:edit', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1053, '导入代码', 113, 4, '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:import', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
+VALUES (1025, '菜单删除', 106, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:menu:remove', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1054, '预览代码', 113, 5, '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:preview', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
+VALUES (1026, '部门查询', 107, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:dept:query', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1055, '生成代码', 113, 6, '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:code', '#', 'admin', '2022-03-23 22:12:32', '', NULL, '');
+VALUES (1027, '部门新增', 107, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:dept:add', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1056, '微应用路由查询', 114, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:microApp:query', '#', 'admin', '2022-09-26 13:54:31', '',
+VALUES (1028, '部门修改', 107, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:dept:edit', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1029, '部门删除', 107, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:dept:remove', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1030, '岗位导出', 108, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:post:export', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1031, '岗位查询', 108, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:post:query', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1032, '岗位新增', 108, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:post:add', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1033, '岗位修改', 108, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:post:edit', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1034, '岗位删除', 108, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:post:remove', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1035, '任务查询', 109, 1, '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:query', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1036, '任务新增', 109, 2, '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:add', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1037, '任务修改', 109, 3, '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:edit', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1038, '任务删除', 109, 4, '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:remove', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1039, '状态修改', 109, 5, '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:changeStatus', '#', 0, 'admin', '2022-03-23 22:12:32', '',
         NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1057, '微应用路由新增', 114, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:microApp:add', '#', 'admin', '2022-09-26 13:54:31', '',
-        NULL, '');
+VALUES (1040, '任务导出', 109, 7, '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:export', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1058, '微应用路由修改', 114, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:microApp:edit', '#', 'admin', '2022-09-26 13:54:31', '',
-        NULL, '');
+VALUES (1041, '公告查询', 110, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:notice:query', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1059, '微应用路由删除', 114, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:microApp:remove', '#', 'admin', '2022-09-26 13:54:31', '',
-        NULL, '');
+VALUES (1042, '公告新增', 110, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:notice:add', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1060, '微应用路由导出', 114, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:microApp:export', '#', 'admin', '2022-09-26 13:54:31', '',
-        NULL, '');
+VALUES (1043, '公告修改', 110, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:notice:edit', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1061, '配置修改', 115, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:config:edit', '#', 'admin', '2022-10-14 17:54:02', '', NULL, '');
+VALUES (1044, '公告删除', 110, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:notice:remove', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1062, '配置修改', 116, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:config:edit', '#', 'admin', '2022-10-15 15:45:38', '', NULL, '');
+VALUES (1045, '字典查询', 112, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:dict:query', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
 INSERT INTO `sys_menu`
-VALUES (1063, '第三方登录配置查询', 117, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:authConfig:query', '#', 'admin', '2022-10-21 16:11:18',
+VALUES (1046, '字典新增', 112, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:dict:add', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1047, '字典修改', 112, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:dict:edit', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1048, '字典删除', 112, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:dict:remove', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1049, '字典导出', 112, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:dict:export', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1050, '生成查询', 113, 1, '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:query', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1051, '生成修改', 113, 2, '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:edit', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1052, '生成删除', 113, 3, '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:remove', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1053, '导入代码', 113, 4, '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:import', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1054, '预览代码', 113, 5, '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:preview', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1055, '生成代码', 113, 6, '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:code', '#', 0, 'admin', '2022-03-23 22:12:32', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1056, '微应用路由查询', 114, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:microApp:query', '#', 0, 'admin', '2022-09-26 13:54:31',
         '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1064, '第三方登录配置新增', 117, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:authConfig:add', '#', 'admin', '2022-10-21 16:11:18',
+VALUES (1057, '微应用路由新增', 114, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:microApp:add', '#', 0, 'admin', '2022-09-26 13:54:31', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1058, '微应用路由修改', 114, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:microApp:edit', '#', 0, 'admin', '2022-09-26 13:54:31', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1059, '微应用路由删除', 114, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:microApp:remove', '#', 0, 'admin', '2022-09-26 13:54:31',
         '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1065, '第三方登录配置修改', 117, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:authConfig:edit', '#', 'admin', '2022-10-21 16:11:18',
+VALUES (1060, '微应用路由导出', 114, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:microApp:export', '#', 0, 'admin', '2022-09-26 13:54:31',
         '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1066, '第三方登录配置删除', 117, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:authConfig:remove', '#', 'admin',
+VALUES (1061, '配置修改', 115, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:config:edit', '#', 0, 'admin', '2022-10-14 17:54:02', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1062, '配置修改', 116, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:config:edit', '#', 0, 'admin', '2022-10-15 15:45:38', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1063, '第三方登录配置查询', 117, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:authConfig:query', '#', 0, 'admin',
         '2022-10-21 16:11:18', '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1067, '第三方登录配置导出', 117, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:authConfig:export', '#', 'admin',
+VALUES (1064, '第三方登录配置新增', 117, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:authConfig:add', '#', 0, 'admin',
         '2022-10-21 16:11:18', '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1068, '第三方登录角色配置查询', 117, 6, '', '', '', 1, 0, 'F', '0', '0', 'system:config:query', '#', 'admin', '2022-11-03 14:07:26',
-        '', NULL, '');
+VALUES (1065, '第三方登录配置修改', 117, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:authConfig:edit', '#', 0, 'admin',
+        '2022-10-21 16:11:18', '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1069, '第三方登录角色配置修改', 117, 7, '', '', '', 1, 0, 'F', '0', '0', 'system:config:edit', '#', 'admin', '2022-11-03 14:08:45',
-        '', NULL, '');
+VALUES (1066, '第三方登录配置删除', 117, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:authConfig:remove', '#', 0, 'admin',
+        '2022-10-21 16:11:18', '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1070, '配置修改', 118, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:config:edit', '#', 'admin', '2022-10-27 14:55:41', '', NULL, '');
+VALUES (1067, '第三方登录配置导出', 117, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:authConfig:export', '#', 0, 'admin',
+        '2022-10-21 16:11:18', '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1071, '配置修改', 120, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:config:edit', '#', 'admin', '2022-11-03 14:56:11', '', NULL, '');
+VALUES (1068, '第三方登录角色配置查询', 117, 6, '', '', '', 1, 0, 'F', '0', '0', 'system:config:query', '#', 0, 'admin',
+        '2022-11-03 14:07:26', '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1072, '日志导出', 121, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:systemlog:export', '#', 'admin', '2022-11-23 14:52:25', '', NULL,
+VALUES (1069, '第三方登录角色配置修改', 117, 7, '', '', '', 1, 0, 'F', '0', '0', 'system:config:edit', '#', 0, 'admin',
+        '2022-11-03 14:08:45', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1070, '配置修改', 118, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:config:edit', '#', 0, 'admin', '2022-10-27 14:55:41', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1073, '日志导出', 122, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:assesslog:export', '#', 'admin', '2022-11-28 17:23:54', '', NULL,
+VALUES (1071, '配置修改', 120, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:config:edit', '#', 0, 'admin', '2022-11-03 14:56:11', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1074, '配置修改', 123, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:config.edit', '#', 'admin', '2022-11-30 15:10:47', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1075, '用户组查询', 125, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:usergroup:query', '#', 'admin', '2022-12-23 16:32:50', '',
+VALUES (1072, '日志导出', 121, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:systemlog:export', '#', 0, 'admin', '2022-11-23 14:52:25', '',
         NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1076, '用户组新增', 125, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:usergroup:add', '#', 'admin', '2022-12-23 16:32:50', '', NULL,
-        '');
-INSERT INTO `sys_menu`
-VALUES (1077, '用户组修改', 125, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:usergroup:edit', '#', 'admin', '2022-12-23 16:32:50', '', NULL,
-        '');
-INSERT INTO `sys_menu`
-VALUES (1078, '用户组删除', 125, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:usergroup:remove', '#', 'admin', '2022-12-23 16:32:50', '',
+VALUES (1073, '日志导出', 122, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:assesslog:export', '#', 0, 'admin', '2022-11-28 17:23:54', '',
         NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1079, '用户组导出', 125, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:usergroup:export', '#', 'admin', '2022-12-23 16:32:50', '',
+VALUES (1074, '配置修改', 123, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:config.edit', '#', 0, 'admin', '2022-11-30 15:10:47', '', NULL,
+        '');
+INSERT INTO `sys_menu`
+VALUES (1075, '用户组查询', 125, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:usergroup:query', '#', 0, 'admin', '2022-12-23 16:32:50', '',
         NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1080, '文件存储查询', 126, 1, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:query', '#', 'admin', '2023-09-21 10:15:33', '', NULL,
+VALUES (1076, '用户组新增', 125, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:usergroup:add', '#', 0, 'admin', '2022-12-23 16:32:50', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1077, '用户组修改', 125, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:usergroup:edit', '#', 0, 'admin', '2022-12-23 16:32:50', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1078, '用户组删除', 125, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:usergroup:remove', '#', 0, 'admin', '2022-12-23 16:32:50', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1079, '用户组导出', 125, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:usergroup:export', '#', 0, 'admin', '2022-12-23 16:32:50', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1080, '文件存储查询', 126, 1, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:query', '#', 0, 'admin', '2023-09-21 10:15:33', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1081, '文件存储新增', 126, 2, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:add', '#', 0, 'admin', '2023-09-21 10:15:33', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1081, '文件存储新增', 126, 2, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:add', '#', 'admin', '2023-09-21 10:15:33', '', NULL,
-        '');
+VALUES (1082, '文件存储修改', 126, 3, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:edit', '#', 0, 'admin', '2023-09-21 10:15:33', '',
+        NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1082, '文件存储修改', 126, 3, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:edit', '#', 'admin', '2023-09-21 10:15:33', '', NULL,
-        '');
+VALUES (1083, '文件存储删除', 126, 4, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:remove', '#', 0, 'admin', '2023-09-21 10:15:33', '',
+        NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1083, '文件存储删除', 126, 4, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:remove', '#', 'admin', '2023-09-21 10:15:33', '', NULL,
-        '');
+VALUES (1084, '文件存储导出', 126, 5, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:export', '#', 0, 'admin', '2023-09-21 10:15:33', '',
+        NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1084, '文件存储导出', 126, 5, '', '', '', 1, 0, 'F', '0', '0', 'file:storage:export', '#', 'admin', '2023-09-21 10:15:33', '', NULL,
-        '');
-INSERT INTO `sys_menu`
-VALUES (1085, '租户套餐查询', 127, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:query', '#', 'admin', '2023-10-26 13:37:00',
+VALUES (1085, '租户套餐查询', 127, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:query', '#', 0, 'admin', '2023-10-26 13:37:00',
         '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1086, '租户套餐新增', 127, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:add', '#', 'admin', '2023-10-26 13:37:00', '',
-        NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1087, '租户套餐修改', 127, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:edit', '#', 'admin', '2023-10-26 13:37:00', '',
-        NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1088, '租户套餐删除', 127, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:remove', '#', 'admin', '2023-10-26 13:37:00',
+VALUES (1086, '租户套餐新增', 127, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:add', '#', 0, 'admin', '2023-10-26 13:37:00',
         '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1089, '租户套餐导出', 127, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:export', '#', 'admin', '2023-10-26 13:37:00',
+VALUES (1087, '租户套餐修改', 127, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:edit', '#', 0, 'admin', '2023-10-26 13:37:00',
         '', NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1090, '租户查询', 128, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:query', '#', 'admin', '2023-10-26 13:37:18', '', NULL,
+VALUES (1088, '租户套餐删除', 127, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:remove', '#', 0, 'admin',
+        '2023-10-26 13:37:00', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1089, '租户套餐导出', 127, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:tenantPackage:export', '#', 0, 'admin',
+        '2023-10-26 13:37:00', '', NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1090, '租户查询', 128, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:query', '#', 0, 'admin', '2023-10-26 13:37:18', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1091, '租户新增', 128, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:add', '#', 'admin', '2023-10-26 13:37:18', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1092, '租户修改', 128, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:edit', '#', 'admin', '2023-10-26 13:37:18', '', NULL, '');
-INSERT INTO `sys_menu`
-VALUES (1093, '租户删除', 128, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:remove', '#', 'admin', '2023-10-26 13:37:18', '', NULL,
+VALUES (1091, '租户新增', 128, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:add', '#', 0, 'admin', '2023-10-26 13:37:18', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1094, '租户导出', 128, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:export', '#', 'admin', '2023-10-26 13:37:18', '', NULL,
+VALUES (1092, '租户修改', 128, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:edit', '#', 0, 'admin', '2023-10-26 13:37:18', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1500, '网关路由查询', 500, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:route:query', '#', 'admin', '2022-09-21 22:08:36', '', NULL,
+VALUES (1093, '租户删除', 128, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:remove', '#', 0, 'admin', '2023-10-26 13:37:18', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1501, '网关路由新增', 500, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:route:add', '#', 'admin', '2022-09-21 22:08:36', '', NULL,
+VALUES (1094, '租户导出', 128, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:tenant:export', '#', 0, 'admin', '2023-10-26 13:37:18', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1502, '网关路由修改', 500, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:route:edit', '#', 'admin', '2022-09-21 22:08:36', '', NULL,
+VALUES (1500, '网关路由查询', 500, 1, '', '', '', 1, 0, 'F', '0', '0', 'system:route:query', '#', 0, 'admin', '2022-09-21 22:08:36', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1501, '网关路由新增', 500, 2, '', '', '', 1, 0, 'F', '0', '0', 'system:route:add', '#', 0, 'admin', '2022-09-21 22:08:36', '', NULL,
         '');
 INSERT INTO `sys_menu`
-VALUES (1503, '网关路由删除', 500, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:route:remove', '#', 'admin', '2022-09-21 22:08:36', '', NULL,
-        '');
+VALUES (1502, '网关路由修改', 500, 3, '', '', '', 1, 0, 'F', '0', '0', 'system:route:edit', '#', 0, 'admin', '2022-09-21 22:08:36', '',
+        NULL, '');
 INSERT INTO `sys_menu`
-VALUES (1504, '网关路由导出', 500, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:route:export', '#', 'admin', '2022-09-21 22:08:36', '', NULL,
-        '');
+VALUES (1503, '网关路由删除', 500, 4, '', '', '', 1, 0, 'F', '0', '0', 'system:route:remove', '#', 0, 'admin', '2022-09-21 22:08:36', '',
+        NULL, '');
+INSERT INTO `sys_menu`
+VALUES (1504, '网关路由导出', 500, 5, '', '', '', 1, 0, 'F', '0', '0', 'system:route:export', '#', 0, 'admin', '2022-09-21 22:08:36', '',
+        NULL, '');
 
 -- ----------------------------
 -- Table structure for sys_micro_app

@@ -25,24 +25,24 @@ import javax.sql.DataSource;
 @AutoConfiguration(before = {DataSourceAutoConfiguration.class, MybatisPlusAutoConfiguration.class})
 public class SingleDataSourceAutoConfiguration {
 
-    @ConditionalOnClass(HikariDataSource.class)
-    @ConditionalOnMissingBean(DataSource.class)
-    public static class Hikari {
-        @Bean
-        @ConfigurationProperties(prefix = "spring.datasource.hikari")
-        public HikariDataSource mainHikariDataSource(DataSourceProperties dataSourceProperties) {
-            HikariDataSource dataSource = new HikariDataSource();
-            dataSource.setPoolName("main");
-            dataSource.setPassword(dataSourceProperties.getPassword());
-            dataSource.setUsername(dataSourceProperties.getUsername());
-            if ("mysql".equals(dataSourceProperties.getType())) {
-                dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");
-                dataSource.setJdbcUrl("jdbc:mysql://" + dataSourceProperties.getHost() + ":" + dataSourceProperties.getPort() + "/" + dataSourceProperties.getName() + "?" + StrUtil.blankToDefault(dataSourceProperties.getUrlParameters(), "useUnicode=true&characterEncoding=utf8&connectTimeout=30000&socketTimeout=60000&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8"));
-            } else {
-                dataSource.setDriverClassName("org.postgresql.Driver");
-                dataSource.setJdbcUrl("jdbc:postgresql://" + dataSourceProperties.getHost() + ":" + dataSourceProperties.getPort() + "/" + dataSourceProperties.getName() + "?" + StrUtil.blankToDefault(dataSourceProperties.getUrlParameters(), "useUnicode=true&characterEncoding=UTF-8&allowMultiQueries=true&serverTimezone=Asia/Shanghai"));
-            }
-            return dataSource;
-        }
-    }
+    // @ConditionalOnClass(HikariDataSource.class)
+    // @ConditionalOnMissingBean(DataSource.class)
+    // public static class Hikari {
+    //     @Bean
+    //     @ConfigurationProperties(prefix = "spring.datasource.hikari")
+    //     public HikariDataSource mainHikariDataSource(DataSourceProperties dataSourceProperties) {
+    //         HikariDataSource dataSource = new HikariDataSource();
+    //         dataSource.setPoolName("main");
+    //         dataSource.setPassword(dataSourceProperties.getPassword());
+    //         dataSource.setUsername(dataSourceProperties.getUsername());
+    //         if ("mysql".equals(dataSourceProperties.getType())) {
+    //             dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");
+    //             dataSource.setJdbcUrl("jdbc:mysql://" + dataSourceProperties.getHost() + ":" + dataSourceProperties.getPort() + "/" + dataSourceProperties.getName() + "?" + StrUtil.blankToDefault(dataSourceProperties.getUrlParameters(), "useUnicode=true&characterEncoding=utf8&connectTimeout=30000&socketTimeout=60000&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8"));
+    //         } else {
+    //             dataSource.setDriverClassName("org.postgresql.Driver");
+    //             dataSource.setJdbcUrl("jdbc:postgresql://" + dataSourceProperties.getHost() + ":" + dataSourceProperties.getPort() + "/" + dataSourceProperties.getName() + "?" + StrUtil.blankToDefault(dataSourceProperties.getUrlParameters(), "useUnicode=true&characterEncoding=UTF-8&allowMultiQueries=true&serverTimezone=Asia/Shanghai"));
+    //         }
+    //         return dataSource;
+    //     }
+    // }
 }
