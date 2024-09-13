@@ -12,7 +12,10 @@ import org.springframework.context.annotation.Import;
 @Configuration
 @ComponentScan({"com.zondy.mapgis.gen.controller", "com.zondy.mapgis.gen.service.impl"})
 public class GenAutoConfiguration {
-    @Value("${${mapgis.product.name}.storeType:sqlite}")
+    @Value("#{'${${mapgis.product.name}.storeType:}'.length == 0 " +
+            "? ('${${mapgis.product.name}.datasource.type:}'.length == 0 " +
+            "? 'sqlite' : '${${mapgis.product.name}.datasource.type:}') " +
+            ": '${${mapgis.product.name}.storeType:}'}")
     public String dbType;
 
     @Import({GenConfig.class})

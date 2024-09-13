@@ -1,7 +1,3 @@
-CREATE DATABASE IF NOT EXISTS `mapgis-cloud-xxx-hardware-monitor` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-
-USE `mapgis-cloud-xxx-hardware-monitor`;
-
 /*
  Navicat Premium Data Transfer
 

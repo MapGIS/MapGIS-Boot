@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.extension.plugins.inner.OptimisticLockerInnerInt
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zondy.mapgis.common.core.mybatis.JsonbTypeHandler;
+import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.mybatis.config.properties.TenantProperties;
 import com.zondy.mapgis.common.mybatis.handler.AppTenantLineHandler;
 import com.zondy.mapgis.common.mybatis.handler.AppTenantLineInnerInterceptor;
@@ -81,7 +82,10 @@ public class MybatisPlusAutoConfig {
         return event -> {
             //为JsonTypeHandle设置数据库类型和ObjectMapper
             ApplicationContext applicationContext = event.getApplicationContext();
-            String dbType = applicationContext.getEnvironment().getProperty("xxx.datasource.type", "postgresql");
+            String dbType = applicationContext.getEnvironment().getProperty("xxx.storeType");
+            if (StringUtils.isEmpty(dbType)) {
+                dbType = applicationContext.getEnvironment().getProperty("xxx.datasource.type", "sqlite");
+            }
             JsonbTypeHandler.setDbType(DbType.getDbType(dbType));
             ObjectMapper objectMapper = applicationContext.getBeanProvider(ObjectMapper.class).getIfAvailable();
             if (objectMapper != null) {

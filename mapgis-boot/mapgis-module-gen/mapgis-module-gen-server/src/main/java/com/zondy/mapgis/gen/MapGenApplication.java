@@ -1,5 +1,6 @@
 package com.zondy.mapgis.gen;
 
+import com.alibaba.druid.spring.boot.autoconfigure.DruidDataSourceAutoConfigure;
 import com.zondy.mapgis.common.security.annotation.EnableMapConfig;
 import com.zondy.mapgis.common.security.annotation.EnableMapFeignClients;
 import com.zondy.mapgis.common.swagger.annotation.EnableCustomSwagger3;
@@ -18,7 +19,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @EnableMapConfig
 @EnableCustomSwagger3
 @EnableMapFeignClients
-@SpringBootApplication
+@SpringBootApplication(exclude = {DruidDataSourceAutoConfigure.class})
 public class MapGenApplication implements CommandLineRunner {
     @Autowired
     private UpdateSystemLogConfigListener updateSystemLogConfigListener;

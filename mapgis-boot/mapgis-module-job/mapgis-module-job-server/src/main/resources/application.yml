@@ -1,3 +1,98 @@
+spring:
+  # 资源信息
+  messages:
+    # 国际化资源文件路径
+    basename: i18n/messages
+  # jackson配置
+  jackson:
+    # 日期格式化
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      # 格式化输出
+      INDENT_OUTPUT: false
+      # 忽略无法转换的对象
+      fail_on_empty_beans: false
+    deserialization:
+      # 允许对象忽略json中不存在的属性
+      fail_on_unknown_properties: false
+  redis:
+    host: ${REDIS_HOST:${mapgis.product.full-name}-redis}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PWD:cloud123.mapgis}
+
+# feign 配置
+feign:
+  sentinel:
+    enabled: true
+  okhttp:
+    enabled: true
+  httpclient:
+    enabled: false
+  client:
+    config:
+      default:
+        connectTimeout: 10000
+        readTimeout: 10000
+  compression:
+    request:
+      enabled: true
+    response:
+      enabled: true
+
+# 暴露监控端点
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+# MyBatis Plus配置
+mybatis-plus:
+  # 搜索指定包别名
+  typeAliasesPackage: com.zondy.mapgis.**.domain
+  # 配置mapper的扫描，找到所有的mapper.xml映射文件
+  mapperLocations: classpath*:mapper/**/*Mapper.xml
+
+# Swagger配置
+swagger:
+  # 是否开启swagger
+  enabled: true
+  # 标题
+  title: MapGIS服务器产品 接口文档
+  # 描述
+  description: MapGIS服务器产品
+  gateway: http://${GATEWAY_PUBLIC_HOST:${mapgis.product.full-name}-gateway}:${GATEWAY_PUBLIC_PORT:8080}
+
+# SpringDoc配置
+springdoc:
+  swagger-ui:
+    # 开启Swagger UI界面
+    enabled: ${swagger.enabled}
+
+# Knife4j
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+  basic:
+    enable: true
+    username: admin
+    password: cloud123.mapgis
+
+# API前缀
+api:
+  path:
+    services-prefix: /${mapgis.product.name}/rest/services
+    manager-prefix: /${mapgis.product.name}/rest/manager
+
+# 安全配置
+security:
+  # 访问
+  access:
+    # 只读开关
+    readonlyEnabled: false
+
 # 日志配置
 logging:
   file:

@@ -65,6 +65,12 @@
             <artifactId>sqlite-jdbc</artifactId>
         </dependency>
 
+        <!-- 数据库版本迁移 -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+
         <!-- 支持windows上的控制台彩色打印，需要添加-DCONSOLE_WITH_JANSI=true -Dspring.output.ansi.enabled=ALWAYS-->
         <dependency>
             <groupId>org.fusesource.jansi</groupId>
