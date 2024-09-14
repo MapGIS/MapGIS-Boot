@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerIntercept
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zondy.mapgis.common.core.mybatis.JsonbTypeHandler;
 import com.zondy.mapgis.common.core.utils.StringUtils;
+import com.zondy.mapgis.common.mybatis.aspect.TenantLineAspect;
 import com.zondy.mapgis.common.mybatis.config.properties.TenantProperties;
 import com.zondy.mapgis.common.mybatis.handler.AppTenantLineHandler;
 import com.zondy.mapgis.common.mybatis.handler.AppTenantLineInnerInterceptor;
@@ -21,6 +22,7 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 import java.util.Properties;
@@ -36,6 +38,7 @@ import java.util.Properties;
 // 指定要扫描的Mapper类的包的路径
 @MapperScan("com.zondy.mapgis.**.mapper")
 @EnableConfigurationProperties({TenantProperties.class})
+@Import({TenantLineAspect.class})
 public class MybatisPlusAutoConfig {
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor(TenantProperties properties) {
