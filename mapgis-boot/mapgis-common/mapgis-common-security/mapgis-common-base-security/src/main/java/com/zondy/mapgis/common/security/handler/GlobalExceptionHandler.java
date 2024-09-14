@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.server.ResponseStatusException;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -120,6 +121,15 @@ public class GlobalExceptionHandler {
         }
         log.error("请求参数类型不匹配'{}',发生系统异常.", requestUri, e);
         return AjaxResult.error(String.format("请求参数类型不匹配，参数[%s]要求类型为：'%s'，但输入值为：'%s'", e.getName(), e.getRequiredType().getName(), value));
+    }
+
+    /**
+     * 拦截系统状态码异常
+     */
+    @ExceptionHandler(ResponseStatusException.class)
+    public AjaxResult handleResponseStatusException(ResponseStatusException e, HttpServletResponse response) {
+        response.setStatus(e.getStatus().value());
+        return AjaxResult.error(e.getStatus().value(), e.getMessage());
     }
 
     /**
