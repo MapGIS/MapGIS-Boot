@@ -176,6 +176,18 @@ public class SysServiceApiController extends BaseController {
     }
 
     /**
+     * 获取用户列表
+     *
+     * @param sysUser 查询条件
+     * @return 用户列表
+     */
+    @InnerAuth
+    @GetMapping("/users")
+    R<List<SysUser>> getUserList(@RequestBody SysUser sysUser) {
+        return sysServiceApi.getUserList(sysUser, "");
+    }
+
+    /**
      * 获取实时的监控信息
      *
      * @return 监控信息
@@ -219,7 +231,43 @@ public class SysServiceApiController extends BaseController {
      */
     @InnerAuth
     @PostMapping("/tenant/list")
-    R<List<SysTenant>> getTenantInfo(@RequestBody SysTenant sysTenant) {
+    R<List<SysTenant>> getTenantList(@RequestBody SysTenant sysTenant) {
         return sysServiceApi.getTenantList(sysTenant, "");
+    }
+
+    /**
+     * 添加租户
+     *
+     * @param tenantInfo 租户信息
+     * @return 租户信息
+     */
+    @InnerAuth
+    @PostMapping("/tenant")
+    R<Integer> insertTenant(@RequestBody SysTenant tenantInfo) {
+        return sysServiceApi.insertTenant(tenantInfo, "");
+    }
+
+    /**
+     * 根据租户ID获取租户信息
+     *
+     * @param tenantInfo 租户信息
+     * @return 租户信息
+     */
+    @InnerAuth
+    @PutMapping("/tenant")
+    R<Integer> updateTenant(@RequestBody SysTenant tenantInfo) {
+        return sysServiceApi.updateTenant(tenantInfo, "");
+    }
+
+    /**
+     * 删除租户信息
+     *
+     * @param tenantId 租户ID，用逗号连接
+     * @return 租户信息
+     */
+    @InnerAuth
+    @DeleteMapping("/tenant/{tenantId}")
+    R<Integer> deleteTenant(@PathVariable("tenantId") String tenantId) {
+        return sysServiceApi.deleteTenant(tenantId, "");
     }
 }

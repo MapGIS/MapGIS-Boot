@@ -186,6 +186,16 @@ public interface ISysServiceApi {
                                      @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 
     /**
+     * 获取用户列表
+     *
+     * @param sysUser 查询条件
+     * @param source  请求来源
+     * @return 用户列表
+     */
+    @PostMapping("/system/api/user/list")
+    public R<List<SysUser>> getUserList(@RequestBody SysUser sysUser, @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
+
+    /**
      * 获取实时的监控信息
      *
      * @return 监控信息
@@ -225,4 +235,37 @@ public interface ISysServiceApi {
     @PostMapping("/system/api/tenant/list")
     R<List<SysTenant>> getTenantList(@RequestBody SysTenant sysTenant,
                                      @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
+
+    /**
+     * 添加租户
+     *
+     * @param tenantInfo 租户信息
+     * @param source     请求来源
+     * @return 租户信息
+     */
+    @PostMapping("/system/api/tenant")
+    R<Integer> insertTenant(@RequestBody SysTenant tenantInfo,
+                            @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
+
+    /**
+     * 更新租户信息
+     *
+     * @param tenantInfo 租户信息
+     * @param source     请求来源
+     * @return 租户信息
+     */
+    @PutMapping("/system/api/tenant")
+    R<Integer> updateTenant(@RequestBody SysTenant tenantInfo,
+                            @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
+
+    /**
+     * 删除租户信息
+     *
+     * @param tenantId 租户ID，用逗号连接
+     * @param source   请求来源
+     * @return 租户信息
+     */
+    @DeleteMapping("/system/api/tenant/{tenantId}")
+    R<Integer> deleteTenant(@PathVariable("tenantId") String tenantId,
+                            @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 }

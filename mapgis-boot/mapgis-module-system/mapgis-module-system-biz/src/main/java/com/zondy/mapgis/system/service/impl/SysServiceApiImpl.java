@@ -16,6 +16,7 @@ import com.zondy.mapgis.system.service.ISysServerMonitorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -219,6 +220,11 @@ public class SysServiceApiImpl implements ISysServiceApi {
     }
 
     @Override
+    public R<List<SysUser>> getUserList(SysUser sysUser, String source) {
+        return R.ok(userService.selectUserList(sysUser));
+    }
+
+    @Override
     public R<Map<String, Object>> getMonitorInfo(String source) {
         return R.ok(sysServerMonitorService.getMonitorInfo());
     }
@@ -236,5 +242,20 @@ public class SysServiceApiImpl implements ISysServiceApi {
     @Override
     public R<List<SysTenant>> getTenantList(SysTenant sysTenant, String source) {
         return R.ok(tenantService.selectSysTenantList(sysTenant));
+    }
+
+    @Override
+    public R<Integer> insertTenant(SysTenant tenantInfo, String source) {
+        return R.ok(tenantService.insertSysTenant(tenantInfo));
+    }
+
+    @Override
+    public R<Integer> updateTenant(SysTenant tenantInfo, String source) {
+        return R.ok(tenantService.updateSysTenant(tenantInfo));
+    }
+
+    @Override
+    public R<Integer> deleteTenant(String tenantId, String source) {
+        return R.ok(tenantService.deleteSysTenantByTenantIds(Arrays.stream(tenantId.split(",")).map(Long::parseLong).toArray(Long[]::new)));
     }
 }
