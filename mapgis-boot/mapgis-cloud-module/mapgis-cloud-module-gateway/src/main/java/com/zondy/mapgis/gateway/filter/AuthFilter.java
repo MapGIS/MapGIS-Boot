@@ -12,6 +12,7 @@ import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.gateway.config.properties.IgnoreWhiteProperties;
 import com.zondy.mapgis.gateway.utils.WebFluxUtils;
 import io.jsonwebtoken.Claims;
+import lombok.Getter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.AntPathMatcher;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
+
+import java.util.Arrays;
 
 /**
  * 网关鉴权
@@ -46,7 +49,13 @@ public class AuthFilter implements GlobalFilter, Ordered {
     @Autowired
     private ApiPathProperties apiPathProperties;
 
-    private AntPathMatcher antPathMatcher = new AntPathMatcher();
+    private final AntPathMatcher antPathMatcher = new AntPathMatcher();
+
+    /**
+     * 鉴权路径列表
+     */
+    @Getter(lazy = true)
+    private final String[] authPaths = new String[]{apiPathProperties.getManagerPrefix() + "/**"};
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
@@ -59,7 +68,7 @@ public class AuthFilter implements GlobalFilter, Ordered {
             return chain.filter(exchange);
         }
         // 非指定(manager相关地址）校验url，跳过
-        if (!antPathMatcher.match(apiPathProperties.getManagerPrefix() + "/**", url)) {
+        if (Arrays.stream(getAuthPaths()).noneMatch(t -> antPathMatcher.match(t, url))) {
             return chain.filter(exchange);
         }
         String token = getToken(request);

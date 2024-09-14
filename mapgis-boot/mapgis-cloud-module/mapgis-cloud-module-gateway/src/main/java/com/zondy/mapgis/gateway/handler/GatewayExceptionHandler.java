@@ -4,9 +4,9 @@ import com.zondy.mapgis.gateway.utils.WebFluxUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.web.reactive.error.ErrorWebExceptionHandler;
-import org.springframework.cloud.gateway.support.NotFoundException;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.server.reactive.ServerHttpResponse;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.server.ServerWebExchange;
@@ -31,19 +31,17 @@ public class GatewayExceptionHandler implements ErrorWebExceptionHandler {
             return Mono.error(ex);
         }
 
+        HttpStatus status = HttpStatus.OK;
         String msg;
 
-        if (ex instanceof NotFoundException) {
-            msg = "服务未找到";
-        } else if (ex instanceof ResponseStatusException) {
-            ResponseStatusException responseStatusException = (ResponseStatusException) ex;
-            msg = responseStatusException.getMessage();
+        if (ex instanceof ResponseStatusException) {
+            status = ((ResponseStatusException) ex).getStatus();
+            msg = ex.getMessage();
         } else {
             msg = "内部服务器错误";
+            log.error("[网关异常处理]请求路径:{}", exchange.getRequest().getPath(), ex);
         }
 
-        log.error("[网关异常处理]请求路径:{}", exchange.getRequest().getPath(), ex);
-
-        return WebFluxUtils.webFluxResponseWriter(response, msg);
+        return WebFluxUtils.webFluxResponseWriter(response, status, msg, status.value());
     }
 }
