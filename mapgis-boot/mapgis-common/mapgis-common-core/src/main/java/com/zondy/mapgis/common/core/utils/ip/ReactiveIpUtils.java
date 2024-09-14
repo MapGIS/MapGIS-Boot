@@ -2,6 +2,7 @@ package com.zondy.mapgis.common.core.utils.ip;
 
 import cn.hutool.core.net.NetUtil;
 import cn.hutool.core.util.ArrayUtil;
+import cn.hutool.core.util.StrUtil;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 
 /**
@@ -28,13 +29,24 @@ public class ReactiveIpUtils {
             String header = var3[var5];
             ip = request.getHeaders().getFirst(header);
             if (!NetUtil.isUnknown(ip)) {
-                return NetUtil.getMultistageReverseProxyIp(ip);
+                return normalize(NetUtil.getMultistageReverseProxyIp(ip));
             }
         }
         if (request.getRemoteAddress() != null && request.getRemoteAddress().getAddress() != null) {
             ip = request.getRemoteAddress().getAddress().getHostAddress();
-            return NetUtil.getMultistageReverseProxyIp(ip);
+            return normalize(NetUtil.getMultistageReverseProxyIp(ip));
         }
         return "";
+    }
+
+    /**
+     * ip写法标准化，比如127.0.0.1的ip有多种表达方法
+     */
+    @SuppressWarnings("JavaExistingMethodCanBeUsed")
+    public static String normalize(String ip) {
+        if (StrUtil.isNotBlank(ip) && ("0:0:0:0:0:0:0:1".equals(ip) || "localhost".equals(ip))) {
+            return "127.0.0.1";
+        }
+        return ip;
     }
 }

@@ -49,13 +49,6 @@ public class JacksonUtils {
         mapper.disable(SerializationFeature.FAIL_ON_EMPTY_BEANS);
         // 加这一句是因为如果转换时间是会自动把日期格式转换成时间戳，这句话是防止这种转换
         mapper.setDateFormat(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"));
-
-        // 全局的扩展通过bean统一管理，无法使用bean容器，因为生命周期无法控制
-//        Map<String, Module> moduleMap = SpringUtil.getBeansOfType(Module.class);
-//        if (moduleMap != null) {
-//            moduleMap.values().forEach(mapper::registerModule);
-//        }
-
         // 有可能没有加JsonOrg的依赖，这里动态添加
         if (JSON_ORG_MODULE_PRESENT) {
             // 解析JSONObject,JSONArray
@@ -71,7 +64,7 @@ public class JacksonUtils {
     public static <T> T fromJson(String json, Class<T> className) {
         T t = null;
         try {
-            if (StringUtils.hasText(json) && !"{}".equals(json.trim())) {
+            if (className != null && StringUtils.hasText(json) && !"{}".equals(json.trim())) {
                 t = DEFAULT_OBJECT_MAPPER_CACHE.readValue(json, className);
             }
         } catch (Exception e) {
@@ -83,7 +76,7 @@ public class JacksonUtils {
     public static <T> T fromFile(File file, Class<T> className) {
         T t = null;
         try {
-            if (file != null && file.exists()) {
+            if (className != null && file != null && file.exists()) {
                 t = DEFAULT_OBJECT_MAPPER_CACHE.readValue(file, className);
             }
         } catch (Exception e) {
@@ -107,7 +100,7 @@ public class JacksonUtils {
     public static <T> T fromJson(String json, TypeReference<T> typeReference) {
         T t = null;
         try {
-            if (StringUtils.hasText(json) && !"{}".equals(json.trim())) {
+            if (typeReference != null && typeReference.getType() != null && StringUtils.hasText(json) && !"{}".equals(json.trim())) {
                 t = DEFAULT_OBJECT_MAPPER_CACHE.readValue(json, typeReference);
             }
         } catch (Exception e) {

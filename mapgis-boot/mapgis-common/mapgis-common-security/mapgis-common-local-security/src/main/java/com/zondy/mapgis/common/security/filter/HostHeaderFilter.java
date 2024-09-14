@@ -33,8 +33,8 @@ public class HostHeaderFilter implements Filter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         HttpServletResponse servletResponse = (HttpServletResponse) response;
-        String serverName = IpUtils.nomorize(request.getServerName());
-        String localAddr = IpUtils.nomorize(request.getLocalAddr());
+        String serverName = IpUtils.normalize(request.getServerName());
+        String localAddr = IpUtils.normalize(request.getLocalAddr());
         if (StrUtil.equals(localAddr, serverName) || hostHeaderValues.contains(serverName)) {
             chain.doFilter(request, response);
         } else {

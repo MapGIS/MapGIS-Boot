@@ -82,7 +82,7 @@ public class IpUtils {
             ip = request.getRemoteAddr();
         }
 
-        ip = nomorize(ip);
+        ip = normalize(ip);
 
         return getMultistageReverseProxyIp(ip);
     }
@@ -269,7 +269,7 @@ public class IpUtils {
     /**
      * ip写法标准化，比如127.0.0.1的ip有多种表达方法
      */
-    public static String nomorize(String ip) {
+    public static String normalize(String ip) {
         if (StrUtil.isNotBlank(ip) && ("0:0:0:0:0:0:0:1".equals(ip) || "localhost".equals(ip))) {
             return "127.0.0.1";
         }
