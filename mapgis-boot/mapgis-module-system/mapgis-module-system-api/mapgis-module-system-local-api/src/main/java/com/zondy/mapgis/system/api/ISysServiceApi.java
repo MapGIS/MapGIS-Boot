@@ -157,6 +157,15 @@ public interface ISysServiceApi {
     public R<SysUser> getSysUserById(Long userId, String source);
 
     /**
+     * 获取用户列表
+     *
+     * @param sysUser 查询条件
+     * @param source  请求来源
+     * @return 用户列表
+     */
+    public R<List<SysUser>> getUserList(SysUser sysUser, String source);
+
+    /**
      * 获取实时的监控信息
      *
      * @return 监控信息
@@ -189,4 +198,31 @@ public interface ISysServiceApi {
      * @return 所有租户信息
      */
     R<List<SysTenant>> getTenantList(SysTenant sysTenant, String source);
+
+    /**
+     * 添加租户
+     *
+     * @param tenantInfo 租户信息
+     * @param source     请求来源
+     * @return 租户信息
+     */
+    R<Integer> insertTenant(SysTenant tenantInfo, String source);
+
+    /**
+     * 更新租户信息
+     *
+     * @param tenantInfo 租户信息
+     * @param source     请求来源
+     * @return 租户信息
+     */
+    R<Integer> updateTenant(SysTenant tenantInfo, String source);
+
+    /**
+     * 删除租户信息
+     *
+     * @param tenantId 租户ID，用逗号连接
+     * @param source   请求来源
+     * @return 租户信息
+     */
+    R<Integer> deleteTenant(String tenantId, String source);
 }
