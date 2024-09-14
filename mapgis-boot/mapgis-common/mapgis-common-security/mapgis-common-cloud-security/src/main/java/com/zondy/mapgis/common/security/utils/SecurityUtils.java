@@ -1,6 +1,7 @@
 package com.zondy.mapgis.common.security.utils;
 
 import com.zondy.mapgis.common.core.constant.SecurityConstants;
+import com.zondy.mapgis.common.core.constant.UserConstants;
 import com.zondy.mapgis.common.core.context.SecurityContextHolder;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.system.api.domain.SysRole;
@@ -52,6 +53,15 @@ public class SecurityUtils extends BaseSecurityUtils {
      */
     public static String getTenantKey() {
         return SecurityContextHolder.getTenantKey();
+    }
+
+    /**
+     * 是否为系统租户
+     *
+     * @return 系统租户
+     */
+    public static boolean isSystemTenant() {
+        return getTenantId() != null && getTenantId() == UserConstants.DEFAULT_TENANT_ID;
     }
 
     /**

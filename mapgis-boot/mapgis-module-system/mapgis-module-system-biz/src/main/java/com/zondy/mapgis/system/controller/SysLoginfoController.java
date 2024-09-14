@@ -16,11 +16,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.servlet.http.HttpServletResponse;
+import javax.validation.constraints.Max;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -72,13 +74,14 @@ public class SysLoginfoController extends BaseController {
     /**
      * 查询系统日志记录列表
      */
+    @Validated
     @Operation(summary = "查询系统日志记录列表")
     @PreAuthorize("@ss.hasPermi('system:systemlog:list')")
     @RequiresPermissions("system:systemlog:list")
     @GetMapping("/list")
     public AjaxResult getLogs(@RequestParam(name = "logId") String logId,
                               @RequestParam(name = "position", required = false) String position,
-                              @RequestParam(name = "count", required = false, defaultValue = "1000") int count,
+                              @RequestParam(name = "count", required = false, defaultValue = "100") @Max(1000) int count,
                               @RequestParam(name = "level", required = false, defaultValue = "ALL") String level,
                               @RequestParam(name = "beginTime", required = false) String beginTime,
                               @RequestParam(name = "endTime", required = false) String endTime,

@@ -104,7 +104,7 @@ public class FilterConfig {
         CorsConfiguration config = new CorsConfiguration(corsProperties);
         // 设置访问源请求方法,默认只有GET/POST/HEAD
         if (config.getAllowedMethods() == null) {
-            config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "HEAD"));
+            config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "HEAD", "PATCH"));
         }
         config.applyPermitDefaultValues();
         // 添加映射路径，拦截一切请求

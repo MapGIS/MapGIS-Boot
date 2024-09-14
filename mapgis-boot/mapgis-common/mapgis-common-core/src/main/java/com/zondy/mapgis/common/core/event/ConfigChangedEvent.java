@@ -11,6 +11,9 @@ import java.util.EventObject;
  * @author Chelsea
  */
 public class ConfigChangedEvent extends EventObject {
+    /**
+     * 支持Map<String,String>类型的properties配置项，当value为null时为删除配置项
+     */
     @Getter
     private Object config;
 
