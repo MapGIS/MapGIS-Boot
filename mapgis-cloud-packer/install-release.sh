@@ -22,12 +22,12 @@ ADD_DATE=$6
 
 CURRENT_DIR=$(cd `dirname $0`; pwd)
 PLATFORM_NAME=${IMAGE_OS_NAME}-${IMAGE_ARCH}
-MAPGIS_PRODUCT_NAME=mapgis-xxx-cloud
+MAPGIS_PRODUCT_NAME=mapgis-cloud-xxx
 VERSION=10.6.8.10
 
 # 本地包安装后的位置
-INSTALL_DIR=${CURRENT_DIR}/../install
-REMOTE_DIR=/home/mapgis/xxx-cloud
+INSTALL_DIR=${CURRENT_DIR}/../install-cloud
+REMOTE_DIR=/home/mapgis/cloud-xxx
 INSTALL_RELEASE_DIR=${CURRENT_DIR}/../install-cloud-release
 
 # Docker打包脚本
@@ -78,8 +78,8 @@ eeooff
 # scp上传本地包
 scp -r ${INSTALL_DIR}/$INSTALL_TAR_GZ ${REMOTE_USERNAME}@${REMOTE_HOST}:${REMOTE_DIR}/release
 
-# 上传打包脚本docker、docker-package、k8s-app、k8s-package
-scp -r ./docker ./docker-package ./k8s-package ./k8s-app ${REMOTE_USERNAME}@${REMOTE_HOST}:${REMOTE_DIR}
+# 上传打包脚本docker、docker-package、k8s-package
+scp -r ./docker ./docker-package ./k8s-package ${REMOTE_USERNAME}@${REMOTE_HOST}:${REMOTE_DIR}
 
 # 远程解压和执行Docker打包命令
 ssh -tt $REMOTE_USERNAME@$REMOTE_HOST << eeooff
@@ -113,13 +113,6 @@ cd ${REMOTE_DIR}/k8s-release
 mv $PLATFORM_NAME $KUBERNETES_PACKAGE_NAME
 tar -zcvf $KUBERNETES_PACKAGE_NAME.tar.gz $KUBERNETES_PACKAGE_NAME
 
-# 打包k8s-app-release
-mkdir -p ${REMOTE_DIR}/k8s-app-release/$PLATFORM_NAME
-cp -rf ${REMOTE_DIR}/k8s-app/* ${REMOTE_DIR}/k8s-app-release/$PLATFORM_NAME
-cd ${REMOTE_DIR}/k8s-app-release
-mv $PLATFORM_NAME $KUBERNETES_APP_PACKAGE_NAME
-tar -zcvf $KUBERNETES_APP_PACKAGE_NAME.tar.gz $KUBERNETES_APP_PACKAGE_NAME
-
 exit
 eeooff
 
@@ -136,6 +129,5 @@ rm -f *$PLATFORM_NAME.tar.gz
 scp ${REMOTE_USERNAME}@${REMOTE_HOST}:${REMOTE_DIR}/docker-images-release/$DOCKER_IMAGES_PACKAGE_NAME.tar.gz ${INSTALL_RELEASE_DIR}
 scp ${REMOTE_USERNAME}@${REMOTE_HOST}:${REMOTE_DIR}/docker-release/$DOCKER_PACKAGE_NAME.tar.gz ${INSTALL_RELEASE_DIR}
 scp ${REMOTE_USERNAME}@${REMOTE_HOST}:${REMOTE_DIR}/k8s-release/$KUBERNETES_PACKAGE_NAME.tar.gz ${INSTALL_RELEASE_DIR}
-scp ${REMOTE_USERNAME}@${REMOTE_HOST}:${REMOTE_DIR}/k8s-app-release/$KUBERNETES_APP_PACKAGE_NAME.tar.gz ${INSTALL_RELEASE_DIR}
 
 echo "完成打包平台${PLATFORM_NAME}"

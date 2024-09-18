@@ -24,6 +24,9 @@ mkdir $TARGET_SERVER_PATH
 # 拷贝bin目录
 cp -dr $SRC_SERVER_PATH/bin $TARGET_SERVER_PATH
 
+# 拷贝config目录
+cp -dr $SRC_SERVER_PATH/config $TARGET_SERVER_PATH
+
 # 拷贝lib目录
 mkdir $TARGET_SERVER_PATH/lib
 

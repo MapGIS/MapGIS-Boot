@@ -288,15 +288,17 @@ spec:
             secretKeyRef:
               name: {{ include "mapgis.fullname" . }}-secret
               key: mapgis.redis.password
-        - name: MYSQL_HOST
+        - name: DATABASE_TYPE
+          value: mysql
+        - name: DATABASE_HOST
           value: {{ include "mapgis.fullname" . }}-mysql
-        - name: MYSQL_PORT
+        - name: DATABASE_PORT
           value: '3306'
-        - name: MYSQL_DB
+        - name: DATABASE_NAME
           value: {{ include "mapgis.dbName" . }}
-        - name: MYSQL_USER
+        - name: DATABASE_USER
           value: root
-        - name: MYSQL_PWD
+        - name: DATABASE_PWD
           valueFrom:
             secretKeyRef:
               name: {{ include "mapgis.fullname" . }}-secret
@@ -380,15 +382,17 @@ spec:
             secretKeyRef:
               name: {{ include "mapgis.fullname" . }}-secret
               key: mapgis.redis.password
-        - name: MYSQL_HOST
+        - name: DATABASE_TYPE
+          value: mysql
+        - name: DATABASE_HOST
           value: {{ include "mapgis.fullname" . }}-mysql
-        - name: MYSQL_PORT
+        - name: DATABASE_PORT
           value: '3306'
-        - name: MYSQL_DB
+        - name: DATABASE_NAME
           value: {{ include "mapgis.dbName" . }}
-        - name: MYSQL_USER
+        - name: DATABASE_USER
           value: root
-        - name: MYSQL_PWD
+        - name: DATABASE_PWD
           valueFrom:
             secretKeyRef:
               name: {{ include "mapgis.fullname" . }}-secret
@@ -472,15 +476,17 @@ spec:
             secretKeyRef:
               name: {{ include "mapgis.fullname" . }}-secret
               key: mapgis.redis.password
-        - name: MYSQL_HOST
+        - name: DATABASE_TYPE
+          value: mysql
+        - name: DATABASE_HOST
           value: {{ include "mapgis.fullname" . }}-mysql
-        - name: MYSQL_PORT
+        - name: DATABASE_PORT
           value: '3306'
-        - name: MYSQL_DB
+        - name: DATABASE_NAME
           value: {{ include "mapgis.dbName" . }}
-        - name: MYSQL_USER
+        - name: DATABASE_USER
           value: root
-        - name: MYSQL_PWD
+        - name: DATABASE_PWD
           valueFrom:
             secretKeyRef:
               name: {{ include "mapgis.fullname" . }}-secret
@@ -564,15 +570,17 @@ spec:
             secretKeyRef:
               name: {{ include "mapgis.fullname" . }}-secret
               key: mapgis.redis.password
-        - name: MYSQL_HOST
+        - name: DATABASE_TYPE
+          value: mysql
+        - name: DATABASE_HOST
           value: {{ include "mapgis.fullname" . }}-mysql
-        - name: MYSQL_PORT
+        - name: DATABASE_PORT
           value: '3306'
-        - name: MYSQL_DB
+        - name: DATABASE_NAME
           value: {{ include "mapgis.dbName" . }}
-        - name: MYSQL_USER
+        - name: DATABASE_USER
           value: root
-        - name: MYSQL_PWD
+        - name: DATABASE_PWD
           valueFrom:
             secretKeyRef:
               name: {{ include "mapgis.fullname" . }}-secret

@@ -10,5 +10,6 @@
 ## front
 **/*.lock
 install
+install-cloud
 install-local-release
 install-cloud-release

@@ -39,7 +39,7 @@ chmod +x ./copy.sh ./copy-server.sh ./deploy.sh
 echo "开始发布平台${PLATFORM_NAME} Docker镜像"
 
 # 发布镜像
-./deploy.sh publish $IMAGE_OS_NAME $IMAGE_TAG
+./deploy.sh publish --tag=$IMAGE_TAG
 
 # 打包镜像
 chmod +x $CURRENT_DIR/build-image.sh && $CURRENT_DIR/build-image.sh $IMAGE_OS_NAME $IMAGE_ARCH $IMAGE_TAG

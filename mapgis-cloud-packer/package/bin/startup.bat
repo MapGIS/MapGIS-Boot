@@ -12,5 +12,5 @@ set LIBS=^
   mapgis-module-system-server
 
 for /d %%l in (%LIBS%) do (
-  start "" "startup-server.bat" %%l
+  start cmd /c "title %%l&& startup-server.bat %%l"
 )

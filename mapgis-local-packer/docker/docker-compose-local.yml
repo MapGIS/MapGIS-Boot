@@ -3,7 +3,7 @@ services:
   mapgis-xxx:
     build:
       context: ./${IMAGE_OS_NAME}-${IMAGE_ARCH}/mapgis/server
-    image: mapgis/xxx-${IMAGE_OS_NAME}
+    image: mapgis/xxx
     restart: always
     ports:
       - "8080:8080"

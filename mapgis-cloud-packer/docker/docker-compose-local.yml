@@ -27,7 +27,7 @@ services:
     build:
       context: ./${IMAGE_OS_NAME}-${IMAGE_ARCH}/mysql
     container_name: mapgis-xxx-mysql
-    image: mapgis/xxx-mysql-${IMAGE_OS_NAME}
+    image: mapgis/xxx-mysql
     restart: always
     ports:
       - "3306"
@@ -61,7 +61,7 @@ services:
     build:
       context: ./${IMAGE_OS_NAME}-${IMAGE_ARCH}/mapgis/gateway
     container_name: mapgis-xxx-gateway
-    image: mapgis/xxx-gateway-${IMAGE_OS_NAME}
+    image: mapgis/xxx-gateway
     restart: always
     ports:
       - "8080:8080"
@@ -79,7 +79,7 @@ services:
   mapgis-xxx-monitor:
     build:
       context: ./${IMAGE_OS_NAME}-${IMAGE_ARCH}/mapgis/monitor
-    image: mapgis/xxx-monitor-${IMAGE_OS_NAME}
+    image: mapgis/xxx-monitor
     restart: always
     ports:
       - "9200:9200"
@@ -95,7 +95,7 @@ services:
   mapgis-xxx-auth:
     build:
       context: ./${IMAGE_OS_NAME}-${IMAGE_ARCH}/mapgis/auth
-    image: mapgis/xxx-auth-${IMAGE_OS_NAME}
+    image: mapgis/xxx-auth
     restart: always
     ports:
       - "10000"
@@ -113,7 +113,7 @@ services:
   mapgis-xxx-system:
     build:
       context: ./${IMAGE_OS_NAME}-${IMAGE_ARCH}/mapgis/system
-    image: mapgis/xxx-system-${IMAGE_OS_NAME}
+    image: mapgis/xxx-system
     restart: always
     ports:
       - "11000"
@@ -133,7 +133,7 @@ services:
   mapgis-xxx-file:
     build:
       context: ./${IMAGE_OS_NAME}-${IMAGE_ARCH}/mapgis/file
-    image: mapgis/xxx-file-${IMAGE_OS_NAME}
+    image: mapgis/xxx-file
     restart: always
     ports:
       - "12000"
@@ -154,7 +154,7 @@ services:
   mapgis-xxx-job:
     build:
       context: ./${IMAGE_OS_NAME}-${IMAGE_ARCH}/mapgis/job
-    image: mapgis/xxx-job-${IMAGE_OS_NAME}
+    image: mapgis/xxx-job
     restart: always
     ports:
       - "13000"
@@ -174,7 +174,7 @@ services:
   mapgis-xxx-gen:
     build:
       context: ./${IMAGE_OS_NAME}-${IMAGE_ARCH}/mapgis/gen
-    image: mapgis/xxx-gen-${IMAGE_OS_NAME}
+    image: mapgis/xxx-gen
     restart: always
     ports:
       - "14000"

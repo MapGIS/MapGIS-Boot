@@ -1,5 +1,5 @@
 1. 环境要求
-    a. Kubernetes 1.9及以上
+    a. Kubernetes 1.20及以上
     b. 所需硬件资源
         CPU：4核
         内存：16GB+
@@ -7,9 +7,9 @@
     c. NFS Server
     d. 私有镜像仓库（如果可以访问阿里云镜像仓库，则不需要搭建）
 
-2. 将k8s版的包放到linux服务器的某一目录，如：/opt
-
 2. 安装
+    将k8s版的包放到linux服务器的某一目录，如：/opt
+
     进入应用根目录
     执行以下命令，进行安装
     sudo chmod +x install.sh && sudo ./install.sh

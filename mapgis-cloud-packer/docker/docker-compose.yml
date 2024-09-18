@@ -25,7 +25,7 @@ services:
       - mapgis-xxx-mysql
   mapgis-xxx-mysql:
     container_name: ${MYSQL_HOST}
-    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-mysql-${IMAGE_OS_NAME}:${MAPGIS_IMAGE_TAG}
+    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-mysql:${MAPGIS_IMAGE_TAG}
     restart: always
     ports:
       - "3306"
@@ -41,7 +41,8 @@ services:
           '--default-time-zone=+8:00',
           '--lower-case-table-names=1',
           '--max_connect_errors=1000',
-          '--max_connections=1000'
+          '--max_connections=1000',
+          '--skip-name-resolve'
         ]
     environment:
       MYSQL_DATABASE: ${MYSQL_DB}
@@ -57,7 +58,7 @@ services:
     command: redis-server --requirepass ${REDIS_PWD}
   mapgis-xxx-gateway:
     container_name: ${GATEWAY_HOST}
-    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-gateway-${IMAGE_OS_NAME}:${MAPGIS_IMAGE_TAG}
+    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-gateway:${MAPGIS_IMAGE_TAG}
     restart: always
     ports:
       - "${GATEWAY_PUBLIC_PORT}:8080"
@@ -76,7 +77,7 @@ services:
       - mapgis-xxx-redis
       - mapgis-xxx-nacos
   mapgis-xxx-monitor:
-    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-monitor-${IMAGE_OS_NAME}:${MAPGIS_IMAGE_TAG}
+    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-monitor:${MAPGIS_IMAGE_TAG}
     restart: always
     ports:
       - "${MONITOR_PUBLIC_PORT}:9200"
@@ -90,7 +91,7 @@ services:
     links:
       - mapgis-xxx-nacos
   mapgis-xxx-auth:
-    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-auth-${IMAGE_OS_NAME}:${MAPGIS_IMAGE_TAG}
+    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-auth:${MAPGIS_IMAGE_TAG}
     restart: always
     ports:
       - "10000"
@@ -111,7 +112,7 @@ services:
       - mapgis-xxx-redis
       - mapgis-xxx-nacos
   mapgis-xxx-system:
-    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-system-${IMAGE_OS_NAME}:${MAPGIS_IMAGE_TAG}
+    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-system:${MAPGIS_IMAGE_TAG}
     restart: always
     ports:
       - "11000"
@@ -125,11 +126,12 @@ services:
       REDIS_HOST: ${REDIS_HOST}
       REDIS_PORT: ${REDIS_PORT}
       REDIS_PWD: ${REDIS_PWD}
-      MYSQL_HOST: ${MYSQL_HOST}
-      MYSQL_PORT: ${MYSQL_PORT}
-      MYSQL_DB: ${MYSQL_DB}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PWD: ${MYSQL_PWD}
+      DATABASE_TYPE: mysql
+      DATABASE_HOST: ${MYSQL_HOST}
+      DATABASE_PORT: ${MYSQL_PORT}
+      DATABASE_NAME: ${MYSQL_DB}
+      DATABASE_USER: ${MYSQL_USER}
+      DATABASE_PWD: ${MYSQL_PWD}
     depends_on:
       - mapgis-xxx-redis
       - mapgis-xxx-mysql
@@ -139,7 +141,7 @@ services:
       - mapgis-xxx-mysql
       - mapgis-xxx-nacos
   mapgis-xxx-file:
-    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-file-${IMAGE_OS_NAME}:${MAPGIS_IMAGE_TAG}
+    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-file:${MAPGIS_IMAGE_TAG}
     restart: always
     ports:
       - "12000"
@@ -154,11 +156,12 @@ services:
       REDIS_HOST: ${REDIS_HOST}
       REDIS_PORT: ${REDIS_PORT}
       REDIS_PWD: ${REDIS_PWD}
-      MYSQL_HOST: ${MYSQL_HOST}
-      MYSQL_PORT: ${MYSQL_PORT}
-      MYSQL_DB: ${MYSQL_DB}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PWD: ${MYSQL_PWD}
+      DATABASE_TYPE: mysql
+      DATABASE_HOST: ${MYSQL_HOST}
+      DATABASE_PORT: ${MYSQL_PORT}
+      DATABASE_NAME: ${MYSQL_DB}
+      DATABASE_USER: ${MYSQL_USER}
+      DATABASE_PWD: ${MYSQL_PWD}
     depends_on:
       - mapgis-xxx-redis
       - mapgis-xxx-mysql
@@ -168,7 +171,7 @@ services:
       - mapgis-xxx-mysql
       - mapgis-xxx-nacos
   mapgis-xxx-job:
-    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-job-${IMAGE_OS_NAME}:${MAPGIS_IMAGE_TAG}
+    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-job:${MAPGIS_IMAGE_TAG}
     restart: always
     ports:
       - "13000"
@@ -182,11 +185,12 @@ services:
       REDIS_HOST: ${REDIS_HOST}
       REDIS_PORT: ${REDIS_PORT}
       REDIS_PWD: ${REDIS_PWD}
-      MYSQL_HOST: ${MYSQL_HOST}
-      MYSQL_PORT: ${MYSQL_PORT}
-      MYSQL_DB: ${MYSQL_DB}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PWD: ${MYSQL_PWD}
+      DATABASE_TYPE: mysql
+      DATABASE_HOST: ${MYSQL_HOST}
+      DATABASE_PORT: ${MYSQL_PORT}
+      DATABASE_NAME: ${MYSQL_DB}
+      DATABASE_USER: ${MYSQL_USER}
+      DATABASE_PWD: ${MYSQL_PWD}
     depends_on:
       - mapgis-xxx-redis
       - mapgis-xxx-mysql
@@ -196,7 +200,7 @@ services:
       - mapgis-xxx-mysql
       - mapgis-xxx-nacos
   mapgis-xxx-gen:
-    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-gen-${IMAGE_OS_NAME}:${MAPGIS_IMAGE_TAG}
+    image: ${DOCKER_REGISTRY_URL}mapgis/xxx-gen:${MAPGIS_IMAGE_TAG}
     restart: always
     ports:
       - "14000"
@@ -210,11 +214,12 @@ services:
       REDIS_HOST: ${REDIS_HOST}
       REDIS_PORT: ${REDIS_PORT}
       REDIS_PWD: ${REDIS_PWD}
-      MYSQL_HOST: ${MYSQL_HOST}
-      MYSQL_PORT: ${MYSQL_PORT}
-      MYSQL_DB: ${MYSQL_DB}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PWD: ${MYSQL_PWD}
+      DATABASE_TYPE: mysql
+      DATABASE_HOST: ${MYSQL_HOST}
+      DATABASE_PORT: ${MYSQL_PORT}
+      DATABASE_NAME: ${MYSQL_DB}
+      DATABASE_USER: ${MYSQL_USER}
+      DATABASE_PWD: ${MYSQL_PWD}
     depends_on:
       - mapgis-xxx-redis
       - mapgis-xxx-mysql

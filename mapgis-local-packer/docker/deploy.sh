@@ -1,6 +1,6 @@
 #!/bin/bash
 cd `dirname $0`
-
+CURRENT_FILE_NAME=${0##*/}
 # 产品名称
 MAPGIS_PRODUCT_NAME=xxx
 
@@ -10,82 +10,112 @@ MAPGIS_PRODUCT_FULL_NAME=mapgis-xxx
 # 镜像标签
 MAPGIS_IMAGE_TAG=10.6.8.10
 
-# 镜像操作系统
-IMAGE_OS_NAME=$2
-
-# 传入的镜像标签
-IMAGE_TAG=$3
-
-# 如果传入的镜像标签参数有值，则用传入的镜像标签
-if [ "$IMAGE_TAG" ];then
-  MAPGIS_IMAGE_TAG=$IMAGE_TAG
-fi
-
-# 使用说明，用来提示输入参数
-usage() {
-	echo "Usage: sh 执行脚本.sh [build|base|modules|stop|rm|down|publish]"
-	exit 1
-}
-
 # 构建镜像
 build() {
-	docker-compose -f docker-compose-local.yml build --no-cache
+    docker-compose -f docker-compose-local.yml build --no-cache
 }
 
 # 启动基础环境（必须）
-base(){
-	echo "unimplement"
+base() {
+    echo "unimplement"
 }
 
 # 启动程序模块（必须）
-modules(){
-	docker-compose -f docker-compose-local.yml up -d
+modules() {
+    docker-compose -f docker-compose-local.yml up -d
 }
 
 # 关闭所有环境/模块
-stop(){
-	docker-compose -f docker-compose-local.yml stop
+stop() {
+    docker-compose -f docker-compose-local.yml stop
 }
 
 # 删除所有环境/模块
-rm(){
-	docker-compose -f docker-compose-local.yml rm
+rm() {
+    docker-compose -f docker-compose-local.yml rm
 }
 
 # 停用移除所有容器以及网络
 down() {
-	docker-compose -f docker-compose-local.yml down
+    docker-compose -f docker-compose-local.yml down
 }
 
 # 发布镜像到本地
 publish() {
-	docker tag mapgis/${MAPGIS_PRODUCT_NAME}-${IMAGE_OS_NAME} mapgis/${MAPGIS_PRODUCT_NAME}-${IMAGE_OS_NAME}:${MAPGIS_IMAGE_TAG}
+    docker tag mapgis/${MAPGIS_PRODUCT_NAME} mapgis/${MAPGIS_PRODUCT_NAME}:${MAPGIS_IMAGE_TAG}
 }
 
+usage() {
+    cat <<USAGE >&2
+Usage:
+    $CURRENT_FILE_NAME command [options]
+    command                     主命令,支持build、base、modules、stop、rm、down、publish
+    --tag=<tag-name>            镜像标签,支持publish命令时使用
+    -h|--help                   帮助
+USAGE
+    exit 1
+}
+
+# 获取命令参数
+COMMAND=$1
+shift
+if [ -z "$COMMAND" ]; then
+    usage
+fi
+# 原始的输入参数
+RAW_ARGS=$@
+# getopt解析参数
+# -o或--options选项后面是可接受的短选项，如ab:c::，表示可接受的短选项为-a -b -c，其中-a选项不接参数，-b选项后必须接参数，-c选项的参数为可选的
+# -l或--long选项后面是可接受的长选项，用逗号分开，冒号的意义同短选项。
+# -n选项后接选项解析错误时提示的脚本名字
+# 如果短选项带argument且参数可选时，argument必须紧贴选项，例如-carg而不能是-c arg
+# 如果长选项带argument且参数可选时，argument和选项之间用“=”，例如–clong=arg而不能是–clong arg
+ARGS=$(getopt -o h --long help,tag::,registry:: -q -n "$0" -- "$@")
+#将规范化后的命令行参数分配至位置参数（$1,$2,...)
+eval set -- "${ARGS}"
+echo formatted parameters=[$@]
+while true; do
+    case "$1" in
+    --tag)
+        if [ "${2}" ]; then
+            MAPGIS_IMAGE_TAG=${2}
+        fi
+        shift 2
+        ;;
+    -h | --help)
+        usage
+        ;;
+    --)
+        shift
+        break
+        ;;
+    esac
+done
+
 # 根据输入参数，选择执行对应方法，不输入则执行使用说明
-case "$1" in
+case "$COMMAND" in
 "build")
-	build
-;;
+    build
+    ;;
 "base")
-	base
-;;
+    base
+    ;;
 "modules")
-	modules
-;;
+    modules
+    ;;
 "stop")
-	stop
-;;
+    stop
+    ;;
 "rm")
-	rm
-;;
+    rm
+    ;;
 "down")
-	down
-;;
+    down
+    ;;
 "publish")
-	publish
-;;
+    publish
+    ;;
 *)
-	usage
-;;
+    usage
+    ;;
 esac
