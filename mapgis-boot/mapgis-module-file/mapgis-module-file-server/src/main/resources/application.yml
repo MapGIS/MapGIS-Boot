@@ -15,7 +15,7 @@ spring:
       fail_on_empty_beans: false
     deserialization:
       # 允许对象忽略json中不存在的属性
-      fail_on_unknown_properties: false
+      fail_on_unknown_properties: true
   # 文件上传
   servlet:
     multipart:

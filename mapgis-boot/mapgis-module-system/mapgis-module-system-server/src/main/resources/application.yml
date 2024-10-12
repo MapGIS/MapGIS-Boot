@@ -17,7 +17,7 @@ spring:
       fail_on_empty_beans: false
     deserialization:
       # 允许对象忽略json中不存在的属性
-      fail_on_unknown_properties: false
+      fail_on_unknown_properties: true
   redis:
     host: ${REDIS_HOST:${mapgis.product.full-name}-redis}
     port: ${REDIS_PORT:6379}
