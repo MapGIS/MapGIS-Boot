@@ -1,1 +1,1 @@
-mapgis/xxx:10.6.8.10
+mapgis/xxx:10.7.0.10

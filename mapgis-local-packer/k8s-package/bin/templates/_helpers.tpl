@@ -68,7 +68,7 @@ Image
 {{- end -}}
 
 {{- define "mapgis.imageTag" -}}
-  {{ .Values.imageTag | default "10.6.8.10" }}
+  {{ .Values.imageTag | default "10.7.0.10" }}
 {{- end -}}
 
 {{- define "mapgis.imagePullPolicy" -}}
