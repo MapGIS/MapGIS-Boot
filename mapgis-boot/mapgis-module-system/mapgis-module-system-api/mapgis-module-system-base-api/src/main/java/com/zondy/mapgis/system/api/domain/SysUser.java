@@ -211,11 +211,9 @@ public class SysUser extends TenantEntity {
             List<Long> roleIdList = roles.stream().map(SysRole::getRoleId).collect(Collectors.toList());
             userGroups.forEach(userGroup ->
                     userGroup.getRoles().forEach(role -> {
-                        if (roleIdList.stream().noneMatch(id ->
-                                id.equals(role.getRoleId())
-                        )) {
+                        if (!roleIdList.contains(role.getRoleId())) {
                             roleList.add(role);
-                            roleIdList.add(roleId);
+                            roleIdList.add(role.getRoleId());
                         }
                     })
             );
