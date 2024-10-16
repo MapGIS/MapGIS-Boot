@@ -19,6 +19,7 @@ import com.zondy.mapgis.system.mapper.SysDiskMapper;
 import com.zondy.mapgis.system.mapper.SysMemoryMapper;
 import com.zondy.mapgis.system.mapper.SysNetworkMapper;
 import com.zondy.mapgis.system.service.ISysServerMonitorService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -41,6 +42,7 @@ import java.util.stream.Collectors;
  * @author mapgis
  * @date 2023-01-03
  */
+@Slf4j
 @Service
 @DS("hardware_monitor")
 public class SysServerMonitorServiceImpl implements ISysServerMonitorService {
@@ -94,7 +96,7 @@ public class SysServerMonitorServiceImpl implements ISysServerMonitorService {
             resultMap.put("files", getFilesInfo(os));
             resultMap.put("time", DateUtil.format(new Date(), "HH:mm:ss"));
         } catch (Exception e) {
-            e.printStackTrace();
+            log.info("获取服务器监控信息失败", e);
         }
         return resultMap;
     }
@@ -105,7 +107,6 @@ public class SysServerMonitorServiceImpl implements ISysServerMonitorService {
             DateUtil.parse(beginTime);
             DateUtil.parse(endTime);
         } catch (DateException e) {
-            e.printStackTrace();
             throw new ServiceException("日期类型字符串不合法");
         }
 
@@ -435,11 +436,20 @@ public class SysServerMonitorServiceImpl implements ISysServerMonitorService {
         long softirq = ticks[CentralProcessor.TickType.SOFTIRQ.getIndex()] - prevTicks[CentralProcessor.TickType.SOFTIRQ.getIndex()];
         long steal = ticks[CentralProcessor.TickType.STEAL.getIndex()] - prevTicks[CentralProcessor.TickType.STEAL.getIndex()];
         long totalCpu = user + nice + sys + idle + iowait + irq + softirq + steal;
-        cpuInfo.put("sys", NumberUtil.div(NumberUtil.mul(sys, 100), totalCpu, 2));
-        cpuInfo.put("user", NumberUtil.div(NumberUtil.mul(user, 100), totalCpu, 2));
-        cpuInfo.put("total", NumberUtil.div(NumberUtil.mul(NumberUtil.add(sys, user), 100), totalCpu, 2));
-        cpuInfo.put("wait", NumberUtil.div(NumberUtil.mul(iowait, 100), totalCpu, 2));
-        cpuInfo.put("free", NumberUtil.div(NumberUtil.mul(idle, 100), totalCpu, 2));
+        //某些机器上cpu可能不支持返回0
+        if (totalCpu > 0) {
+            cpuInfo.put("sys", NumberUtil.div(NumberUtil.mul(sys, 100), totalCpu, 2));
+            cpuInfo.put("user", NumberUtil.div(NumberUtil.mul(user, 100), totalCpu, 2));
+            cpuInfo.put("total", NumberUtil.div(NumberUtil.mul(NumberUtil.add(sys, user), 100), totalCpu, 2));
+            cpuInfo.put("wait", NumberUtil.div(NumberUtil.mul(iowait, 100), totalCpu, 2));
+            cpuInfo.put("free", NumberUtil.div(NumberUtil.mul(idle, 100), totalCpu, 2));
+        } else {
+            cpuInfo.put("sys", 0.00);
+            cpuInfo.put("user", 0.00);
+            cpuInfo.put("total", 0.00);
+            cpuInfo.put("wait", 0.00);
+            cpuInfo.put("free", 100.00);
+        }
 
         prevTicks = ticks;
         return cpuInfo;

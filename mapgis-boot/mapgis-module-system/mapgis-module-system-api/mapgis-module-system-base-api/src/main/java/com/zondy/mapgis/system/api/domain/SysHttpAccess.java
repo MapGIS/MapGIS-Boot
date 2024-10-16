@@ -1,6 +1,7 @@
 package com.zondy.mapgis.system.api.domain;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.zondy.mapgis.common.core.annotation.Excel;
 import com.zondy.mapgis.common.core.utils.JsonUtils;
 import com.zondy.mapgis.common.core.web.domain.BaseEntity;
@@ -115,10 +116,12 @@ public class SysHttpAccess extends BaseEntity {
     @Excel(name = "开始时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     private Date accessTime;
 
+    @JsonIgnore
     public MultiPair[] getRequestHeaderPairs() {
         return JsonUtils.parseObject(requestHeaders, MultiPair[].class);
     }
 
+    @JsonIgnore
     public MultiPair[] getResponseHeadersPairs() {
         return JsonUtils.parseObject(responseHeaders, MultiPair[].class);
     }
