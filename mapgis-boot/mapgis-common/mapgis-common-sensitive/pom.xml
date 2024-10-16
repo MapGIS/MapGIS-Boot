@@ -16,26 +16,11 @@
         <maven.compiler.target>8</maven.compiler.target>
     </properties>
 
-    <profiles>
-        <profile>
-            <id>local</id>
-            <dependencies>
-                <!-- 安全模块 -->
-                <dependency>
-                    <groupId>com.zondy.mapgis</groupId>
-                    <artifactId>mapgis-common-local-security</artifactId>
-                </dependency>
-            </dependencies>
-        </profile>
-        <profile>
-            <id>cloud</id>
-            <dependencies>
-                <!-- 安全模块 -->
-                <dependency>
-                    <groupId>com.zondy.mapgis</groupId>
-                    <artifactId>mapgis-common-cloud-security</artifactId>
-                </dependency>
-            </dependencies>
-        </profile>
-    </profiles>
+    <dependencies>
+        <!-- 核心模块 -->
+        <dependency>
+            <groupId>com.zondy.mapgis</groupId>
+            <artifactId>mapgis-common-core</artifactId>
+        </dependency>
+    </dependencies>
 </project>

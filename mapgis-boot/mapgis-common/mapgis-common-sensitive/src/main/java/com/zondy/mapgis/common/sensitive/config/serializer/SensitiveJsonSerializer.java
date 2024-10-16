@@ -6,10 +6,8 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.ser.ContextualSerializer;
-import com.zondy.mapgis.common.security.utils.SecurityUtils;
 import com.zondy.mapgis.common.sensitive.annotation.Sensitive;
 import com.zondy.mapgis.common.sensitive.enums.DesensitizedType;
-import com.zondy.mapgis.system.api.model.LoginUser;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -47,12 +45,6 @@ public class SensitiveJsonSerializer extends JsonSerializer<String> implements C
      * 是否需要脱敏处理
      */
     private boolean desensitization() {
-        try {
-            LoginUser securityUser = SecurityUtils.getLoginUser();
-            // 管理员不脱敏
-            return !securityUser.getUser().isAdmin();
-        } catch (Exception e) {
-            return true;
-        }
+        return true;
     }
 }
