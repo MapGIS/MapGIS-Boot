@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.extension.plugins.inner.OptimisticLockerInnerInt
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zondy.mapgis.common.core.mybatis.JsonbTypeHandler;
+import com.zondy.mapgis.common.core.mybatis.SmartDateTypeHandler;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.mybatis.aspect.TenantLineAspect;
 import com.zondy.mapgis.common.mybatis.config.properties.TenantProperties;
@@ -89,7 +90,9 @@ public class MybatisPlusAutoConfig {
             if (StringUtils.isEmpty(dbType)) {
                 dbType = applicationContext.getEnvironment().getProperty("xxx.datasource.type", "sqlite");
             }
-            JsonbTypeHandler.setDbType(DbType.getDbType(dbType));
+            DbType dbTypeEnum = DbType.getDbType(dbType);
+            SmartDateTypeHandler.setDbType(dbTypeEnum);
+            JsonbTypeHandler.setDbType(dbTypeEnum);
             ObjectMapper objectMapper = applicationContext.getBeanProvider(ObjectMapper.class).getIfAvailable();
             if (objectMapper != null) {
                 JsonbTypeHandler.setObjectMapper(objectMapper);
