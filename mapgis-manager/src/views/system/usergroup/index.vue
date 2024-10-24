@@ -86,7 +86,6 @@
           {{ getUsers(record.users) }}
         </span>
         <span slot="operation" slot-scope="text, record">
-          <a-divider type="vertical" v-hasPermi="['system:usergroup:edit']" />
           <a @click="$refs.createForm.handleUpdate(record, undefined)" v-hasPermi="['system:usergroup:edit']">
             <a-icon type="edit" />{{ $t('modify') }}
           </a>
