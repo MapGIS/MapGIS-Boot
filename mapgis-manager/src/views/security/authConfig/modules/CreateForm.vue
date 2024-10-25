@@ -33,7 +33,7 @@
       <div style="display: flex; flex-flow: row-reverse">
         <div v-if="isDefaultAuthType(form.type)">
           {{ $t('security.oauth.website.access.refer.to') }}
-          <a :href="form.help" target="_blank">
+          <a :href="form.help" target="_blank" rel="noopener noreferrer">
             {{ $t('security.oauth.website.access.instructions') }}
           </a>
         </div>

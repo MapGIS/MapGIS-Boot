@@ -82,7 +82,9 @@
           <a-divider v-if="canPreview(record)" type="vertical" />
           <a @click="$refs.detailForm.handleLook(record)"><a-icon type="eye" />{{ $t('details') }}</a>
           <a-divider type="vertical" />
-          <a :href="downloadUrl(record)" target="_blank"><a-icon type="download" />{{ $t('download') }}</a>
+          <a :href="downloadUrl(record)" target="_blank" rel="noopener noreferrer">
+            <a-icon type="download" />{{ $t('download') }}
+          </a>
           <a-divider type="vertical" v-hasPermi="['file:storage:remove']" />
           <a @click="handleDelete(record)" v-hasPermi="['file:storage:remove']">
             <a-icon type="delete" />{{ $t('delete') }}

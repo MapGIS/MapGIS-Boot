@@ -1,7 +1,7 @@
 export default {
-  'security.config.init.password': 'Initial Password',
-  'security.config.password.security.config': 'Password Security Config',
-  'security.config.init.password.config': 'Initial Password Config',
+  'security.config.init.sk': 'Initial Password',
+  'security.config.sk.security.config': 'Password Security Config',
+  'security.config.init.sk.config': 'Initial Password Config',
   'security.config.user.register.config': 'User Register Config',
   'security.config.user.login.config': 'User Login Config',
   'security.config.whether.to.enable.against.brute.cracking': 'Whether To Enable Against Brute Cracking',

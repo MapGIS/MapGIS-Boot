@@ -1,6 +1,6 @@
 export default {
   'account.center.user.info': 'User Information',
-  'account.center.password.setting': 'Password Setting',
+  'account.center.sk.setting': 'Password Setting',
   'account.center.bind': 'Account Bind',
   'account.center.modify.avatar': 'Modify Avatar',
   'account.center.select.picture': 'Select Picture',

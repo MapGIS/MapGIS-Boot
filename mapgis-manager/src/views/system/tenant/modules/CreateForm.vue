@@ -30,7 +30,7 @@
         />
       </a-form-model-item>
       <a-form-model-item
-        :label="$t('security.tenant.tenant.admin.password')"
+        :label="$t('security.tenant.tenant.admin.sk')"
         prop="password"
         v-if="form.tenantId === undefined"
       >
@@ -41,7 +41,7 @@
           autocomplete="new-password"
         />
       </a-form-model-item>
-      <a-form-model-item :label="$t('password.confirm')" prop="confirmPassword" v-if="form.tenantId === undefined">
+      <a-form-model-item :label="$t('sk.confirm')" prop="confirmPassword" v-if="form.tenantId === undefined">
         <a-input-password
           v-model="form.confirmPassword"
           :placeholder="$t('please.input')"
@@ -107,13 +107,13 @@ export default {
   data() {
     const validateNewPass = (rule, value, callback) => {
       if (value === '') {
-        callback(new Error(this.$t('please.input.password.new')))
+        callback(new Error(this.$t('please.input.sk.new')))
       } else if (
         !/((^(?=.*[a-z])(?=.*[A-Z])(?=.*\W)[\da-zA-Z\W]{8,16}$)|(^(?=.*\d)(?=.*[A-Z])(?=.*\W)[\da-zA-Z\W]{8,16}$)|(^(?=.*\d)(?=.*[a-z])(?=.*\W)[\da-zA-Z\W]{8,16}$)|(^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])[\da-zA-Z\W]{8,16}$))/.test(
           value
         )
       ) {
-        callback(new Error(this.$t('password.length.limit')))
+        callback(new Error(this.$t('sk.length.limit')))
       } else {
         if (this.form.confirmPassword !== '') {
           this.$refs.form.validateField('confirmPassword')
@@ -123,9 +123,9 @@ export default {
     }
     const validateConfirmPass = (rule, value, callback) => {
       if (value === '') {
-        callback(new Error(this.$t('please.input.password.new.again.confirm')))
+        callback(new Error(this.$t('please.input.sk.new.again.confirm')))
       } else if (value !== this.form.password) {
-        callback(new Error(this.$t('password.inconsistent')))
+        callback(new Error(this.$t('sk.inconsistent')))
       } else {
         callback()
       }

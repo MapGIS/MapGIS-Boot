@@ -21,7 +21,7 @@
           v-model="form.password"
           size="large"
           autocomplete="new-password"
-          :placeholder="$t('password')"
+          :placeholder="$t('sk')"
           :maxLength="16"
         />
       </a-form-model-item>
@@ -30,7 +30,7 @@
           v-model="form.confirmPassword"
           size="large"
           autocomplete="new-password"
-          :placeholder="$t('password.confirm')"
+          :placeholder="$t('sk.confirm')"
           :maxLength="20"
         />
       </a-form-model-item>
@@ -77,13 +77,13 @@ export default {
   data() {
     const validateNewPass = (rule, value, callback) => {
       if (value === '') {
-        callback(new Error(this.$t('please.input.password.new')))
+        callback(new Error(this.$t('please.input.sk.new')))
       } else if (
         !/((^(?=.*[a-z])(?=.*[A-Z])(?=.*\W)[\da-zA-Z\W]{8,16}$)|(^(?=.*\d)(?=.*[A-Z])(?=.*\W)[\da-zA-Z\W]{8,16}$)|(^(?=.*\d)(?=.*[a-z])(?=.*\W)[\da-zA-Z\W]{8,16}$)|(^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])[\da-zA-Z\W]{8,16}$))/.test(
           value
         )
       ) {
-        callback(new Error(this.$t('password.length.limit')))
+        callback(new Error(this.$t('sk.length.limit')))
       } else {
         if (this.form.confirmPassword !== '') {
           this.$refs.form.validateField('confirmPassword')
@@ -93,9 +93,9 @@ export default {
     }
     const validateConfirmPass = (rule, value, callback) => {
       if (value === '') {
-        callback(new Error(this.$t('please.input.password.new.again.confirm')))
+        callback(new Error(this.$t('please.input.sk.new.again.confirm')))
       } else if (value !== this.form.password) {
-        callback(new Error(this.$t('password.inconsistent')))
+        callback(new Error(this.$t('sk.inconsistent')))
       } else {
         callback()
       }
@@ -122,11 +122,11 @@ export default {
           }
         ],
         password: [
-          { required: true, trigger: 'blur', message: this.$t('please.input.password') },
+          { required: true, trigger: 'blur', message: this.$t('please.input.sk') },
           { required: true, validator: validateNewPass, trigger: 'blur' }
         ],
         confirmPassword: [
-          { required: true, trigger: 'blur', message: this.$t('please.password.confirm') },
+          { required: true, trigger: 'blur', message: this.$t('please.sk.confirm') },
           { required: true, validator: validateConfirmPass, trigger: 'blur' }
         ],
         code: [{ required: true, trigger: 'change', message: this.$t('please.input.captcha') }]

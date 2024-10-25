@@ -1,6 +1,6 @@
 export default {
   'account.center.user.info': '个人信息',
-  'account.center.password.setting': '密码设置',
+  'account.center.sk.setting': '密码设置',
   'account.center.bind': '账号绑定',
   'account.center.modify.avatar': '修改头像',
   'account.center.select.picture': '选择图片',

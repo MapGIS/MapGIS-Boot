@@ -1,7 +1,7 @@
 export default {
-  'security.config.init.password': '初始密码',
-  'security.config.password.security.config': '密码安全配置',
-  'security.config.init.password.config': '初始密码配置',
+  'security.config.init.sk': '初始密码',
+  'security.config.sk.security.config': '密码安全配置',
+  'security.config.init.sk.config': '初始密码配置',
   'security.config.user.register.config': '用户注册配置',
   'security.config.user.login.config': '用户登录配置',
   'security.config.whether.to.enable.against.brute.cracking': '是否启用防暴力破解',

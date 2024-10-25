@@ -19,7 +19,7 @@
       @ok="thirdLoginCheckPassword"
       @cancel="thirdLoginNoPassword"
     >
-      <a-input-password :placeholder="$t('please.input.password')" v-model="thirdLoginPassword" />
+      <a-input-password :placeholder="$t('please.input.sk')" v-model="thirdLoginSecretKey" />
     </a-modal>
   </a-list>
 </template>
@@ -38,7 +38,7 @@ export default {
       // 第三方登录相关信息
       thirdLoginInfo: '',
       thirdPasswordShow: false,
-      thirdLoginPassword: '',
+      thirdLoginSecretKey: '',
       authItem: undefined
     }
   },
@@ -127,13 +127,13 @@ export default {
     },
     // 绑定已有账号 需要输入密码
     thirdLoginUserBind(item) {
-      this.thirdLoginPassword = ''
+      this.thirdLoginSecretKey = ''
       this.thirdPasswordShow = true
       this.authItem = item
     },
     // 核实密码
     thirdLoginCheckPassword() {
-      checkPassword({ password: this.thirdLoginPassword })
+      checkPassword({ password: this.thirdLoginSecretKey })
         .then(() => {
           return bindAuth({ uuid: this.thirdLoginInfo.uuid })
         })
@@ -150,7 +150,7 @@ export default {
     // 没有密码 取消操作
     thirdLoginNoPassword() {
       this.thirdPasswordShow = false
-      this.thirdLoginPassword = ''
+      this.thirdLoginSecretKey = ''
     }
   }
 }

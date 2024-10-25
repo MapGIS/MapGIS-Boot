@@ -4,18 +4,18 @@
       <a-form-model-item :label="$t('username')" prop="userName">
         <a-input v-model="form.userName" :disabled="true" />
       </a-form-model-item>
-      <a-form-model-item has-feedback :label="$t('password.new')" prop="newPassword">
+      <a-form-model-item has-feedback :label="$t('sk.new')" prop="newPassword">
         <a-input-password
           v-model="form.newPassword"
-          :placeholder="$t('please.input.password.new')"
+          :placeholder="$t('please.input.sk.new')"
           :maxLength="16"
           autocomplete="new-password"
         />
       </a-form-model-item>
-      <a-form-model-item has-feedback :label="$t('password.confirm')" prop="confirmPassword">
+      <a-form-model-item has-feedback :label="$t('sk.confirm')" prop="confirmPassword">
         <a-input-password
           v-model="form.confirmPassword"
-          :placeholder="$t('please.password.confirm')"
+          :placeholder="$t('please.sk.confirm')"
           :maxLength="16"
           autocomplete="new-password"
         />
@@ -32,13 +32,13 @@ export default {
   data() {
     const validateNewPass = (rule, value, callback) => {
       if (value === '') {
-        callback(new Error(this.$t('please.input.password.new')))
+        callback(new Error(this.$t('please.input.sk.new')))
       } else if (
         !/((^(?=.*[a-z])(?=.*[A-Z])(?=.*\W)[\da-zA-Z\W]{8,16}$)|(^(?=.*\d)(?=.*[A-Z])(?=.*\W)[\da-zA-Z\W]{8,16}$)|(^(?=.*\d)(?=.*[a-z])(?=.*\W)[\da-zA-Z\W]{8,16}$)|(^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])[\da-zA-Z\W]{8,16}$))/.test(
           value
         )
       ) {
-        callback(new Error(this.$t('password.length.limit')))
+        callback(new Error(this.$t('sk.length.limit')))
       } else {
         if (this.form.confirmPassword !== '') {
           this.$refs.form.validateField('confirmPassword')
@@ -48,16 +48,16 @@ export default {
     }
     const validateConfirmPass = (rule, value, callback) => {
       if (value === '') {
-        callback(new Error(this.$t('please.input.password.new.again.confirm')))
+        callback(new Error(this.$t('please.input.sk.new.again.confirm')))
       } else if (value !== this.form.newPassword) {
-        callback(new Error(this.$t('password.inconsistent')))
+        callback(new Error(this.$t('sk.inconsistent')))
       } else {
         callback()
       }
     }
     return {
       submitLoading: false,
-      title: this.$t('security.user.reset.password'),
+      title: this.$t('security.user.reset.sk'),
       open: false,
       childrenDrawer: false,
       formLayout: 'horizontal',

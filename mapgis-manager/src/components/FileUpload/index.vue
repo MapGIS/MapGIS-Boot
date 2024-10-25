@@ -22,7 +22,7 @@
     </a-upload>
     <span v-if="realValue && type == 'file'">
       <br />
-      <a :href="realValue" target="_blank">{{ realValue }}</a>
+      <a :href="realValue" target="_blank" rel="noopener noreferrer">{{ realValue }}</a>
     </span>
   </div>
 </template>

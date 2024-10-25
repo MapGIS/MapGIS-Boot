@@ -23,7 +23,7 @@
     <a-form-model-item :label="$t('security.ldap.admin.dn')" prop="userDn">
       <a-input v-model="form.userDn" />
     </a-form-model-item>
-    <a-form-model-item :label="$t('security.ldap.admin.password')" prop="password">
+    <a-form-model-item :label="$t('security.ldap.admin.sk')" prop="password">
       <a-input-password v-model="form.password" :visibilityToggle="false" autocomplete="new-password" />
     </a-form-model-item>
     <!-- 暂时不提供创建用户的默认用户组配置，默认就是第三方用户组（useGroupId为1） -->

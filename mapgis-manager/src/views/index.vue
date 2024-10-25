@@ -7,7 +7,7 @@
           <a-card title="MapGIS Boot 简介">
             <p>
               <b>
-                <a href="https://github.com/MapGIS/MapGIS-Boot" target="_blank">
+                <a href="https://github.com/MapGIS/MapGIS-Boot" target="_blank" rel="noopener noreferrer">
                   基于Spring Boot、Spring Cloud & Alibaba的前后端分离微服务极速后台开发框架
                 </a>
               </b>

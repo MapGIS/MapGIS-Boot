@@ -46,12 +46,12 @@ export default {
     configItems() {
       return [
         {
-          title: this.$t('security.config.password.security.config'),
+          title: this.$t('security.config.sk.security.config'),
           key: 'passwordProtected',
           component: 'PasswordProtectedConfig'
         },
         {
-          title: this.$t('security.config.init.password.config'),
+          title: this.$t('security.config.init.sk.config'),
           key: 'initPassword',
           component: 'InitPasswordConfig'
         },

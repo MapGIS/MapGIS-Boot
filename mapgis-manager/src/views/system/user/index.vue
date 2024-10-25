@@ -194,7 +194,7 @@
                   <a-menu-item v-hasPermi="['system:user:resetPwd']">
                     <a @click="$refs.resetPassword.handleResetPwd(record)">
                       <a-icon type="key" />
-                      {{ $t('security.user.modify.password') }}
+                      {{ $t('security.user.modify.sk') }}
                     </a>
                   </a-menu-item>
                   <a-menu-item v-hasPermi="['system:user:edit']">

@@ -45,7 +45,7 @@ export default {
     configItems() {
       return [
         { title: this.$t('account.center.user.info'), key: 'base', component: 'BaseSetting' },
-        { title: this.$t('account.center.password.setting'), key: 'security', component: 'Security' },
+        { title: this.$t('account.center.sk.setting'), key: 'security', component: 'Security' },
         { title: this.$t('account.center.bind'), key: 'binding', component: 'Binding' }
       ]
     },

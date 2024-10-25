@@ -16,12 +16,7 @@
         </a-input>
       </a-form-model-item>
       <a-form-model-item prop="password">
-        <a-input-password
-          v-model="form.password"
-          size="large"
-          autocomplete="new-password"
-          :placeholder="$t('password')"
-        >
+        <a-input-password v-model="form.password" size="large" autocomplete="new-password" :placeholder="$t('sk')">
           <a-icon slot="prefix" type="lock" />
         </a-input-password>
       </a-form-model-item>
@@ -39,7 +34,7 @@
       </a-row>
       <a-form-model-item v-if="rememberMeItemEnabled" prop="rememberMe">
         <a-checkbox v-if="rememberMeConfigEnabled" :checked="form.rememberMe" @change="rememberMe">
-          {{ $t('user.login.password.remember') }}
+          {{ $t('user.login.sk.remember') }}
         </a-checkbox>
         <router-link v-if="registerConfig.enabled" class="register" :to="{ name: 'register' }" style="float: right">
           {{ $t('user.login.account.register') }}
@@ -88,7 +83,7 @@
 import { mapActions } from 'vuex'
 import { getIsNeedCode, getCodeImg } from '@/api/login'
 import { serverMixin } from '@/store/server-mixin'
-import { LOGIN_USERNAME, LOGIN_PASSWORD, LOGIN_REMEMBERME } from '@/store/mutation-types'
+import { LOGIN_USERNAME, LOGIN_SECRET_KEY, LOGIN_REMEMBERME } from '@/store/mutation-types'
 import storage from 'store'
 import ThirdLogin from './third/ThirdLogin'
 import CasLogin from './cas/CasLogin'
@@ -114,7 +109,7 @@ export default {
       },
       rules: {
         username: [{ required: true, message: this.$t('please.input.username'), trigger: 'blur' }],
-        password: [{ required: true, message: this.$t('please.input.password'), trigger: 'blur' }],
+        password: [{ required: true, message: this.$t('please.input.sk'), trigger: 'blur' }],
         code: [{ required: true, message: this.$t('please.input.captcha'), trigger: 'blur' }]
       },
       logining: false,
@@ -174,7 +169,7 @@ export default {
     },
     getStorage() {
       const username = storage.get(LOGIN_USERNAME)
-      const password = storage.get(LOGIN_PASSWORD)
+      const password = storage.get(LOGIN_SECRET_KEY)
       const rememberMe = storage.get(LOGIN_REMEMBERME)
       if (username) {
         this.form = {
@@ -194,11 +189,11 @@ export default {
         if (valid) {
           if (this.form.rememberMe) {
             storage.set(LOGIN_USERNAME, this.form.username)
-            storage.set(LOGIN_PASSWORD, encrypt(this.form.password))
+            storage.set(LOGIN_SECRET_KEY, encrypt(this.form.password))
             storage.set(LOGIN_REMEMBERME, this.form.rememberMe)
           } else {
             storage.remove(LOGIN_USERNAME)
-            storage.remove(LOGIN_PASSWORD)
+            storage.remove(LOGIN_SECRET_KEY)
             storage.remove(LOGIN_REMEMBERME)
           }
           this.login({ ...this.form, password: encrypt(this.form.password) })
