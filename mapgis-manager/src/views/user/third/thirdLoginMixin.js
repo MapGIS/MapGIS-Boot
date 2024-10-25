@@ -47,6 +47,7 @@ const thirdLoginMixin = {
           if (token['isObj'] === true) {
             that.thirdConfirmShow = true
             that.thirdLoginInfo = { ...token }
+            delete that.thirdLoginInfo.isObj
             that.thirdLoginUsername = that.thirdLoginInfo.loginName
             that.thirdLoginUserId = that.thirdLoginInfo.userId
           }

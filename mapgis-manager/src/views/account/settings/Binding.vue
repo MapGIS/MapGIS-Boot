@@ -96,6 +96,7 @@ export default {
           // 对象类型 说明需要提示是否绑定现有账号
           if (token['isObj'] === true) {
             that.thirdLoginInfo = { ...token }
+            delete that.thirdLoginInfo.isObj
             that.thirdLoginUserBind(item)
           }
         } else {
