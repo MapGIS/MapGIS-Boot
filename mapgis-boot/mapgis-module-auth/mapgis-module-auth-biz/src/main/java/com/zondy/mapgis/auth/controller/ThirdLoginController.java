@@ -8,6 +8,7 @@ import com.zondy.mapgis.common.core.enums.UserStatus;
 import com.zondy.mapgis.common.core.exception.ServiceException;
 import com.zondy.mapgis.common.core.utils.JsonUtils;
 import com.zondy.mapgis.common.core.utils.StringUtils;
+import com.zondy.mapgis.common.core.utils.crypto.RsaUtils;
 import com.zondy.mapgis.common.core.web.controller.BaseController;
 import com.zondy.mapgis.common.core.web.domain.AjaxResult;
 import com.zondy.mapgis.common.security.utils.SecurityUtils;
@@ -234,6 +235,12 @@ public class ThirdLoginController extends BaseController {
         SysUser sysUser = loginUser.getUser();
 
         String correctPassword = sysUser.getPassword();
+        try {
+            authUserCheckPasswordVo.setPassword(RsaUtils.decryptByPrivateKey(authUserCheckPasswordVo.getPassword()));
+        } catch (Exception e) {
+            // 解密异常空处理
+        }
+
         if (!SecurityUtils.matchesPassword(authUserCheckPasswordVo.getPassword(), correctPassword)) {
             return error("密码不正确");
         }
@@ -283,7 +290,8 @@ public class ThirdLoginController extends BaseController {
                             .redirectUri(sysAuthConfig.getRedirectUri())
                             .build());
                 }
-            } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
+            } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | NoSuchMethodException |
+                     InvocationTargetException e) {
                 e.printStackTrace();
             }
 

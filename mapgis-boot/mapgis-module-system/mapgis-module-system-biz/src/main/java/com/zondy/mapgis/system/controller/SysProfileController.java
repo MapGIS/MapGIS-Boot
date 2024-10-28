@@ -3,6 +3,7 @@ package com.zondy.mapgis.system.controller;
 import com.zondy.mapgis.common.controllerprefix.annotation.ManagerRestController;
 import com.zondy.mapgis.common.core.domain.R;
 import com.zondy.mapgis.common.core.utils.StringUtils;
+import com.zondy.mapgis.common.core.utils.crypto.RsaUtils;
 import com.zondy.mapgis.common.core.utils.file.FileTypeUtils;
 import com.zondy.mapgis.common.core.utils.file.MimeTypeUtils;
 import com.zondy.mapgis.common.core.web.controller.BaseController;
@@ -100,6 +101,14 @@ public class SysProfileController extends BaseController {
         LoginUser loginUser = SecurityUtils.getLoginUser();
         String userName = loginUser.getUsername();
         String password = loginUser.getUser().getPassword();
+        // 解密
+        try {
+            oldPassword = RsaUtils.decryptByPrivateKey(oldPassword);
+            newPassword = RsaUtils.decryptByPrivateKey(newPassword);
+        } catch (Exception e) {
+            // 解密异常空处理
+        }
+
         if (!SecurityUtils.matchesPassword(oldPassword, password)) {
             return error("修改密码失败，旧密码错误");
         }

@@ -23,6 +23,7 @@
 
 <script>
 import { updateUserPwd } from '@/api/system/user'
+import { encrypt } from '@/utils/jsencrypt'
 
 export default {
   name: 'SecuritySettings',
@@ -75,7 +76,7 @@ export default {
         if (valid) {
           this.submitLoading = true
           const modifyMessage = this.$t('modify.success')
-          updateUserPwd(this.form.oldPassword, this.form.newPassword)
+          updateUserPwd(encrypt(this.form.oldPassword), encrypt(this.form.newPassword))
             .then(response => {
               this.$message.success(modifyMessage, 3)
               this.open = false

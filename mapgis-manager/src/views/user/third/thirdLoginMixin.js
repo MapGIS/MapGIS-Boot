@@ -3,6 +3,7 @@
  */
 import { mapActions } from 'vuex'
 import { thirdLoginUserCreate, thirdLoginCheckPassword } from '@/api/login'
+import { encrypt } from '@/utils/jsencrypt'
 
 const thirdLoginMixin = {
   data() {
@@ -98,7 +99,7 @@ const thirdLoginMixin = {
     // 核实密码
     thirdLoginCheckPassword() {
       const param = Object.assign({}, this.thirdLoginInfo)
-      param['password'] = this.thirdLoginSecretKey
+      param['password'] = encrypt(this.thirdLoginSecretKey)
       thirdLoginCheckPassword(param)
         .then(res => {
           this.doThirdLogin(res.token)

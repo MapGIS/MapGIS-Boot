@@ -28,6 +28,7 @@
 import { getAuthInfo, bindAuth, unbindAuth } from '@/api/system/authUser'
 import { checkPassword } from '@/api/system/user'
 import { getSystemConfig } from '@/api/system/config'
+import { encrypt } from '@/utils/jsencrypt'
 
 export default {
   data() {
@@ -134,7 +135,7 @@ export default {
     },
     // 核实密码
     thirdLoginCheckPassword() {
-      checkPassword({ password: this.thirdLoginSecretKey })
+      checkPassword({ password: encrypt(this.thirdLoginSecretKey) })
         .then(() => {
           return bindAuth({ uuid: this.thirdLoginInfo.uuid })
         })

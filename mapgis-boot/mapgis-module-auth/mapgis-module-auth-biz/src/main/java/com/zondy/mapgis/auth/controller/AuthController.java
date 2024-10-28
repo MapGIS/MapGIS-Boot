@@ -122,6 +122,14 @@ public class AuthController {
     @PostMapping("/register")
     public AjaxResult register(@RequestBody RegisterBody registerBody) {
         // 用户注册
+        registerBody.setUsername(StrUtil.cleanBlank(registerBody.getUsername()));
+        try {
+            registerBody.setPassword(RsaUtils.decryptByPrivateKey(registerBody.getPassword()));
+            registerBody.setConfirmPassword(RsaUtils.decryptByPrivateKey(registerBody.getConfirmPassword()));
+        } catch (Exception e) {
+            // 解密异常空处理
+        }
+
         loginService.register(registerBody);
         return AjaxResult.success();
     }

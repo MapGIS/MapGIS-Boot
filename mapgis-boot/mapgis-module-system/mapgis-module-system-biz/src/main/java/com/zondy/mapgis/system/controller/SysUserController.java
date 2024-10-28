@@ -2,6 +2,7 @@ package com.zondy.mapgis.system.controller;
 
 import com.zondy.mapgis.common.controllerprefix.annotation.ManagerRestController;
 import com.zondy.mapgis.common.core.utils.StringUtils;
+import com.zondy.mapgis.common.core.utils.crypto.RsaUtils;
 import com.zondy.mapgis.common.core.utils.poi.ExcelUtil;
 import com.zondy.mapgis.common.core.web.controller.BaseController;
 import com.zondy.mapgis.common.core.web.domain.AjaxResult;
@@ -233,6 +234,12 @@ public class SysUserController extends BaseController {
     @Operation(summary = "验证密码")
     @PostMapping("/checkPassword")
     public AjaxResult checkPwd(@RequestBody SysUser user) {
+        try {
+            user.setPassword(RsaUtils.decryptByPrivateKey(user.getPassword()));
+        } catch (Exception e) {
+            // 解密异常空处理
+        }
+
         String correctPassword = userService.selectUserById(SecurityUtils.getUserId()).getPassword();
         if (SecurityUtils.matchesPassword(user.getPassword(), correctPassword)) {
             return success();

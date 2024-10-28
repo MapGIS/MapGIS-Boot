@@ -69,6 +69,7 @@
 <script>
 import { getCodeImg, register } from '@/api/login'
 import { serverMixin } from '@/store/server-mixin'
+import { encrypt } from '@/utils/jsencrypt'
 
 export default {
   name: 'Register',
@@ -155,7 +156,11 @@ export default {
       this.$refs.form.validate(valid => {
         if (valid) {
           this.registering = true
-          register(this.form)
+          register({
+            ...this.form,
+            password: encrypt(this.form.password),
+            confirmPassword: encrypt(this.form.confirmPassword)
+          })
             .then(res => this.registerSuccess(res))
             .catch(err => this.requestFailed(err))
             .finally(() => {
