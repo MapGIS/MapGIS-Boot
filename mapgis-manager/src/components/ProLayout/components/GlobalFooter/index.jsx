@@ -2,6 +2,7 @@ import './index.less'
 
 import PropTypes from 'ant-design-vue/es/_util/vue-types'
 import { getComponentFromProp, hasProp } from 'ant-design-vue/lib/_util/props-util'
+import Layout from 'ant-design-vue/es/layout'
 
 const GlobalFooterProps = {
   links: PropTypes.array,
@@ -17,18 +18,20 @@ const GlobalFooter = {
     const linksType = hasProp(links)
 
     return (
-      <footer class="ant-pro-global-footer">
-        <div class="ant-pro-global-footer-links">
-          {(linksType &&
-            links.map(link => (
-              <a key={link.key} title={link.key} target={link.blankTarget ? '_blank' : '_self'} href={link.href}>
-                {link.title}
-              </a>
-            ))) ||
-            links}
-        </div>
-        {copyright && <div class="ant-pro-global-footer-copyright">{copyright}</div>}
-      </footer>
+      <Layout.Footer>
+        <footer class="ant-pro-global-footer">
+          <div class="ant-pro-global-footer-links">
+            {(linksType &&
+              links.map(link => (
+                <a key={link.key} title={link.key} target={link.blankTarget ? '_blank' : '_self'} href={link.href}>
+                  {link.title}
+                </a>
+              ))) ||
+              links}
+          </div>
+          {copyright && <div class="ant-pro-global-footer-copyright">{copyright}</div>}
+        </footer>
+      </Layout.Footer>
     )
   }
 }

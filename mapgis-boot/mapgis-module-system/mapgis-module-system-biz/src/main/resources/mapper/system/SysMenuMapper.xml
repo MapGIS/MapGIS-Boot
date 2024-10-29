@@ -248,7 +248,7 @@
             <if test="status != null">status = #{status},</if>
             <if test="perms != null">perms = #{perms},</if>
             <if test="icon != null and icon != ''">icon = #{icon},</if>
-            <if test="openType != null and openType != ''">open_type = #{openType},</if>
+            <if test="openType != null">open_type = #{openType},</if>
             <if test="remark != null and remark != ''">remark = #{remark},</if>
             <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
             <choose>
@@ -282,7 +282,7 @@
         <if test="status != null">status,</if>
         <if test="perms != null and perms != ''">perms,</if>
         <if test="icon != null and icon != ''">icon,</if>
-        <if test="openType != null and openType != ''">open_type,</if>
+        <if test="openType != null">open_type,</if>
         <if test="remark != null and remark != ''">remark,</if>
         <if test="createBy != null and createBy != ''">create_by,</if>
         create_time
@@ -309,7 +309,7 @@
         <if test="status != null">#{status},</if>
         <if test="perms != null and perms != ''">#{perms},</if>
         <if test="icon != null and icon != ''">#{icon},</if>
-        <if test="openType != null and openType != ''">#{openType},</if>
+        <if test="openType != null">#{openType},</if>
         <if test="remark != null and remark != ''">#{remark},</if>
         <if test="createBy != null and createBy != ''">#{createBy},</if>
         <choose>

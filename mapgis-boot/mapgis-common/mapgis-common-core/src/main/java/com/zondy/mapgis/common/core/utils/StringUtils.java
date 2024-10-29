@@ -4,6 +4,7 @@ import com.zondy.mapgis.common.core.constant.Constants;
 import com.zondy.mapgis.common.core.text.StrFormatter;
 import org.springframework.util.AntPathMatcher;
 
+import java.io.File;
 import java.util.*;
 
 /**
@@ -296,13 +297,13 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
     }
 
     /**
-     * 是否为http(s)://开头
+     * 是否为http(s)://开头或/开头，前者为完整地址，后者为相对于路由基地址的绝对路径
      *
      * @param link 链接
      * @return 结果
      */
     public static boolean ishttp(String link) {
-        return StringUtils.startsWithAny(link, Constants.HTTP, Constants.HTTPS);
+        return StringUtils.startsWithAny(link, Constants.HTTP, Constants.HTTPS, "/");
     }
 
     /**

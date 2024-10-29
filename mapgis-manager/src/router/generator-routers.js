@@ -163,21 +163,27 @@ export const generator = (routerMap, parent) => {
       item.target = ''
 
       // 目前只能通过判断path的http链接来判断是否外链
-      if (validURL(item.path)) {
+      if (validURL(item.path) || (item?.meta?.link || '').startsWith('/')) {
+        let finalPath = item.path
+        if (item.meta.link.startsWith('/')) {
+          finalPath = window._CONFIG['routerBase'] + item.meta.link.substring(1)
+        }
         item.target = '_blank'
         if (item.meta) {
           // 0 新页面 1 当前页面 2 内嵌
           switch (item.meta.openType) {
             case 0:
               item.target = '_blank'
+              item.path = finalPath
               break
             case 1:
               item.target = '_self'
+              item.path = finalPath
               break
             case 2: {
               item.target = ''
               item.component = 'InnerLink'
-              item.meta.link = item.path
+              item.meta.link = finalPath
               item.path = item.path
                 .replace('http://', '')
                 .replace('https://', '')

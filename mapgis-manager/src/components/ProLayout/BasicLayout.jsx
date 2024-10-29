@@ -149,9 +149,7 @@ const BasicLayout = {
                 {layout === 'mixmenu-center' && <CenterMenu {...{ props: props }} />}
                 {children}
               </WrapContent>
-              {(footerRender !== false && (
-                <Layout.Footer>{(isFun(footerRender) && footerRender(h)) || footerRender}</Layout.Footer>
-              )) ||
+              {(footerRender !== false && <div>{(isFun(footerRender) && footerRender(h)) || footerRender}</div>) ||
                 null}
             </Layout>
           </Layout>

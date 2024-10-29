@@ -1,6 +1,6 @@
 <template>
   <keep-alive :include="this.cachedViews">
-    <div :style="'height:' + height" v-show="$route.path === path">
+    <div style="height: calc(100vh - 96px)" v-show="$route.path === path">
       <iframe :id="iframeId" style="width: 100%; height: 100%" :src="src" frameborder="no"></iframe>
     </div>
   </keep-alive>
@@ -11,8 +11,7 @@ export default {
   name: 'InnerLink',
   data() {
     return {
-      loading: false,
-      height: document.documentElement.clientHeight - 94.5 + 'px;'
+      loading: false
     }
   },
   computed: {
@@ -28,6 +27,9 @@ export default {
     src() {
       return this.iframeUrl(this.$route.meta.link, '')
     }
+  },
+  created() {
+    this.$route.meta.hiddenFooter = true
   },
   methods: {
     iframeUrl(url, query) {

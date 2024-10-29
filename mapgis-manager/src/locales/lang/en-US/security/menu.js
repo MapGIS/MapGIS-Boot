@@ -13,9 +13,9 @@ export default {
   'security.menu.permission.define.description': 'Permission Identification defined in the controller, eg: {eg}',
   'security.menu.whether.to.external.link': 'Whether To External Link',
   'security.menu.external.link.description':
-    "If it is an external link, the route path should start with 'http (s)://'",
+    "If selecting an external link, the routing address needs to start with 'http (s)://' or '/', where the former is the complete address and the latter is the absolute path relative to the routing base address",
   'security.menu.route.path.description':
-    "The route path to be accessed, such as 'user'. If the external link needs to be accessed, it starts with 'http (s)://'",
+    "The routing address for access, such as' user ', and external links starting with' http (s)://'or'/'",
   'security.menu.component.path.description':
     "The path of the accessed component, such as 'system/user/index', is in the 'views' directory by default. If it is a micro application, please use the micro application component",
   'security.menu.use.micro.application.component': 'Use Micro Application Component',

@@ -1,5 +1,5 @@
 <template>
-  <global-footer class="footer custom-render">
+  <global-footer class="footer custom-render" v-if="!$route.meta.hiddenFooter">
     <template v-slot:links> </template>
     <template v-slot:copyright> {{ copyright }} </template>
   </global-footer>

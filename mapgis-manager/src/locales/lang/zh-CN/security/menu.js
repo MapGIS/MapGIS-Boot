@@ -12,8 +12,9 @@ export default {
   'security.menu.whether.to.show': '是否显示',
   'security.menu.permission.define.description': '控制器中定义的权限标识，如：{eg}',
   'security.menu.whether.to.external.link': '是否外链',
-  'security.menu.external.link.description': "选择是外链则路由地址需要以'http(s)://'开头",
-  'security.menu.route.path.description': "访问的路由地址，如：'user'，如外网地址需内链访问则以'http(s)://'开头",
+  'security.menu.external.link.description':
+    "选择是外链则路由地址需要以'http(s)://'或'/'开头，前者为完整地址，后者为相对于路由基地址的绝对路径",
+  'security.menu.route.path.description': "访问的路由地址，如：'user'，外链则以'http(s)://'或'/'开头",
   'security.menu.component.path.description':
     "访问的组件路径，如：'system/user/index'，默认在'views'目录下，如果是微应用，请使用微应用组件",
   'security.menu.use.micro.application.component': '使用微应用组件',
