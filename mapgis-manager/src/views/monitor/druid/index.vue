@@ -1,7 +1,7 @@
 <template>
   <a-spin :spinning="loading" :tip="$t('loading...')">
     <div :style="'height:' + height">
-      <iframe :src="src" frameborder="no" style="width: 100%; height: 100%" scrolling="auto" />
+      <iframe :src="src" frameborder="no" style="width: 100%; height: 100%; display: block" scrolling="auto" />
     </div>
   </a-spin>
 </template>
@@ -13,7 +13,7 @@ export default {
   data() {
     return {
       src: window._CONFIG['domainURL'] + '/druid/login.html',
-      height: document.documentElement.clientHeight - 94.5 + 'px;',
+      height: document.documentElement.clientHeight - 96 + 'px;',
       loading: true
     }
   },
@@ -27,7 +27,7 @@ export default {
     }, 230)
     const that = this
     window.onresize = function temp() {
-      that.height = document.documentElement.clientHeight - 94.5 + 'px;'
+      that.height = document.documentElement.clientHeight - 96 + 'px;'
     }
   },
   methods: {}

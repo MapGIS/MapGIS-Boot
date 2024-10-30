@@ -1,7 +1,7 @@
 <template>
   <keep-alive :include="this.cachedViews">
     <div style="height: calc(100vh - 96px)" v-show="$route.path === path">
-      <iframe :id="iframeId" style="width: 100%; height: 100%" :src="src" frameborder="no"></iframe>
+      <iframe :id="iframeId" style="width: 100%; height: 100%; display: block" :src="src" frameborder="no"></iframe>
     </div>
   </keep-alive>
 </template>
