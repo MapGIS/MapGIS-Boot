@@ -165,6 +165,8 @@ public class SysMenuServiceImpl implements ISysMenuService {
                 router.setMeta(null);
                 List<RouterVo> childrenList = new ArrayList<RouterVo>();
                 RouterVo children = new RouterVo();
+                // 同步到没有目录的内链菜单上
+                children.setHidden("1".equals(menu.getVisible()));
                 children.setPath(menu.getPath());
                 children.setComponent(menu.getComponent());
                 children.setName(StringUtils.capitalize(menu.getPath()));
