@@ -1,12 +1,12 @@
 package com.zondy.mapgis.system.service.impl;
 
+import com.zondy.mapgis.common.core.annotation.DataScope;
 import com.zondy.mapgis.common.core.constant.ConfigConstants;
 import com.zondy.mapgis.common.core.constant.UserConstants;
 import com.zondy.mapgis.common.core.exception.ServiceException;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.utils.bean.BeanValidators;
 import com.zondy.mapgis.common.core.utils.spring.SpringUtils;
-import com.zondy.mapgis.common.datascope.annotation.DataScope;
 import com.zondy.mapgis.common.security.utils.SecurityUtils;
 import com.zondy.mapgis.system.api.domain.*;
 import com.zondy.mapgis.system.api.event.SysUserChangedEvent;

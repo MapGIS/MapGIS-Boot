@@ -13,6 +13,7 @@ import com.zondy.mapgis.common.mybatis.aspect.TenantLineAspect;
 import com.zondy.mapgis.common.mybatis.config.properties.TenantProperties;
 import com.zondy.mapgis.common.mybatis.handler.AppTenantLineHandler;
 import com.zondy.mapgis.common.mybatis.handler.AppTenantLineInnerInterceptor;
+import com.zondy.mapgis.common.mybatis.handler.DataPermissionInterceptor;
 import com.zondy.mapgis.common.mybatis.handler.DefaultDBFieldHandler;
 import org.apache.ibatis.mapping.DatabaseIdProvider;
 import org.apache.ibatis.mapping.VendorDatabaseIdProvider;
@@ -39,11 +40,13 @@ import java.util.Properties;
 // 指定要扫描的Mapper类的包的路径
 @MapperScan("com.zondy.mapgis.**.mapper")
 @EnableConfigurationProperties({TenantProperties.class})
-@Import({TenantLineAspect.class})
+@Import({TenantLineAspect.class, MybatisInterceptorConfig.class})
 public class MybatisPlusAutoConfig {
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor(TenantProperties properties) {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
+        // 数据权限插件
+        interceptor.addInnerInterceptor(new DataPermissionInterceptor());
         // 租户插件，必须在分页插件之前
         interceptor.addInnerInterceptor(new AppTenantLineInnerInterceptor(new AppTenantLineHandler(properties)));
         // 分页插件

@@ -1,10 +1,10 @@
 package com.zondy.mapgis.common.datascope.aspect;
 
+import com.zondy.mapgis.common.core.annotation.DataScope;
 import com.zondy.mapgis.common.core.context.SecurityContextHolder;
 import com.zondy.mapgis.common.core.text.Convert;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.web.domain.BaseEntity;
-import com.zondy.mapgis.common.datascope.annotation.DataScope;
 import com.zondy.mapgis.common.security.utils.SecurityUtils;
 import com.zondy.mapgis.system.api.domain.SysRole;
 import com.zondy.mapgis.system.api.domain.SysUser;
@@ -142,6 +142,9 @@ public class DataScopeAspect {
                 BaseEntity baseEntity = (BaseEntity) params;
                 baseEntity.getParams().put(DATA_SCOPE, " AND (" + sqlString.substring(4) + ")");
             }
+
+            // 同时记录到线程局部变量中
+            SecurityContextHolder.set(DATA_SCOPE, "(" + sqlString.substring(4) + ")");
         }
     }
 
@@ -154,5 +157,8 @@ public class DataScopeAspect {
             BaseEntity baseEntity = (BaseEntity) params;
             baseEntity.getParams().put(DATA_SCOPE, "");
         }
+
+        // 清除线程局部变量中的数据权限字符串
+        SecurityContextHolder.set(DATA_SCOPE, "");
     }
 }

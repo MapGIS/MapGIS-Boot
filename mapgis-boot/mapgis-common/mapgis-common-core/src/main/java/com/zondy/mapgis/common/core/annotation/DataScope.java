@@ -1,4 +1,4 @@
-package com.zondy.mapgis.common.datascope.annotation;
+package com.zondy.mapgis.common.core.annotation;
 
 import java.lang.annotation.*;
 
