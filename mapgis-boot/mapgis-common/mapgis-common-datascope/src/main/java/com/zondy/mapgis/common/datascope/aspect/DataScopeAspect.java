@@ -100,9 +100,12 @@ public class DataScopeAspect {
             if (conditions.contains(dataScope)) {
                 continue;
             }
-            if (!StringUtils.containsAny(role.getPermissions(), Convert.toStrArray(permission))) {
-                continue;
-            }
+            // 这里注释比较，有些接口是开放的，不会设置permission，但是
+            // 1、permission可能为空；
+            // 2、因为线程上的permission没有清除，可能拿到的是别的接口设置的权限字符串，所有这里不进行判断
+            // if (!StringUtils.containsAny(role.getPermissions(), Convert.toStrArray(permission))) {
+            //     continue;
+            // }
             if (DATA_SCOPE_ALL.equals(dataScope)) {
                 sqlString = new StringBuilder();
                 conditions.add(dataScope);

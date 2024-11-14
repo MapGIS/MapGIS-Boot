@@ -12,10 +12,6 @@ import net.sf.jsqlparser.JSQLParserException;
 import net.sf.jsqlparser.expression.Expression;
 import net.sf.jsqlparser.expression.operators.conditional.AndExpression;
 import net.sf.jsqlparser.parser.CCJSqlParserUtil;
-import org.springframework.expression.ExpressionParser;
-import org.springframework.expression.ParserContext;
-import org.springframework.expression.common.TemplateParserContext;
-import org.springframework.expression.spel.standard.SpelExpressionParser;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;
@@ -36,13 +32,6 @@ public class DataPermissionHandler {
      * 方法或类(名称) 与 注解的映射关系缓存
      */
     private final Map<String, DataScope> dataPermissionCacheMap = new ConcurrentHashMap<>();
-
-    /**
-     * spel 解析器
-     */
-    private final ExpressionParser parser = new SpelExpressionParser();
-    private final ParserContext parserContext = new TemplateParserContext();
-
 
     public Expression getSqlSegment(Expression where, String mappedStatementId, boolean isSelect) {
         try {

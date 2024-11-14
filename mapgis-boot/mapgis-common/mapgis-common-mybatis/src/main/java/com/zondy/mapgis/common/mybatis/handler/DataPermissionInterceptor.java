@@ -29,8 +29,8 @@ import java.util.Set;
 /**
  * 数据权限拦截器
  *
- * @author Lion Li
- * @version 3.5.0
+ * @author xiongbo
+ * @since 2024/11/13 10:40
  */
 public class DataPermissionInterceptor extends JsqlParserSupport implements InnerInterceptor {
 
