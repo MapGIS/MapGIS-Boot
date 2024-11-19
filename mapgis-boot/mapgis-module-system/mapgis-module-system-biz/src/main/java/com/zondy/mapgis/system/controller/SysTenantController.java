@@ -18,6 +18,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;
+import javax.validation.constraints.NotNull;
 import java.util.List;
 
 /**
@@ -116,5 +117,21 @@ public class SysTenantController extends BaseController {
     @DeleteMapping("/{tenantIds}")
     public AjaxResult remove(@PathVariable Long[] tenantIds) {
         return toAjax(sysTenantService.deleteSysTenantByTenantIds(tenantIds));
+    }
+
+    /**
+     * 同步租户套餐
+     *
+     * @param tenantId  租户id
+     * @param packageId 套餐id
+     */
+    @Operation(summary = "同步租户套餐")
+    @PreAuthorize("@ss.hasPermi('system:tenant:edit')")
+    @RequiresPermissions("system:tenant:edit")
+    @Log(title = "租户", businessType = BusinessType.UPDATE)
+    @GetMapping("/syncTenantPackage")
+    public AjaxResult syncTenantPackage(@NotNull(message = "租户ID不能为空") Long tenantId,
+                                        @NotNull(message = "套餐ID不能为空") Long tenantPackageId) {
+        return toAjax(sysTenantService.syncTenantPackage(tenantId, tenantPackageId));
     }
 }

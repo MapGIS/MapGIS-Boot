@@ -125,4 +125,13 @@ public interface SysRoleMapper {
      */
     @InterceptorIgnore(tenantLine = "1")
     public SysRole selectTenantAdminRoleByTenantId(Long tenantId);
+
+    /**
+     * 通过租户id查询当前租户下的角色列表
+     *
+     * @param tenantId 租户ID
+     * @return 角色对象信息
+     */
+    @InterceptorIgnore(tenantLine = "1")
+    public List<SysRole> selectTenantRoleListByTenantId(Long tenantId);
 }

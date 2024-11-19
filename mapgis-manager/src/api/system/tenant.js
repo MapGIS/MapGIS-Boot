@@ -42,3 +42,16 @@ export function delTenant(tenantId) {
     method: 'delete'
   })
 }
+
+// 同步租户套餐
+export function syncTenantPackage(tenantId, tenantPackageId) {
+  const data = {
+    tenantId,
+    tenantPackageId
+  }
+  return request({
+    url: `${window._CONFIG['apiPathManagerPrefix']}/system/tenant/syncTenantPackage`,
+    method: 'get',
+    params: data
+  })
+}

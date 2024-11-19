@@ -75,4 +75,13 @@ public interface ISysTenantService {
      * @return 结果
      */
     public int deleteSysTenantByTenantId(Long tenantId);
+
+    /**
+     * 同步租户套餐
+     *
+     * @param tenantId        租户ID
+     * @param tenantPackageId 租户套餐ID
+     * @return 返回状态
+     */
+    public Boolean syncTenantPackage(Long tenantId, Long tenantPackageId);
 }

@@ -202,14 +202,8 @@ public class SysTenantServiceImpl implements ISysTenantService {
                     createTenantRoleMenu(sysTenant, tenantAdminRole);
                 });
 
-                // 原登租户登录用户强制下线
-                Collection<String> keys = cacheService.keys(CacheConstants.LOGIN_TOKEN_KEY + "*");
-                for (String key : keys) {
-                    LoginUser user = cacheService.getCacheObject(key.replace(productName + ":", ""));
-                    if (user.getUser().getTenantId() != null && user.getUser().getTenantId().equals(sysTenant.getTenantId())) {
-                        cacheService.deleteObject(key);
-                    }
-                }
+                // 租户下所有登录用户强制下线
+                kickoutTenantAllLoginUsers(tenantId);
             }
         }
 
@@ -257,6 +251,54 @@ public class SysTenantServiceImpl implements ISysTenantService {
     public int deleteSysTenantByTenantId(Long tenantId) {
         checkTenantAllowed(new SysTenant(tenantId));
         return sysTenantMapper.deleteSysTenantByTenantId(tenantId);
+    }
+
+    /**
+     * 同步租户套餐
+     *
+     * @param tenantId        租户ID
+     * @param tenantPackageId 租户套餐ID
+     * @return 返回状态
+     */
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Boolean syncTenantPackage(Long tenantId, Long tenantPackageId) {
+        SysTenantPackage tenantPackage = sysTenantPackageMapper.selectSysTenantPackageByTenantPackageId(tenantPackageId);
+        List<SysRole> roles = roleMapper.selectTenantRoleListByTenantId(tenantId);
+        List<Long> roleIds = new ArrayList<>(roles.size() - 1);
+        List<Long> menuIds = Arrays.stream(StringUtils.split(tenantPackage.getMenuIds(), ',')).map(Convert::toLong).collect(Collectors.toList());
+
+        roles.forEach(item -> {
+            if (DEFAULT_TENANT_ADMIN_ROLE_KEY.equals(item.getRoleKey())) {
+                List<SysRoleMenu> roleMenus = new ArrayList<>(menuIds.size());
+                menuIds.forEach(menuId -> {
+                    SysRoleMenu roleMenu = new SysRoleMenu();
+                    roleMenu.setRoleId(item.getRoleId());
+                    roleMenu.setMenuId(menuId);
+                    roleMenus.add(roleMenu);
+                });
+
+                TenantUtils.execute(tenantId, () -> {
+                    // 删除该角色对应的全部菜单
+                    roleMenuMapper.deleteRoleMenuByRoleId(item.getRoleId());
+                    // 再批量插入
+                    if (roleMenus.size() > 0) {
+                        roleMenuMapper.batchRoleMenu(roleMenus);
+                    }
+                });
+            } else {
+                roleIds.add(item.getRoleId());
+            }
+        });
+        if (!roleIds.isEmpty()) {
+            // 对角色列表中的角色，删除哪些不在租户套餐菜单范围内的菜单
+            roleMenuMapper.deleteRoleMenuInRoleIdsAndNotInMenuIds(tenantId, roleIds.stream().toArray(Long[]::new), menuIds.stream().toArray(Long[]::new));
+        }
+
+        // 租户下所有登录用户强制下线
+        kickoutTenantAllLoginUsers(tenantId);
+
+        return true;
     }
 
     /**
@@ -314,7 +356,9 @@ public class SysTenantServiceImpl implements ISysTenantService {
             }).collect(Collectors.toList());
 
             // 批量插入
-            roleMenuMapper.batchRoleMenu(roleMenuList);
+            if (roleMenuList.size() > 0) {
+                roleMenuMapper.batchRoleMenu(roleMenuList);
+            }
         }
     }
 
@@ -348,6 +392,19 @@ public class SysTenantServiceImpl implements ISysTenantService {
         // 内置租户，不允许删除
         if (StringUtils.isNotNull(sysTenant.getTenantId()) && UserConstants.DEFAULT_TENANT_ID == sysTenant.getTenantId()) {
             throw new ServiceException("不允许操作系统租户");
+        }
+    }
+
+    /**
+     * 踢出指定租户下所有的登录用户
+     */
+    private void kickoutTenantAllLoginUsers(Long tenantId) {
+        Collection<String> keys = cacheService.keys(CacheConstants.LOGIN_TOKEN_KEY + "*");
+        for (String key : keys) {
+            LoginUser user = cacheService.getCacheObject(key.replace(productName + ":", ""));
+            if (user.getUser().getTenantId() != null && user.getUser().getTenantId().equals(tenantId)) {
+                cacheService.deleteObject(key);
+            }
         }
     }
 }

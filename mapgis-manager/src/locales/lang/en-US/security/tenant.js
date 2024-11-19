@@ -8,5 +8,8 @@ export default {
   'security.tenant.tenant.end.time': 'Tenant End Time',
   'security.tenant.tenant.end.time.forever': 'Forever',
   'security.tenant.tenant.end.time.help': 'Explanation: When time is empty, it indicates a permanent tenant',
-  'security.tenant.tenant.system.tenant': 'System Tenant'
+  'security.tenant.tenant.system.tenant': 'System Tenant',
+  'security.tenant.tenant.sync': 'Sync Package',
+  'security.tenant.tenant.sync.success': 'Sync Package Success',
+  'security.tenant.tenant.sync.confirm': 'Are you sure to sync the selected tenant?'
 }

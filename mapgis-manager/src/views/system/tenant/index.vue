@@ -147,6 +147,10 @@
           >
             <a-icon type="edit" />{{ $t('modify') }}
           </a>
+          <a-divider type="vertical" v-hasPermi="['system:tenant:edit']" v-if="record.tenantId !== 1" />
+          <a @click="handleSyncPackage(record)" v-hasPermi="['system:tenant:edit']" v-if="record.tenantId !== 1">
+            <a-icon type="refresh" />{{ $t('security.tenant.tenant.sync') }}
+          </a>
           <a-divider type="vertical" v-hasPermi="['system:tenant:remove']" v-if="record.tenantId !== 1" />
           <a @click="handleDelete(record)" v-hasPermi="['system:tenant:remove']" v-if="record.tenantId !== 1">
             <a-icon type="delete" />{{ $t('delete') }}
@@ -170,7 +174,7 @@
 </template>
 
 <script>
-import { listTenant, delTenant } from '@/api/system/tenant'
+import { listTenant, delTenant, syncTenantPackage } from '@/api/system/tenant'
 import { getTenantPackageSimpleList } from '@/api/system/tenantPackage'
 import CreateForm from './modules/CreateForm'
 import { tableMixin } from '@/store/table-mixin'
@@ -366,6 +370,25 @@ export default {
     },
     toggleAdvanced() {
       this.advanced = !this.advanced
+    },
+    /** 同步套餐按钮操作 */
+    handleSyncPackage(row) {
+      const that = this
+      const tenantId = row.tenantId
+      const tenantPackageId = row.tenantPackageId
+      const messge = this.$t('security.tenant.tenant.sync.success')
+      this.$confirm({
+        title: this.$t('security.tenant.tenant.sync.confirm'),
+        content: this.$t('currently.selected.name') + row.tenantName + this.$t('is.data'),
+        onOk() {
+          return syncTenantPackage(tenantId, tenantPackageId).then(() => {
+            that.onSelectChange([], [])
+            that.getList()
+            that.$message.success(messge, 3)
+          })
+        },
+        onCancel() {}
+      })
     },
     /** 删除按钮操作 */
     handleDelete(row) {

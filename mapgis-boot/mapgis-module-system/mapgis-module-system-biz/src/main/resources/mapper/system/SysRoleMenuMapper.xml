@@ -54,4 +54,18 @@
             #{menuId}
         </foreach>
     </delete>
+
+    <delete id="deleteRoleMenuInRoleIdsAndNotInMenuIds">
+        delete from sys_role_menu where tenant_id = #{tenantId} and
+        role_id in
+        <foreach collection="roleIds" item="roleId" open="(" separator="," close=")">
+            #{roleId}
+        </foreach>
+        <if test="menuIds != null and menuIds.length > 0">
+            and menu_id not in
+            <foreach collection="menuIds" item="menuId" open="(" separator="," close=")">
+                #{menuId}
+            </foreach>
+        </if>
+    </delete>
 </mapper> 

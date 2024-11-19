@@ -235,4 +235,11 @@
           and tenant_id = #{tenantid}
           and role_key = 'tenant_admin'
     </select>
+
+    <select id="selectTenantRoleListByTenantId" parameterType="Long" resultMap="SysRoleResult">
+        <include refid="selectRoleVo"/>
+        where r.del_flag = '0'
+        and r.tenant_id = #{tenantid}
+        order by r.role_sort
+    </select>
 </mapper> 

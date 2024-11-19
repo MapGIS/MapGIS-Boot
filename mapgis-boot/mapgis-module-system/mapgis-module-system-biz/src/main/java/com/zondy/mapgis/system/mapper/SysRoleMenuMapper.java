@@ -72,4 +72,16 @@ public interface SysRoleMenuMapper {
      */
     @InterceptorIgnore(tenantLine = "1")
     public int deleteRoleMenuByTenantIdAndMenuIds(@Param("tenantId") Long tenantId, @Param("menuIds") Long[] menuIds);
+
+    /**
+     * 删除指定租户下在角色ID列表中但是不在菜单列表中的角色和菜单关联
+     *
+     * @param tenantId 租户ID
+     * @param roleIds  角色ID列表
+     * @param menuIds  菜单ID列表
+     * @return 结果
+     */
+    @InterceptorIgnore(tenantLine = "1")
+    public int deleteRoleMenuInRoleIdsAndNotInMenuIds(@Param("tenantId") Long tenantId, @Param("roleIds") Long[] roleIds,
+                                                      @Param("menuIds") Long[] menuIds);
 }
