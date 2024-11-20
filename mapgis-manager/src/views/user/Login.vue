@@ -96,6 +96,13 @@ export default {
   },
   mixins: [serverMixin],
   data() {
+    const validateCode = (rule, value, callback) => {
+      if (value && value.length > 0) {
+        callback()
+      } else {
+        callback(new Error(this.$t('please.input.captcha')))
+      }
+    }
     return {
       codeUrl: '',
       isLoginError: false,
@@ -110,7 +117,7 @@ export default {
       rules: {
         username: [{ required: true, message: this.$t('please.input.username'), trigger: 'blur' }],
         password: [{ required: true, message: this.$t('please.input.sk'), trigger: 'blur' }],
-        code: [{ required: true, message: this.$t('please.input.captcha'), trigger: 'blur' }]
+        code: [{ required: true, validator: validateCode, trigger: 'blur' }]
       },
       logining: false,
       isNeedCaptcha: false,
@@ -184,9 +191,9 @@ export default {
     },
     ...mapActions(['login', 'logout']),
     handleSubmit() {
-      this.logining = true
       this.$refs.form.validate(valid => {
         if (valid) {
+          this.logining = true
           if (this.form.rememberMe) {
             storage.set(LOGIN_USERNAME, this.form.username)
             storage.set(LOGIN_SECRET_KEY, encrypt(this.form.password))
@@ -202,10 +209,6 @@ export default {
             .finally(() => {
               this.logining = false
             })
-        } else {
-          setTimeout(() => {
-            this.logining = false
-          }, 600)
         }
       })
     },

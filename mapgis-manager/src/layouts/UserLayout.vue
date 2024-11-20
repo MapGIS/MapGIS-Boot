@@ -24,7 +24,7 @@
         </div>
         <router-view />
       </div>
-      <div class="footer">
+      <div class="footer" v-if="!hideFooter">
         <div class="copyright">{{ fullCopyright }}</div>
       </div>
     </div>

@@ -43,7 +43,11 @@ const serverMixin = {
       return this.baseConfig && this.baseConfig.footer.copyright
     },
     fullCopyright() {
-      return `${this.copyright} ${this.fullVersion}`
+      if (this.copyright.trim().length !== 0) {
+        return `${this.copyright} ${this.fullVersion}`
+      } else {
+        return ''
+      }
     },
     defaultLogoAndTitle() {
       return this.baseConfig && this.baseConfig.header.defaultLogoAndTitle
