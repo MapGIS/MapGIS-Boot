@@ -54,7 +54,7 @@ export default {
       showMenu: true,
       currentUser: {},
       showNotice: true,
-      showMultiTenantSwitch: true
+      showMultiTenantSwitch: false
     }
   },
   computed: {
