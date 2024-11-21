@@ -47,9 +47,33 @@ export default {
         this.switched = false
       }
 
-      this.$store.dispatch('generateRoutes', { tenantId: value })
-      this.$router.push({ path: '/' })
-      this.$emit('change', this.switched)
+      this.$store.dispatch('generateRoutes', { tenantId: value }).then(() => {
+        // 判断当前路由是否在新的路由中有效，如果有效，则继续保留，如果无效，则跳转到根目录
+
+        const path = this.$route.path
+        const query = this.$route.query
+        const that = this
+        if (this.isRouteExist(this.$store.getters.addRouters, this.$route.path)) {
+          this.$router.push({ path: '/' }).then(() => {
+            that.$router.push({ path, query })
+          })
+        } else {
+          this.$router.push({ path: '/' })
+        }
+
+        this.$emit('change', this.switched)
+      })
+    },
+    isRouteExist(routers, path) {
+      return routers.some(router => {
+        if (router.path === path) {
+          return true
+        } else if (router.children && Array.isArray(router.children)) {
+          return this.isRouteExist(router.children, path)
+        }
+
+        return false
+      })
     }
   }
 }
