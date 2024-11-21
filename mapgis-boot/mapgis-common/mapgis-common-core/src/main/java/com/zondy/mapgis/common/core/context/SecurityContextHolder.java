@@ -19,6 +19,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public class SecurityContextHolder {
     private static final TransmittableThreadLocal<Map<String, Object>> THREAD_LOCAL = new TransmittableThreadLocal<>();
 
+    private static final ThreadLocal<String> TEMP_DYNAMIC_TENANT = new ThreadLocal<>();
+
     public static void set(String key, Object value) {
         Map<String, Object> map = getLocalMap();
         map.put(key, value == null ? StringUtils.EMPTY : value);
@@ -53,6 +55,18 @@ public class SecurityContextHolder {
 
     public static void setTenantId(String tenantId) {
         set(SecurityConstants.DETAILS_TENANT_ID, tenantId);
+    }
+
+    public static void setTempTenantId(String tenantId) {
+        TEMP_DYNAMIC_TENANT.set(tenantId);
+    }
+
+    public static Long getTempTenantId() {
+        return Convert.toLong(TEMP_DYNAMIC_TENANT.get(), null);
+    }
+
+    public static void clearTempTenantId() {
+        TEMP_DYNAMIC_TENANT.remove();
     }
 
     public static String getTenantKey() {

@@ -1,6 +1,7 @@
 package com.zondy.mapgis.system.controller;
 
 import com.zondy.mapgis.common.controllerprefix.annotation.ManagerRestController;
+import com.zondy.mapgis.common.core.exception.ServiceException;
 import com.zondy.mapgis.common.core.utils.poi.ExcelUtil;
 import com.zondy.mapgis.common.core.web.controller.BaseController;
 import com.zondy.mapgis.common.core.web.domain.AjaxResult;
@@ -122,8 +123,8 @@ public class SysTenantController extends BaseController {
     /**
      * 同步租户套餐
      *
-     * @param tenantId  租户id
-     * @param packageId 套餐id
+     * @param tenantId        租户id
+     * @param tenantPackageId 套餐id
      */
     @Operation(summary = "同步租户套餐")
     @PreAuthorize("@ss.hasPermi('system:tenant:edit')")
@@ -133,5 +134,35 @@ public class SysTenantController extends BaseController {
     public AjaxResult syncTenantPackage(@NotNull(message = "租户ID不能为空") Long tenantId,
                                         @NotNull(message = "套餐ID不能为空") Long tenantPackageId) {
         return toAjax(sysTenantService.syncTenantPackage(tenantId, tenantPackageId));
+    }
+
+    /**
+     * 动态切换租户
+     *
+     * @param tenantId 租户ID
+     */
+    @Operation(summary = "动态切换租户")
+    @GetMapping("/dynamic/{tenantId}")
+    public AjaxResult dynamicTenant(@NotNull(message = "租户ID不能为空") @PathVariable Long tenantId) {
+        if (SecurityUtils.getUserId() != 1L) {
+            throw new ServiceException("没有权限动态切换租户");
+        }
+
+        SecurityUtils.setDynamicTenantId(String.valueOf(tenantId));
+        return AjaxResult.success();
+    }
+
+    /**
+     * 清除动态租户
+     */
+    @Operation(summary = "清除动态租户")
+    @GetMapping("/dynamic/clear")
+    public AjaxResult dynamicClear() {
+        if (SecurityUtils.getUserId() != 1L) {
+            throw new ServiceException("没有权限清除动态租户");
+        }
+
+        SecurityUtils.clearDynamicTenantId();
+        return AjaxResult.success();
     }
 }

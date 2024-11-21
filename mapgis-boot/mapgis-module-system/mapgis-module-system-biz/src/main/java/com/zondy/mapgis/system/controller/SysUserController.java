@@ -124,6 +124,11 @@ public class SysUserController extends BaseController {
         ajax.put("roles", roles);
         ajax.put("permissions", permissions);
         ajax.put("tenant", tenantService.selectSysTenantByTenantId(user.getTenantId()));
+
+        // 系统管理员，如果重新加载用户信息需清除动态租户
+        if (user.getUserId() == 1L) {
+            SecurityUtils.clearDynamicTenantId();
+        }
         return ajax;
     }
 

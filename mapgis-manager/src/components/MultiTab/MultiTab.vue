@@ -1,6 +1,7 @@
 <script>
 import events from './events'
 import { i18nRender } from '@/locales'
+import { mapState } from 'vuex'
 
 // 总览
 const indexRoute = {
@@ -146,6 +147,12 @@ export default {
       )
     }
   },
+  computed: {
+    ...mapState({
+      // 动态主路由
+      mainMenu: state => state.permission.addRouters
+    })
+  },
   watch: {
     $route: function (newVal) {
       // 微应用的子路由共享一个Tab，微应用使用name区分
@@ -174,6 +181,10 @@ export default {
         query: page.query,
         params: page.params
       })
+    },
+    mainMenu() {
+      // 主路由变化后关闭所有的tab页
+      this.closeAll()
     }
   },
   render() {

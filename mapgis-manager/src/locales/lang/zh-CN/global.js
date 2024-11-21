@@ -32,7 +32,7 @@ export default {
   'please.input.captcha': '请输入验证码',
   'please.prefix.input': '请输入{content}',
   'please.select': '请选择',
-  'please.prefix.select': '请输入{content}',
+  'please.prefix.select': '请选择{content}',
   'confirm.selected.data.delete': '确认删除所选中数据?',
   'delete.success': '删除成功',
   'delete.failed': '删除失败',

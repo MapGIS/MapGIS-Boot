@@ -9,6 +9,10 @@ import com.zondy.mapgis.common.log.annotation.Log;
 import com.zondy.mapgis.common.log.enums.BusinessType;
 import com.zondy.mapgis.common.security.annotation.RequiresPermissions;
 import com.zondy.mapgis.common.security.utils.SecurityUtils;
+import com.zondy.mapgis.system.api.domain.SysTenant;
+import com.zondy.mapgis.system.api.domain.SysUser;
+import com.zondy.mapgis.system.api.service.ISysTenantService;
+import com.zondy.mapgis.system.api.service.ISysUserService;
 import com.zondy.mapgis.system.domain.SysMenu;
 import com.zondy.mapgis.system.domain.vo.TreeSelect;
 import com.zondy.mapgis.system.service.ISysMenuService;
@@ -34,6 +38,10 @@ import java.util.List;
 public class SysMenuController extends BaseController {
 
     private final ISysMenuService menuService;
+
+    private final ISysUserService userService;
+
+    private final ISysTenantService tenantService;
 
     /**
      * 获取菜单列表
@@ -152,8 +160,16 @@ public class SysMenuController extends BaseController {
      */
     @Operation(summary = "获取路由信息")
     @GetMapping("getRouters")
-    public AjaxResult getRouters() {
+    public AjaxResult getRouters(@RequestParam(value = "tenantId", required = false) Long tenantId) {
         Long userId = SecurityUtils.getUserId();
+
+        // 租户ID参数不为空的时候，获取该租户下租户管理员的用户ID，用于
+        if (tenantId != null) {
+            final SysTenant sysTenant = tenantService.selectSysTenantByTenantId(tenantId);
+            final SysUser sysUser = userService.selectUserByUserName(sysTenant.getUserName());
+            userId = sysUser.getUserId();
+        }
+
         List<SysMenu> menus = menuService.selectMenuTreeByUserId(userId);
         return success(menuService.buildMenus(menus));
     }

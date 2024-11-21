@@ -188,6 +188,10 @@ export default {
     },
     tableBordered(val) {
       this.settings.tableBordered = val
+    },
+    mainMenu() {
+      const routes = this.mainMenu.find(item => item.path === '/')
+      this.menus = (routes && routes.children) || []
     }
   },
   created() {

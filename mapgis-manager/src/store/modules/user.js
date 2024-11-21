@@ -95,6 +95,7 @@ const user = {
             commit('SET_NAME', user.nickName)
             commit('SET_AVATAR', avatar)
             commit('SET_TENANT', res.tenant)
+            commit('SET_INFO', res.user)
             resolve(res)
           })
           .catch(error => {

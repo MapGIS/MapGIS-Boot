@@ -1,6 +1,11 @@
 <template>
   <div :class="wrpCls">
     <a-space size="0">
+      <multi-tenant-switch
+        v-if="showMultiTenantSwitch && userInfo.userId === 1"
+        :class="prefixCls"
+        @change="handleSwitchChange"
+      />
       <screenfull :class="prefixCls" />
       <notice-icon v-if="showNotice" v-hasPermi="['system:notice:list']" :class="prefixCls" />
       <select-lang v-if="supportInternationalization" :class="prefixCls" style="vertical-align: middle" />
@@ -14,6 +19,8 @@ import AvatarDropdown from './AvatarDropdown'
 import NoticeIcon from '@/components/NoticeIcon'
 import Screenfull from '@/components/Screenfull'
 import SelectLang from '@/components/SelectLang'
+import MultiTenantSwitch from '@/components/MultiTenantSwitch'
+import { mapGetters } from 'vuex'
 
 export default {
   name: 'RightContent',
@@ -21,7 +28,8 @@ export default {
     AvatarDropdown,
     NoticeIcon,
     Screenfull,
-    SelectLang
+    SelectLang,
+    MultiTenantSwitch
   },
   props: {
     prefixCls: {
@@ -45,7 +53,8 @@ export default {
     return {
       showMenu: true,
       currentUser: {},
-      showNotice: true
+      showNotice: true,
+      showMultiTenantSwitch: true
     }
   },
   computed: {
@@ -57,7 +66,8 @@ export default {
     },
     supportInternationalization() {
       return window._CONFIG['supportInternationalization '] === 'true'
-    }
+    },
+    ...mapGetters(['userInfo'])
   },
   mounted() {
     setTimeout(() => {
@@ -66,6 +76,10 @@ export default {
       }
     }, 1500)
   },
-  methods: {}
+  methods: {
+    handleSwitchChange(switched) {
+      this.showMenu = !switched
+    }
+  }
 }
 </script>

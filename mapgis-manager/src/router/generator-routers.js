@@ -52,13 +52,13 @@ const rootRouter = {
 
 /**
  * 动态生成菜单
- * @param token
+ * @param data
  * @returns {Promise<Router>}
  */
-export const generatorDynamicRouter = token => {
+export const generatorDynamicRouter = data => {
   return new Promise((resolve, reject) => {
     // 向后端请求路由数据
-    getRouters()
+    getRouters(data)
       .then(res => {
         const routers = generatorRouter(staticMenuRouterMap.concat(res.data))
         resolve(routers)

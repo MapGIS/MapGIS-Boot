@@ -55,3 +55,19 @@ export function syncTenantPackage(tenantId, tenantPackageId) {
     params: data
   })
 }
+
+// 动态切换租户
+export function dynamicTenant(tenantId) {
+  return request({
+    url: `${window._CONFIG['apiPathManagerPrefix']}/system/tenant/dynamic/` + tenantId,
+    method: 'get'
+  })
+}
+
+// 清除动态租户
+export function dynamicClear() {
+  return request({
+    url: `${window._CONFIG['apiPathManagerPrefix']}/system/tenant/dynamic/clear`,
+    method: 'get'
+  })
+}
