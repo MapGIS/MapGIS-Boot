@@ -368,9 +368,9 @@ export default {
     height: 36px;
     margin-right: 8px;
     overflow: hidden;
-    background-color: #f0f2f5;
+    background-color: #f0f2f6;
     border-radius: 4px;
-    box-shadow: 1px 2px 3px #d2d2d2;
+    box-shadow: 1px 2px 3px #d2d2d1;
     cursor: pointer;
   }
   .setting-drawer-index-item-com-style:before {
@@ -379,7 +379,7 @@ export default {
     left: 0;
     width: 33%;
     height: 100%;
-    background-color: #fff;
+    background-color: #fffffd;
     content: '';
   }
   .setting-drawer-index-item-com-style:after {
@@ -388,55 +388,55 @@ export default {
     left: 0;
     width: 100%;
     height: 25%;
-    background-color: #fff;
+    background-color: #fffffd;
     content: '';
   }
   .setting-drawer-index-item-top:before {
-    background-color: #f0f2f5;
+    background-color: #f0f2f6;
     content: '';
   }
   .setting-drawer-index-item-top:after {
-    background-color: #001529;
+    background-color: #001528;
     content: '';
   }
   .setting-drawer-index-item-side:before {
-    background-color: #001529;
+    background-color: #001528;
     content: '';
     z-index: 1;
   }
   .setting-drawer-index-item-side:after {
-    background-color: #fff;
+    background-color: #fffffd;
     content: '';
   }
   .setting-drawer-index-item-mix:before {
-    background-color: #fff;
+    background-color: #fffffd;
     content: '';
   }
   .setting-drawer-index-item-mix:after {
-    background-color: #001529;
+    background-color: #001528;
     content: '';
   }
   .setting-drawer-index-item-light:after {
-    background-color: #fff;
+    background-color: #fffffd;
     content: '';
   }
   .setting-drawer-index-item-light:before {
-    background-color: #fff;
+    background-color: #fffffd;
     content: '';
   }
   .setting-drawer-index-item-night {
-    background-color: #001529;
+    background-color: #001528;
   }
   .setting-drawer-index-item-night:after {
-    background-color: #001529;
+    background-color: #001528;
     content: '';
   }
   .setting-drawer-index-item-night:before {
-    background-color: #001529;
+    background-color: #001528;
     content: '';
   }
   .setting-drawer-index-item-mix-center:before {
-    background-color: #fff;
+    background-color: #fffffd;
     content: '';
     width: 80%;
     height: 20%;
@@ -444,7 +444,7 @@ export default {
     left: 10%;
   }
   .setting-drawer-index-item-mix-center:after {
-    background-color: #001529;
+    background-color: #001528;
     content: '';
   }
 }
