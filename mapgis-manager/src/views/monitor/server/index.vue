@@ -411,10 +411,11 @@ export default {
       }
 
       const ec = echarts
-      this.cpuEchart = ec.init(container1)
-      this.memoryEChart = ec.init(container2)
-      this.diskEChart = ec.init(container3)
-      this.networkEChart = ec.init(container4)
+      const echartTheme = this.theme === 'night' ? 'dark' : 'light'
+      this.cpuEchart = ec.init(container1, echartTheme)
+      this.memoryEChart = ec.init(container2, echartTheme)
+      this.diskEChart = ec.init(container3, echartTheme)
+      this.networkEChart = ec.init(container4, echartTheme)
       this.initEchartsCpuModule(this.cpuEchart)
       this.initEchartsMemoryModule(this.memoryEChart)
       this.initEchartsDiskModule(this.diskEChart)
@@ -546,6 +547,7 @@ export default {
         clearInterval(this.timeRangeMonitor)
         this.timeRangeMonitor = null
       }
+      this.onRefreshServerInfo()
     },
     handleTimeRangeSelectChange(value) {
       this.getServerInfoTimeRange()
@@ -611,6 +613,7 @@ export default {
       const lineColor = '#03a9f4'
       self.cpuRecords = []
       const option = {
+        backgroundColor: '',
         grid: {
           left: '2%',
           right: '3%',
@@ -747,6 +750,7 @@ export default {
       const lineColor = '#4CAF50'
       self.memoryRecords = []
       const option = {
+        backgroundColor: '',
         title: {
           text: this.$t('monitor.server.memory.usage'),
           subtext: '',
@@ -888,6 +892,7 @@ export default {
         writeData: []
       }
       const option = {
+        backgroundColor: '',
         title: {
           text: this.$t('monitor.server.disk.read.write.speed'),
           subtext: '',
@@ -1077,6 +1082,7 @@ export default {
       }
       // 设置参数
       const option = {
+        backgroundColor: '',
         title: {
           text: this.$t('monitor.server.network.trans.rate'),
           subtext: '',
