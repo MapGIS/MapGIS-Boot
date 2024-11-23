@@ -123,6 +123,17 @@ body {
   }
 }
 
+.ant-checkbox {
+  .ant-checkbox-inner {
+    background-color: @body-background;
+  }
+  &.ant-checkbox-checked {
+    .ant-checkbox-inner {
+      background-color: @primary-color;
+    }
+  }
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
