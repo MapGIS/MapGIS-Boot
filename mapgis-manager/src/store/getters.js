@@ -15,6 +15,8 @@ const getters = {
   permissions: state => state.user.permissions,
   userInfo: state => state.user.info,
   tenant: state => state.user.tenant,
+  isSysTenant: state => state.user.tenant.tenantId === 1,
+  isSysAdmin: state => state.user.info.userId === 1,
   addRouters: state => state.permission.addRouters,
   multiTab: state => state.app.multiTab,
   cachedViews: state => state.tagsView.cachedViews,
