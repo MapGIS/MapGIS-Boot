@@ -54,6 +54,37 @@ const MediaQueryEnum = {
   }
 }
 
+const getCurrentMenus = (layout, isMobile, menus, route) => {
+  if (layout !== 'mixmenu' || isMobile) {
+    if (layout === 'mixmenu-center') {
+      const firstMenus = []
+
+      menus.forEach(item => {
+        firstMenus.push({ ...item, children: null })
+      })
+      return firstMenus
+    }
+    return menus
+  }
+
+  const pathName = route.matched[1].name
+  let secondMenus = []
+  menus.forEach(item => {
+    if (pathName) {
+      !item.hidden && item.name === pathName && (secondMenus = item.children)
+    } else {
+      !item.hidden && (secondMenus = item.children)
+    }
+  })
+  return secondMenus
+}
+
+const getRealSiderWidth = (layout, isMobile, menus, route, siderWidth) => {
+  const currentMenus = getCurrentMenus(layout, isMobile, menus, route)
+
+  return currentMenus && currentMenus.length > 0 ? siderWidth : 0
+}
+
 const getPaddingLeft = (hasLeftPadding, collapsed = undefined, siderWidth) => {
   if (hasLeftPadding) {
     return collapsed ? 48 : siderWidth
@@ -81,6 +112,7 @@ const BasicLayout = {
       // theme,
       isMobile,
       collapsed,
+      menus,
       mediaQuery,
       handleMediaQuery,
       handleCollapse,
@@ -88,6 +120,8 @@ const BasicLayout = {
       fixSiderbar,
       i18nRender = defaultI18nRender
     } = props
+
+    const realSiderWidth = getRealSiderWidth(layout, isMobile, menus, content.parent.$route, siderWidth)
 
     const footerRender = getComponentFromProp(content, 'footerRender')
     const rightContentRender = getComponentFromProp(content, 'rightContentRender')
@@ -137,7 +171,9 @@ const BasicLayout = {
             <Layout
               class={[layout]}
               style={{
-                paddingLeft: hasSiderMenu ? `${getPaddingLeft(!!hasLeftPadding, collapsed, siderWidth)}px` : undefined,
+                paddingLeft: hasSiderMenu
+                  ? `${getPaddingLeft(!!hasLeftPadding, collapsed, realSiderWidth)}px`
+                  : undefined,
                 minHeight: '100vh'
               }}
             >

@@ -145,7 +145,8 @@ const SiderMenu = {
       headerDom = null
     }
     return (
-      this.currentMenus && (
+      this.currentMenus &&
+      this.currentMenus.length > 0 && (
         <Sider
           class={siderCls}
           breakpoint={'lg'}

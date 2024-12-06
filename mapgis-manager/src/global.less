@@ -134,6 +134,17 @@ body {
   }
 }
 
+.ant-radio-group-solid .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  color: #ffe !important;
+}
+
+.ant-radio-button-wrapper-disabled.ant-radio-button-wrapper-checked {
+  color: #ffe;
+  background-color: @modal-mask-bg !important;
+  border-color: #d9d9d9;
+  box-shadow: none;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
