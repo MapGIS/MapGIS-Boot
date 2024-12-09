@@ -46,7 +46,7 @@ public class SysUserGroupServiceImpl implements ISysUserGroupService {
      */
     @Override
     public List<SysUserGroup> selectSysUserGroupAll() {
-        return selectSysUserGroupList(new SysUserGroup());
+        return sysUserGroupMapper.selectSysUserGroupListNoUsers(new SysUserGroup());
     }
 
     /**

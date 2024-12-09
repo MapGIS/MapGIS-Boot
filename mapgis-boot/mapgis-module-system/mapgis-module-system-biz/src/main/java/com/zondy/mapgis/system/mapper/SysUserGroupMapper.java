@@ -28,6 +28,14 @@ public interface SysUserGroupMapper {
     public List<SysUserGroup> selectSysUserGroupList(SysUserGroup sysUserGroup);
 
     /**
+     * 查询用户组列表（不含用户列表）
+     *
+     * @param sysUserGroup 用户组
+     * @return 用户组集合
+     */
+    public List<SysUserGroup> selectSysUserGroupListNoUsers(SysUserGroup sysUserGroup);
+
+    /**
      * 根据用户ID查询用户组列表
      *
      * @param userId 用户Id
