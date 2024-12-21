@@ -1,6 +1,5 @@
 package com.zondy.mapgis.gen.domain;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.zondy.mapgis.common.core.constant.GenConstants;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.web.domain.TenantEntity;
@@ -144,7 +143,7 @@ public class GenTable extends TenantEntity {
     /**
      * 上级菜单ID字段
      */
-    private String parentMenuId;
+    private Long parentMenuId;
 
     /**
      * 上级菜单名称字段

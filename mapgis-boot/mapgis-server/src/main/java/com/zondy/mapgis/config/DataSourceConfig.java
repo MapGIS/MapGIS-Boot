@@ -1,10 +1,11 @@
 package com.zondy.mapgis.config;
 
 import com.baomidou.dynamic.datasource.DynamicRoutingDataSource;
-import com.baomidou.dynamic.datasource.creator.DruidDataSourceCreator;
-import com.baomidou.dynamic.datasource.spring.boot.autoconfigure.DataSourceProperty;
+import com.baomidou.dynamic.datasource.creator.DataSourceProperty;
+import com.baomidou.dynamic.datasource.creator.druid.DruidConfig;
+import com.baomidou.dynamic.datasource.creator.druid.DruidDataSourceCreator;
+import com.baomidou.dynamic.datasource.provider.DynamicDataSourceProvider;
 import com.baomidou.dynamic.datasource.spring.boot.autoconfigure.DynamicDataSourceProperties;
-import com.baomidou.dynamic.datasource.spring.boot.autoconfigure.druid.DruidConfig;
 import com.zondy.mapgis.common.core.utils.EnvUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.flywaydb.core.Flyway;
@@ -19,6 +20,7 @@ import javax.sql.DataSource;
 import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 
 /**
  * 数据源配置
@@ -52,8 +54,8 @@ public class DataSourceConfig {
 
     @Primary
     @Bean
-    public DataSource dataSource(DynamicDataSourceProperties properties) {
-        DynamicRoutingDataSource dynamicRoutingDataSource = new DynamicRoutingDataSource();
+    public DataSource dataSource(DynamicDataSourceProperties properties, List<DynamicDataSourceProvider> providers) {
+        DynamicRoutingDataSource dynamicRoutingDataSource = new DynamicRoutingDataSource(providers);
 
         dynamicRoutingDataSource.setPrimary(properties.getPrimary());
         dynamicRoutingDataSource.setStrict(properties.getStrict());

@@ -144,7 +144,7 @@
                     and to_date(time::text,'YYYY-MM-DD') &lt; to_date((current_timestamp-interval'90 day')::text,'YYYY-MM-DD')
                 </when>
                 <otherwise>
-                    and date_format(time,'%y%m%d') &lt; date_format(date_sub(sysdate(),INTERVAL 90 DAY),'%y%m%d')
+                    and date_format(time,'%Y%m%d') &lt; date_format(date_sub(sysdate(),INTERVAL 90 DAY),'%Y%m%d')
                 </otherwise>
             </choose>
         </where>
