@@ -21,6 +21,7 @@ import com.zondy.mapgis.system.api.service.ISysUserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.SerializationUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -54,7 +55,9 @@ public class SysProfileController extends BaseController {
     public AjaxResult profile() {
         LoginUser loginUser = SecurityUtils.getLoginUser();
         SysUser user = loginUser.getUser();
-        AjaxResult ajax = AjaxResult.success(user);
+        final SysUser cloneUser = SerializationUtils.clone(user);
+        cloneUser.setPassword(null);
+        AjaxResult ajax = AjaxResult.success(cloneUser);
         ajax.put("roleGroup", userService.selectUserRoleGroup(loginUser.getUsername()));
         ajax.put("postGroup", userService.selectUserPostGroup(loginUser.getUsername()));
         ajax.put("userGroup", userService.selectUserUserGroup(loginUser.getUsername()));
