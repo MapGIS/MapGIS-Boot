@@ -28,6 +28,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.ArrayUtils;
+import org.apache.commons.lang3.SerializationUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -129,7 +130,9 @@ public class SysUserController extends BaseController {
             tokenService.refreshToken(loginUser);
         }
         AjaxResult ajax = AjaxResult.success();
-        ajax.put("user", SecurityUtils.getLoginUser().getUser());
+        final SysUser cloneUser = SerializationUtils.clone(user);
+        cloneUser.setPassword(null);
+        ajax.put("user", cloneUser);
         ajax.put("roles", roles);
         ajax.put("permissions", permissions);
         ajax.put("tenant", tenantService.selectSysTenantByTenantId(user.getTenantId()));
