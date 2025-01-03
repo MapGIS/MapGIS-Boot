@@ -2,6 +2,8 @@ package com.zondy.mapgis.system.controller;
 
 import cn.hutool.core.util.StrUtil;
 import com.zondy.mapgis.common.controllerprefix.annotation.ManagerRestController;
+import com.zondy.mapgis.common.core.utils.JsonUtils;
+import com.zondy.mapgis.common.core.utils.MailUtils;
 import com.zondy.mapgis.common.core.utils.poi.ExcelUtil;
 import com.zondy.mapgis.common.core.web.controller.BaseController;
 import com.zondy.mapgis.common.core.web.domain.AjaxResult;
@@ -10,6 +12,7 @@ import com.zondy.mapgis.common.log.annotation.Log;
 import com.zondy.mapgis.common.log.enums.BusinessType;
 import com.zondy.mapgis.common.security.annotation.RequiresPermissions;
 import com.zondy.mapgis.common.security.utils.SecurityUtils;
+import com.zondy.mapgis.system.api.domain.SysEmailConfig;
 import com.zondy.mapgis.system.domain.SysConfig;
 import com.zondy.mapgis.system.service.ISysConfigService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -150,6 +153,23 @@ public class SysConfigController extends BaseController {
     @DeleteMapping("/refreshCache")
     public AjaxResult refreshCache() {
         configService.resetConfigCache();
+        return success();
+    }
+
+    /**
+     * 验证邮件服务器有效性
+     */
+    @Operation(summary = "验证邮件服务器有效性")
+    @PreAuthorize("@ss.hasPermi('system:config:edit')")
+    @RequiresPermissions("system:config:edit")
+    @PutMapping("/email/valid")
+    public AjaxResult emailValid(@Validated @RequestBody SysConfig emailConfig) {
+        SysEmailConfig sysEmailConfig = JsonUtils.parseObject(emailConfig.getConfigValue(), SysEmailConfig.class);
+        SysEmailConfig.SmtpServer smtpServer = sysEmailConfig.getSmtpServer();
+
+        MailUtils.testSend(MailUtils.buildMailAccount(smtpServer.getHost(),
+                smtpServer.getPort(), smtpServer.getSecureConnection(), smtpServer.getSenderEmail(),
+                smtpServer.getSenderName(), smtpServer.getUsername(), smtpServer.getPassword()));
         return success();
     }
 }

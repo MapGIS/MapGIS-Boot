@@ -16,5 +16,26 @@ export default {
   'security.config.whether.to.enable.failed.message': 'Whether To Display Login Failure Details',
   'security.config.whether.to.allow.simultaneous.login': 'Whether To Allow Simultaneous Login',
   'security.config.error.record.validity.period': 'Error Record Validity Period(min)',
-  'security.config.captcha.display.limit': 'Verification Code Display After N Errors'
+  'security.config.captcha.display.limit': 'Verification Code Display After N Errors',
+  'security.config.email.config': 'Email Config',
+  'security.config.email.smtp.server.config': 'SMTP Mail Server Config',
+  'security.config.email.stmp.server.host': 'SMTP Address',
+  'security.config.email.stmp.server.host.tip': 'For example: smtp.163.com',
+  'security.config.email.stmp.server.port': 'SMTP Port',
+  'security.config.email.stmp.server.port.tip':
+    'For example: 25 (usually used for unsecured protocol)、465 (used for SSL security protocol)、587 (used for STARTTLS security protocol)',
+  'security.config.email.stmp.server.sender.port.invalid': 'SMTP port is invalid',
+  'security.config.email.stmp.server.secure.connection': 'Security Protocol',
+  'security.config.email.stmp.server.secure.connection.none': 'NONE',
+  'security.config.email.stmp.server.secure.connection.ssl': 'SSL',
+  'security.config.email.stmp.server.secure.connection.starttls': 'STARTTLS',
+  'security.config.email.stmp.server.sender.email': 'Sender Email Address',
+  'security.config.email.stmp.server.sender.email.invalid': 'Invalid email address',
+  'security.config.email.stmp.server.sender.name': 'Sender Display Name',
+  'security.config.email.stmp.server.username': 'Username',
+  'security.config.email.stmp.server.password': 'Password',
+  'security.config.email.stmp.server.password.tip':
+    'Note: Some email addresses require separate authorization passwords for SMTP services, such as QQ and 163',
+  'security.config.email.stmp.server.check': 'Verify Validity',
+  'security.config.email.stmp.server.check.success': 'Verificate Success'
 }

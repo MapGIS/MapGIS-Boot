@@ -91,6 +91,11 @@
             <groupId>cn.hutool</groupId>
             <artifactId>hutool-setting</artifactId>
         </dependency>
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-extra</artifactId>
+            <optional>true</optional>
+        </dependency>
 
         <!-- swagger annotations-->
         <dependency>

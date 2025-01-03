@@ -16,5 +16,25 @@ export default {
   'security.config.whether.to.enable.failed.message': '是否显示登录失败详情',
   'security.config.whether.to.allow.simultaneous.login': '是否允许同时登录',
   'security.config.error.record.validity.period': '失败记录有效期（分钟）',
-  'security.config.captcha.display.limit': '连续失败N次显示验证码'
+  'security.config.captcha.display.limit': '连续失败N次显示验证码',
+  'security.config.email.config': '邮件配置',
+  'security.config.email.smtp.server.config': 'SMTP 邮件服务器配置',
+  'security.config.email.stmp.server.host': 'SMTP 地址',
+  'security.config.email.stmp.server.host.tip': '例如：smtp.163.com',
+  'security.config.email.stmp.server.port': 'SMTP 端口',
+  'security.config.email.stmp.server.port.tip':
+    '例如：25（通常用于无安全协议）、465（用于SSL安全协议）、587（用于STARTTLS安全协议）',
+  'security.config.email.stmp.server.sender.port.invalid': 'SMTP 端口无效',
+  'security.config.email.stmp.server.secure.connection': '安全协议',
+  'security.config.email.stmp.server.secure.connection.none': '无',
+  'security.config.email.stmp.server.secure.connection.ssl': 'SSL',
+  'security.config.email.stmp.server.secure.connection.starttls': 'STARTTLS',
+  'security.config.email.stmp.server.sender.email': '发件人邮箱地址',
+  'security.config.email.stmp.server.sender.email.invalid': '邮箱地址无效',
+  'security.config.email.stmp.server.sender.name': '发件人显示名称',
+  'security.config.email.stmp.server.username': '用户账号',
+  'security.config.email.stmp.server.password': '用户密码',
+  'security.config.email.stmp.server.password.tip': '注意：某些邮箱需要为SMTP服务单独设置授权密码，如QQ和163等',
+  'security.config.email.stmp.server.check': '验证有效性',
+  'security.config.email.stmp.server.check.success': '验证成功'
 }

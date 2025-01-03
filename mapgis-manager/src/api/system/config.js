@@ -82,3 +82,12 @@ export function getSystemConfig() {
     method: 'get'
   })
 }
+
+// 验证邮件服务器有效性
+export function emailValid(data) {
+  return request({
+    url: `${window._CONFIG['apiPathManagerPrefix']}/system/config/email/valid`,
+    method: 'put',
+    data: data
+  })
+}

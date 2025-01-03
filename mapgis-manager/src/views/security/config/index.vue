@@ -3,7 +3,13 @@
     <a-card :bordered="false" :bodyStyle="{ height: '100%' }" :style="{ height: '100%' }">
       <div class="security-settings-info-main" :class="{ mobile: isMobile }">
         <div class="security-settings-info-left">
-          <a-menu :mode="isMobile ? 'horizontal' : 'inline'" v-model="currentKey" :style="{ border: '0' }" type="inner">
+          <a-menu
+            :mode="isMobile ? 'horizontal' : 'inline'"
+            v-model="currentKey"
+            :style="{ border: '0' }"
+            type="inner"
+            @click="handleMenuClick"
+          >
             <a-menu-item v-for="item in configItems" :key="item.key">
               {{ item.title }}
             </a-menu-item>
@@ -27,6 +33,7 @@ import InitPasswordConfig from './InitPasswordConfig'
 import RegisterUserConfig from './RegisterUserConfig'
 import PasswordProtectedConfig from './PasswordProtectedConfig'
 import UserLoginConfig from './UserLoginConfig.vue'
+import EmailConfig from './EmailConfig'
 
 export default {
   name: 'SecurityConfig',
@@ -34,7 +41,8 @@ export default {
     InitPasswordConfig,
     RegisterUserConfig,
     PasswordProtectedConfig,
-    UserLoginConfig
+    UserLoginConfig,
+    EmailConfig
   },
   mixins: [baseMixin],
   data() {
@@ -61,7 +69,8 @@ export default {
           component: 'RegisterUserConfig',
           enabled: true
         },
-        { title: this.$t('security.config.user.login.config'), key: 'userLogin', component: 'UserLoginConfig' }
+        { title: this.$t('security.config.user.login.config'), key: 'userLogin', component: 'UserLoginConfig' },
+        { title: this.$t('security.config.email.config'), key: 'email', component: 'EmailConfig' }
       ].filter(item => {
         return !(item.enabled !== undefined && item.enabled === false)
       })
@@ -71,6 +80,33 @@ export default {
         return this.currentKey.indexOf(config.key) > -1
       })
       return currnetConfig.title
+    }
+  },
+  watch: {
+    // 监听变化
+    '$route.query.activeName': {
+      deep: true,
+      immediate: true,
+      handler(activeName) {
+        if (
+          activeName === undefined &&
+          !['passwordProtected', 'initPassword', 'registerUser', 'userLogin', 'email'].includes(activeName)
+        ) {
+          return
+        }
+        this.handleMenuClick({ key: activeName })
+      }
+    }
+  },
+  methods: {
+    handleMenuClick({ key }) {
+      this.currentKey = [key]
+      this.$router.push({
+        path: '/security/securityConfig',
+        query: {
+          activeName: key
+        }
+      })
     }
   }
 }
