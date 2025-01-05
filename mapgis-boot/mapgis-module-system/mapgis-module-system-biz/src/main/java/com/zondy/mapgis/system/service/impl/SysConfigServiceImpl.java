@@ -8,10 +8,12 @@ import com.zondy.mapgis.common.core.constant.UserConstants;
 import com.zondy.mapgis.common.core.exception.ServiceException;
 import com.zondy.mapgis.common.core.text.Convert;
 import com.zondy.mapgis.common.core.utils.StringUtils;
+import com.zondy.mapgis.common.core.utils.spring.SpringUtils;
 import com.zondy.mapgis.system.api.event.SysEventConstants;
 import com.zondy.mapgis.system.api.event.SysEventPublisher;
 import com.zondy.mapgis.system.domain.SysConfig;
 import com.zondy.mapgis.system.mapper.SysConfigMapper;
+import com.zondy.mapgis.system.schedule.LogEmailAlertingScheduleTask;
 import com.zondy.mapgis.system.service.ISysConfigService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -163,6 +165,11 @@ public class SysConfigServiceImpl implements ISysConfigService {
             message.put(Constants.REDIS_LISTENER_NAME, Constants.UPDATE_HTTP_ACCESS_LOG_CONFIG_LISTENER);
             cacheService.convertAndSend(Constants.REDIS_TOPIC_NAME, message);
         } else {
+            if (config.getConfigKey().equals(ConfigConstants.CONFIG_KEY_MONITOR)) {
+                // 监控配置修改，需要重新启动日志邮件通知任务
+                SpringUtils.getBean(LogEmailAlertingScheduleTask.class).restart();
+            }
+
             // 需要通知系统配置更新（单体版有效）
             sysEventPublisher.publishConfigEvent(SysEventConstants.UPDATE_SYS_CONFIG, config.getConfigKey());
 

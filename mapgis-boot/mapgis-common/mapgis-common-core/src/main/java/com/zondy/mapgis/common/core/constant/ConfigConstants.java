@@ -50,4 +50,14 @@ public class ConfigConstants {
      * 日志配置
      */
     public final static String CONFIG_KEY_LOG = "log";
+
+    /**
+     * 邮件配置
+     */
+    public final static String CONFIG_KEY_SECURITY_EMAIL = "security.email";
+
+    /**
+     * 监控配置
+     */
+    public final static String CONFIG_KEY_MONITOR = "monitor";
 }
