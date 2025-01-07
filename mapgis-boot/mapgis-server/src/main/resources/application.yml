@@ -218,6 +218,7 @@ tenant:
     - sys_http_access
     - gen_table
     - gen_table_column
+    - sys_heart_beat
 
 # 本地文件上传
 file:

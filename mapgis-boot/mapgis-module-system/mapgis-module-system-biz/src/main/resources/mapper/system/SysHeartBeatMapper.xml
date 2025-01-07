@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zondy.mapgis.system.mapper.SysHeartBeatMapper">
+
+    <resultMap type="SysHeartBeat" id="SysHeartBeatResult">
+        <result property="heartBeatId" column="heart_beat_id"/>
+        <result property="projectPath" column="project_path"/>
+        <result property="serverIp" column="server_ip"/>
+        <result property="processNo" column="process_no"/>
+        <result property="processStartTime" column="process_start_time"/>
+        <result property="heartBeatTime" column="heart_beat_time"/>
+    </resultMap>
+
+    <select id="selectHeartBeatList" parameterType="java.util.Map" resultMap="SysHeartBeatResult">
+        select * from sys_heart_beat
+        <where>
+            <if test="beginTime != null and beginTime != ''"><!-- 开始时间检索 -->
+                <choose>
+                    <when test="_databaseId == 'sqlite'">
+                        and heart_beat_time &gt;= #{beginTime}
+                    </when>
+                    <when test="_databaseId == 'postgresql'">
+                        and to_date(heart_beat_time::text,'YYYY-MM-DD HH24:MI:SS') &gt;= to_date(#{beginTime},'YYYY-MM-DD HH24:MI:SS')
+                    </when>
+                    <otherwise>
+                        and date_format(heart_beat_time,'%y%m%d %H:%i:%S') &gt;= date_format(#{beginTime},'%y%m%d %H:%i:%S')
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="endTime != null and endTime != ''"><!-- 结束时间检索 -->
+                <choose>
+                    <when test="_databaseId == 'sqlite'">
+                        and heart_beat_time &lt;= #{endTime}
+                    </when>
+                    <when test="_databaseId == 'postgresql'">
+                        and to_date(heart_beat_time::text,'YYYY-MM-DD HH24:MI:SS') &lt;= to_date(#{endTime},'YYYY-MM-DD HH24:MI:SS')
+                    </when>
+                    <otherwise>
+                        and date_format(heart_beat_time,'%y%m%d %H:%i:%S') &lt;= date_format(#{endTime},'%y%m%d %H:%i:%S')
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="searchName != null and searchName != ''">
+                <bind name="searchName_like" value="'%' + searchName + '%'"/>
+                AND (project_path like #{searchName_like} or server_ip like #{searchName_like} or process_no like #{searchName_like})
+            </if>
+        </where>
+        order by heart_beat_time desc
+    </select>
+</mapper>

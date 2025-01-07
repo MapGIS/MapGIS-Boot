@@ -134,6 +134,7 @@ tenant:
     - sys_disk
     - sys_network
     - sys_http_access
+    - sys_heart_beat
 
 # 日志配置
 logging:
