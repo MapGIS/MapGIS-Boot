@@ -47,8 +47,8 @@ public class SysServiceProxy {
         return loginUserResult.getData();
     }
 
-    public boolean registerUserInfo(SysUser sysUser) {
-        R<Boolean> registerResult = sysServiceApi.registerUserInfo(sysUser, SecurityConstants.INNER);
+    public boolean registerUserInfo(SysUser sysUser, Boolean exemptCheck) {
+        R<Boolean> registerResult = sysServiceApi.registerUserInfo(sysUser, exemptCheck, SecurityConstants.INNER);
 
         if (R.FAIL == registerResult.getCode()) {
             throw new ServiceException(registerResult.getMsg());

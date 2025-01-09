@@ -3,7 +3,7 @@
     <h3>
       <span>{{ $t('register') }}</span>
     </h3>
-    <a-form-model ref="form" :model="form" :rules="rules">
+    <a-form-model ref="form" :model="form" :rules="realRules">
       <a-alert
         v-if="isRegisterError"
         type="error"
@@ -33,6 +33,24 @@
           :placeholder="$t('sk.confirm')"
           :maxLength="20"
         />
+      </a-form-model-item>
+      <a-form-model-item v-if="registerConfig.enabledNickname" prop="nickname">
+        <a-input v-model="form.nickname" :placeholder="$t('user.nickname')" />
+      </a-form-model-item>
+      <a-form-model-item v-if="registerConfig.enabledDepartment" prop="deptId">
+        <a-tree-select
+          v-model="form.deptId"
+          style="width: 100%"
+          :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }"
+          :tree-data="registerConfig.departments"
+          :placeholder="$t('department')"
+          :replaceFields="replaceFields"
+          tree-default-expand-all
+        >
+        </a-tree-select>
+      </a-form-model-item>
+      <a-form-model-item v-if="registerConfig.enabledEmail" prop="email">
+        <a-input v-model="form.email" :placeholder="$t('email')" />
       </a-form-model-item>
       <a-row :gutter="16" v-if="loginConfig.captchaEnabled">
         <a-col class="gutter-row" :span="16">
@@ -110,7 +128,10 @@ export default {
         password: undefined,
         confirmPassword: undefined,
         code: undefined,
-        uuid: undefined
+        uuid: undefined,
+        nickname: undefined,
+        deptId: undefined,
+        email: undefined
       },
       rules: {
         username: [
@@ -134,12 +155,61 @@ export default {
       },
       registerBtn: false,
       registering: false,
-      loginConfig: {}
+      registerConfig: {
+        enabled: false,
+        enabledCheck: false,
+        enabledNickname: false,
+        enabledNicknameRequired: false,
+        enabledDepartment: false,
+        enabledDepartmentRequired: false,
+        enabledEmail: false,
+        enabledEmailRequired: false,
+        departments: []
+      },
+      loginConfig: {},
+      replaceFields: {
+        children: 'children',
+        title: 'label',
+        key: 'id',
+        value: 'id'
+      }
     }
   },
-  computed: {},
+  computed: {
+    realRules() {
+      const rules = { ...this.rules }
+
+      this.$set(rules, 'nickname', [
+        {
+          required: this.registerConfig.enabledNicknameRequired,
+          message: this.$t('please.prefix.input', { content: this.$t('user.nickname') }),
+          trigger: 'blur'
+        }
+      ])
+
+      this.$set(rules, 'deptId', [
+        {
+          required: this.registerConfig.enabledDepartmentRequired,
+          message: this.$t('please.prefix.select', { content: this.$t('department') }),
+          trigger: 'blur'
+        }
+      ])
+
+      this.$set(rules, 'email', [
+        {
+          type: 'email',
+          required: this.registerConfig.enabledEmailRequired,
+          message: this.$t('please.input.correct.email'),
+          trigger: ['blur', 'change']
+        }
+      ])
+
+      return rules
+    }
+  },
   created() {},
   mounted() {
+    this.registerConfig = this.systemConfig.registerConfig
     this.loginConfig = this.systemConfig.loginConfig
     if (this.loginConfig.captchaEnabled) {
       this.getCode()
@@ -177,7 +247,9 @@ export default {
       this.$router.push({ path: '/login' })
       // 延迟 1 秒显示欢迎信息
       const username = this.form.username
-      const message = this.$t('user.register.success', { username: username })
+      const message = this.registerConfig.enabledCheck
+        ? this.$t('user.register.success.check', { username: username })
+        : this.$t('user.register.success', { username: username })
       setTimeout(() => {
         this.$notification.success({
           message: message

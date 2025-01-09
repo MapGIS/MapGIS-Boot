@@ -16,4 +16,19 @@ public class RegisterBody extends LoginBody {
      * 确认密码，注册用户确认密码时
      */
     private String confirmPassword;
+
+    /**
+     * 昵称名称
+     */
+    private String nickname;
+
+    /**
+     * 部门ID
+     */
+    private Long deptId;
+
+    /**
+     * 邮箱
+     */
+    private String email;
 }

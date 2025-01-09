@@ -15,6 +15,7 @@ import com.zondy.mapgis.system.api.domain.SysLoginConfig;
 import com.zondy.mapgis.system.api.domain.SysRegisterConfig;
 import com.zondy.mapgis.system.service.ISysAuthConfigService;
 import com.zondy.mapgis.system.service.ISysConfigService;
+import com.zondy.mapgis.system.service.ISysDeptService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -37,6 +38,8 @@ public class SysWebConfigController {
     private final ISysConfigService configService;
 
     private final ISysAuthConfigService authConfigService;
+
+    private final ISysDeptService deptService;
 
     private final ApiPathProperties apiPathProperties;
 
@@ -109,6 +112,18 @@ public class SysWebConfigController {
 
         if (StringUtils.isNotNull(sysRegisterConfig)) {
             registerConfig.put("enabled", sysRegisterConfig.getEnabled());
+            registerConfig.put("enabledCheck", sysRegisterConfig.getEnabledCheck());
+            registerConfig.put("enabledEmailNotification", sysRegisterConfig.getEnabledEmailNotification());
+            registerConfig.put("enabledNickname", sysRegisterConfig.getEnabledNickname());
+            registerConfig.put("enabledNicknameRequired", sysRegisterConfig.getEnabledNicknameRequired());
+            registerConfig.put("enabledDepartment", sysRegisterConfig.getEnabledDepartment());
+            registerConfig.put("enabledDepartmentRequired", sysRegisterConfig.getEnabledDepartmentRequired());
+            registerConfig.put("enabledEmail", sysRegisterConfig.getEnabledEmail());
+            registerConfig.put("enabledEmailRequired", sysRegisterConfig.getEnabledEmailRequired());
+
+            if (sysRegisterConfig.getEnabledDepartment()) {
+                registerConfig.put("departments", deptService.selectAllDeptTreeList());
+            }
         }
 
         return registerConfig;

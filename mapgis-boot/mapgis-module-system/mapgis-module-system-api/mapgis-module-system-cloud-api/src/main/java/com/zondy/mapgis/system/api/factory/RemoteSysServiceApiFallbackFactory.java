@@ -35,7 +35,7 @@ public class RemoteSysServiceApiFallbackFactory implements FallbackFactory<ISysS
             }
 
             @Override
-            public R<Boolean> registerUserInfo(SysUser sysUser, String source) {
+            public R<Boolean> registerUserInfo(SysUser sysUser, Boolean exemptCheck, String source) {
                 return R.fail("注册用户失败:" + throwable.getMessage());
             }
 

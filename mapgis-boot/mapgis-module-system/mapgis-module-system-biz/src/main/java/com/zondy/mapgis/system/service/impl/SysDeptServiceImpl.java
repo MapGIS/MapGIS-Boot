@@ -60,6 +60,16 @@ public class SysDeptServiceImpl implements ISysDeptService {
     }
 
     /**
+     * 查询部门树全部结构信息
+     *
+     * @return 部门树信息集合
+     */
+    public List<TreeSelect> selectAllDeptTreeList() {
+        List<SysDept> depts = deptMapper.selectDeptList(new SysDept());
+        return buildDeptTreeSelect(depts);
+    }
+
+    /**
      * 构建前端所需要树结构
      *
      * @param depts 部门列表

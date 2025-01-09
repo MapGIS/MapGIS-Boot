@@ -36,5 +36,14 @@ export default {
   'security.config.email.stmp.server.password': '用户密码',
   'security.config.email.stmp.server.password.tip': '注意：某些邮箱需要为SMTP服务单独设置授权密码，如QQ和163等',
   'security.config.email.stmp.server.check': '验证有效性',
-  'security.config.email.stmp.server.check.success': '验证成功'
+  'security.config.email.stmp.server.check.success': '验证成功',
+  'security.config.register.whether.to.enable.check': '是否启用注册用户审核',
+  'security.config.register.whether.to.enable.check.help': '启用注册用户审核后，注册的用户只有审核通过后才能使用',
+  'security.config.register.whether.to.enable.email.notification': '是否邮件通知审核结果',
+  'security.config.register.whether.to.enable.department': '是否填写部门',
+  'security.config.register.whether.to.enable.department.required': '部门是否必填：',
+  'security.config.register.whether.to.enable.email': '是否填写邮箱',
+  'security.config.register.whether.to.enable.email.required': '邮箱是否必填：',
+  'security.config.register.whether.to.enable.nickname': '是否填写昵称',
+  'security.config.register.whether.to.enable.nickname.required': '昵称是否必填：'
 }

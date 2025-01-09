@@ -149,9 +149,8 @@ public abstract class BaseLoginService {
         beforeRegister(registerBody);
 
         // 用户名和密码
-        String username = registerBody.getUsername(), password = registerBody.getPassword();
+        String username = registerBody.getUsername();
         SysRegisterConfig sysRegisterConfig = sysServiceProxy.getRegisterConfig();
-        Long[] roleIds = sysRegisterConfig.getDefaultRoleIds();
 
         // 检测是否开启注册功能
         if (!sysRegisterConfig.getEnabled()) {
@@ -159,7 +158,7 @@ public abstract class BaseLoginService {
         }
 
         // 注册
-        register(username, password, null, roleIds);
+        registerTestCheck(sysRegisterConfig, registerBody);
 
         // 注册之后操作
         afterSuccessRegister(username);
@@ -180,9 +179,25 @@ public abstract class BaseLoginService {
     }
 
     /**
+     * 带有部门和邮箱的注册
+     */
+    public void registerTestCheck(SysRegisterConfig sysRegisterConfig, RegisterBody registerBody) {
+        register(registerBody.getUsername(), registerBody.getPassword(), null, sysRegisterConfig.getDefaultRoleIds(),
+                registerBody.getNickname(), registerBody.getDeptId(), registerBody.getEmail(), !sysRegisterConfig.getEnabledCheck());
+    }
+
+    /**
      * 注册
      */
     public void register(String username, String password, Long[] userGroupsIds, Long[] roleIds) {
+        register(username, password, userGroupsIds, roleIds, null, null, null, true);
+    }
+
+    /**
+     * 注册
+     */
+    public void register(String username, String password, Long[] userGroupsIds, Long[] roleIds, String nickname, Long deptId, String email,
+                         Boolean exemptCheck) {
         // 用户名或密码为空 错误
         if (StringUtils.isAnyBlank(username, password)) {
             throw new ServiceException(MessageUtils.message("user.not.null"));
@@ -199,7 +214,7 @@ public abstract class BaseLoginService {
         // 注册用户信息
         SysUser sysUser = new SysUser();
         sysUser.setUserName(username);
-        sysUser.setNickName(username);
+        sysUser.setNickName(StringUtils.isNotBlank(nickname) ? nickname : username);
         sysUser.setPassword(getEncryptPassword(password));
         if (!StringUtils.isEmpty(userGroupsIds)) {
             sysUser.setUserGroupIds(userGroupsIds);
@@ -209,7 +224,15 @@ public abstract class BaseLoginService {
             sysUser.setRoleIds(roleIds);
         }
 
-        sysServiceProxy.registerUserInfo(sysUser);
+        if (StringUtils.isNotNull(deptId)) {
+            sysUser.setDeptId(deptId);
+        }
+
+        if (StringUtils.isNotBlank(email)) {
+            sysUser.setEmail(email);
+        }
+
+        sysServiceProxy.registerUserInfo(sysUser, exemptCheck);
     }
 
     /**

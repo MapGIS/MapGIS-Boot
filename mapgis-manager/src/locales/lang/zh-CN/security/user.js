@@ -12,5 +12,13 @@ export default {
   'security.user.upload.types.desc': '支持单个上传，也可以点击后选择文件上传',
   'security.user.whether.to.update.existed.user.data': '是否更新已经存在的用户数据',
   'security.user.download.template': '下载模板',
-  'security.user.user.import': '用户导入'
+  'security.user.user.import': '用户导入',
+  'security.user.check.approved': '审核通过',
+  'security.user.check.approved.success': '审核通过成功',
+  'security.user.check.approved.tip': '确认要将当前选择项审核通过？',
+  'security.user.check.reject': '驳回',
+  'security.user.check.reject.success': '驳回成功',
+  'security.user.check.reject.reason': '驳回意见',
+  'security.user.check.pending.department': '预加入部门',
+  'security.user.check.registration.time': '注册时间'
 }

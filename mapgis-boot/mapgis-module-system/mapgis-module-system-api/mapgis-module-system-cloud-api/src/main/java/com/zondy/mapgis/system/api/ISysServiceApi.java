@@ -32,12 +32,14 @@ public interface ISysServiceApi {
     /**
      * 注册用户信息
      *
-     * @param sysUser 用户信息
-     * @param source  请求来源
+     * @param sysUser     用户信息
+     * @param exemptCheck 是否免审
+     * @param source      请求来源
      * @return 结果
      */
     @PostMapping("/system/api/user/register")
-    public R<Boolean> registerUserInfo(@RequestBody SysUser sysUser, @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
+    public R<Boolean> registerUserInfo(@RequestBody SysUser sysUser, @RequestParam("exemptCheck") Boolean exemptCheck,
+                                       @RequestHeader(SecurityConstants.FROM_SOURCE) String source);
 
     /**
      * 修改用户信息

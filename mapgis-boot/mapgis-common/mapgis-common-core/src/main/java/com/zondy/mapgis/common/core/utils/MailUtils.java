@@ -79,6 +79,6 @@ public class MailUtils {
     }
 
     public static void testSend(MailAccount account) {
-        send(account, account.getFrom(), "SMTP 服务器配置有效性测试", "恭喜，SMTP 服务器配置通过有效性测试！", false);
+        send(account, account.getFrom(), "MapGIS Boot - SMTP 服务器配置有效性测试", "恭喜，SMTP 服务器配置通过有效性测试！", false);
     }
 }

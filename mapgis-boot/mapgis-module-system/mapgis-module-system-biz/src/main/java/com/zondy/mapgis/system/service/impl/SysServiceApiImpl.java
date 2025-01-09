@@ -1,6 +1,8 @@
 package com.zondy.mapgis.system.service.impl;
 
+import com.zondy.mapgis.common.core.constant.ConfigConstants;
 import com.zondy.mapgis.common.core.domain.R;
+import com.zondy.mapgis.common.core.utils.JsonUtils;
 import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.meter.context.MetricContext;
 import com.zondy.mapgis.common.security.utils.SecurityUtils;
@@ -9,10 +11,7 @@ import com.zondy.mapgis.system.api.domain.*;
 import com.zondy.mapgis.system.api.model.LoginUser;
 import com.zondy.mapgis.system.api.service.*;
 import com.zondy.mapgis.system.domain.SysConfig;
-import com.zondy.mapgis.system.service.ISysAuthConfigService;
-import com.zondy.mapgis.system.service.ISysAuthUserService;
-import com.zondy.mapgis.system.service.ISysConfigService;
-import com.zondy.mapgis.system.service.ISysServerMonitorService;
+import com.zondy.mapgis.system.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -64,6 +63,9 @@ public class SysServiceApiImpl implements ISysServiceApi {
     @Autowired
     private ISysTenantService tenantService;
 
+    @Autowired
+    private ISysRegisteredUserService registeredUserService;
+
     @Override
     public R<LoginUser> getUserInfo(String username, String source) {
         SysUser sysUser = userService.selectUserByUserName(username);
@@ -86,12 +88,28 @@ public class SysServiceApiImpl implements ISysServiceApi {
     }
 
     @Override
-    public R<Boolean> registerUserInfo(SysUser sysUser, String source) {
+    public R<Boolean> registerUserInfo(SysUser sysUser, Boolean exemptCheck, String source) {
         String username = sysUser.getUserName();
 
         if (!userService.checkUserNameUnique(sysUser)) {
             return R.fail("保存用户'" + username + "'失败，注册账号已存在");
         }
+
+        // 如果不是免审，需要先判断，是否需要审核，如果需要，就放入到注册用户审核列表中
+        String strConfig = configService.selectConfigValueByKey(ConfigConstants.CONFIG_KEY_SECURITY_REGISTER);
+        SysRegisterConfig sysRegisterConfig = JsonUtils.parseObject(strConfig, SysRegisterConfig.class);
+
+        if (!exemptCheck && sysRegisterConfig.getEnabledCheck()) {
+            if (!registeredUserService.checkUserNameUnique(sysUser)) {
+                return R.fail("保存用户'" + username + "'失败，注册账号已存在");
+            }
+
+            boolean registerResult = registeredUserService.registerUser(sysUser);
+
+            return R.ok(registerResult);
+        }
+
+        // 如果免审，就直接新增用户
         boolean registerResult = userService.registerUser(sysUser);
 
         if (registerResult) {

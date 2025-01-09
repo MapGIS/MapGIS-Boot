@@ -26,11 +26,12 @@ public interface ISysServiceApi {
     /**
      * 注册用户信息
      *
-     * @param sysUser 用户信息
-     * @param source  请求来源
+     * @param sysUser     用户信息
+     * @param exemptCheck 是否免审
+     * @param source      请求来源
      * @return 结果
      */
-    public R<Boolean> registerUserInfo(SysUser sysUser, String source);
+    public R<Boolean> registerUserInfo(SysUser sysUser, Boolean exemptCheck, String source);
 
     /**
      * 修改用户信息

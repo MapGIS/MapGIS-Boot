@@ -37,5 +37,15 @@ export default {
   'security.config.email.stmp.server.password.tip':
     'Note: Some email addresses require separate authorization passwords for SMTP services, such as QQ and 163',
   'security.config.email.stmp.server.check': 'Verify Validity',
-  'security.config.email.stmp.server.check.success': 'Verificate Success'
+  'security.config.email.stmp.server.check.success': 'Verificate Success',
+  'security.config.register.whether.to.enable.check': 'Is Enable Registered User Check',
+  'security.config.register.whether.to.enable.check.help':
+    'After enabled registered user check, registered users can only use it after passing the check',
+  'security.config.register.whether.to.enable.email.notification': 'Is Enable Email Notifity Result',
+  'security.config.register.whether.to.enable.department': 'Whether To Enable Fill Department',
+  'security.config.register.whether.to.enable.department.required': 'Is The Department Required：',
+  'security.config.register.whether.to.enable.email': 'Whether To Enable Fill Email',
+  'security.config.register.whether.to.enable.email.required': 'Is The Email Required：',
+  'security.config.register.whether.to.enable.nickname': 'Whether To Enable Fill NickName',
+  'security.config.register.whether.to.enable.nickname.required': 'Is The NickName Required：'
 }

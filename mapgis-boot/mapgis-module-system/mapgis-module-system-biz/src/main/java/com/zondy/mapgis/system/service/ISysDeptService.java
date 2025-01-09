@@ -29,6 +29,13 @@ public interface ISysDeptService {
     public List<TreeSelect> selectDeptTreeList(SysDept dept);
 
     /**
+     * 查询部门树全部结构信息
+     *
+     * @return 部门树信息集合
+     */
+    public List<TreeSelect> selectAllDeptTreeList();
+
+    /**
      * 构建前端所需要树结构
      *
      * @param depts 部门列表

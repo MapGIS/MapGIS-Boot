@@ -12,5 +12,13 @@ export default {
   'security.user.upload.types.desc': 'Support single upload, or click to select file upload',
   'security.user.whether.to.update.existed.user.data': 'Whether to update existed user data',
   'security.user.download.template': 'Download Template',
-  'security.user.user.import': 'User Import'
+  'security.user.user.import': 'User Import',
+  'security.user.check.approved': 'Approved',
+  'security.user.check.approved.success': 'Approved Success',
+  'security.user.check.approved.tip': 'Are you sure you want to approve the current selection?',
+  'security.user.check.reject': 'Reject',
+  'security.user.check.reject.success': 'Reject Success',
+  'security.user.check.reject.reason': 'Reject Reason',
+  'security.user.check.pending.department': 'Pending Department',
+  'security.user.check.registration.time': 'Registration time'
 }

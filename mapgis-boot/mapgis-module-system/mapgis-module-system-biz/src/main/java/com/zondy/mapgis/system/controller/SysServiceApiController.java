@@ -39,8 +39,8 @@ public class SysServiceApiController extends BaseController {
      */
     @InnerAuth
     @PostMapping("/user/register")
-    public R<Boolean> registerUserInfo(@RequestBody SysUser sysUser) {
-        return sysServiceApi.registerUserInfo(sysUser, "");
+    public R<Boolean> registerUserInfo(@RequestBody SysUser sysUser, @RequestParam("exemptCheck") Boolean exemptCheck) {
+        return sysServiceApi.registerUserInfo(sysUser, exemptCheck, "");
     }
 
     /**

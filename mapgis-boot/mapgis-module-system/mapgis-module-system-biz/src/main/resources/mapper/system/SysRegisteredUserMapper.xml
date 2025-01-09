@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zondy.mapgis.system.mapper.SysRegisteredUserMapper">
+
+    <resultMap type="SysRegisteredUser" id="SysRegisteredUserResult">
+        <result property="registeredUserId" column="registered_user_id"/>
+        <result property="registeredUserName" column="registered_user_name"/>
+        <result property="registeredNickName" column="registered_nick_name"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="registeredInfo" column="registered_info"/>
+        <result property="checkStatus" column="check_status"/>
+        <result property="checkUser" column="check_user"/>
+        <result property="checkInfo" column="check_info"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="tenantId" column="tenant_id"/>
+    </resultMap>
+
+    <select id="selectListByDataScope" parameterType="SysRegisteredUser" resultMap="SysRegisteredUserResult">
+        select *
+        from sys_registered_user r
+            ${ew.getCustomSqlSegment}
+    </select>
+
+    <select id="checkUserNameUnique" parameterType="String" resultMap="SysRegisteredUserResult">
+        select registered_user_id, registered_user_name
+        from sys_registered_user
+        where registered_user_name = #{userName}
+          and check_status != 2 limit 1
+    </select>
+</mapper>
