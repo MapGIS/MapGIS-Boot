@@ -23,7 +23,7 @@ ADD_DATE=$6
 CURRENT_DIR=$(cd `dirname $0`; pwd)
 PLATFORM_NAME=${IMAGE_OS_NAME}-${IMAGE_ARCH}
 MAPGIS_PRODUCT_NAME=mapgis-cloud-xxx
-VERSION=10.7.0.10
+VERSION=10.7.6.10
 
 # 本地包安装后的位置
 INSTALL_DIR=${CURRENT_DIR}/../install-cloud

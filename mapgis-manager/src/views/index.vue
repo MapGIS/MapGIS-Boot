@@ -45,6 +45,10 @@ export default {
     return {
       updateLogs: [
         {
+          time: '2025年8月',
+          description: 'MapGIS Boot v10.7.6.10 发布'
+        },
+        {
           time: '2024年10月',
           description: 'MapGIS Boot v10.7.0.10 发布'
         },

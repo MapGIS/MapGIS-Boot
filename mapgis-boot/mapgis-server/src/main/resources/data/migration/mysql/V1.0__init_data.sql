@@ -184,7 +184,7 @@ VALUES (2, '安全配置-用户注册配置', 'security.register', '{\"enabled\"
         '', NULL, '用户注册管理');
 INSERT INTO `sys_config`
 VALUES (3, '系统配置-基本配置', 'system.base',
-        '{\"header\":{\"defaultLogoAndTitle\":true,\"logo\":\"\",\"title\":\"\"},\"footer\":{\"copyright\":\"Copyright © 2023 武汉中地数码科技有限公司\"}}',
+        '{\"header\":{\"defaultLogoAndTitle\":true,\"logo\":\"\",\"title\":\"\"},\"footer\":{\"copyright\":\"Copyright © 2025 武汉中地数码科技有限公司\"}}',
         'Y', 'admin', '2022-03-23 22:12:32', '', NULL, '系统基本配置');
 INSERT INTO `sys_config`
 VALUES (4, '安全配置-密码安全配置', 'security.passwordProtected',
