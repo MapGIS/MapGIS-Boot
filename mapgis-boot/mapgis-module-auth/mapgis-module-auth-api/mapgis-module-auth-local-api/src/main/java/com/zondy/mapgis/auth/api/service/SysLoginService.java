@@ -66,6 +66,7 @@ public class SysLoginService extends BaseLoginService {
      */
     @Override
     public LoginUser loadUserByUsername(String username) {
+        AuthenticationContextHolder.clearContext();
         return (LoginUser) userDetailsService.loadUserByUsername(username);
     }
 

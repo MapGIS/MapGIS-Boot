@@ -306,7 +306,7 @@ export default {
         this.userGroupOptions = this.mapUserGroupsDisabled(response.userGroups)
         this.$set(this.form, 'postIds', response.postIds)
         this.$set(this.form, 'roleIds', response.roleIds)
-        this.form.userGroupIds = response.userGroupIds
+        this.$set(this.form, 'userGroupIds', response.userGroupIds)
         this.open = true
         this.formTitle = this.$t('modify.suffix', { content: this.$t('user') })
         this.form.password = ''
