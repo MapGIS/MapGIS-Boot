@@ -46,7 +46,7 @@ public class TokenService {
 
     private final static String USERID_KEY = CacheConstants.LOGIN_USERID_KEY;
 
-    private final static Long MILLIS_MINUTE_TEN = CacheConstants.REFRESH_TIME * MILLIS_MINUTE;
+    private final static Long MILLIS_MINUTE_TWENTY = CacheConstants.REFRESH_TIME * MILLIS_MINUTE;
 
     /**
      * 获取用户身份信息
@@ -156,12 +156,12 @@ public class TokenService {
     /**
      * 验证令牌有效期，相差不足120分钟，自动刷新缓存
      *
-     * @param loginUser
+     * @param loginUser 登录信息
      */
     public void verifyToken(LoginUser loginUser) {
         long expireTime = loginUser.getExpireTime();
         long currentTime = System.currentTimeMillis();
-        if (expireTime - currentTime <= MILLIS_MINUTE_TEN) {
+        if (expireTime - currentTime <= MILLIS_MINUTE_TWENTY) {
             refreshToken(loginUser);
         }
     }
@@ -180,7 +180,7 @@ public class TokenService {
         String userKey = getTokenKey(loginUser.getToken());
         cacheService.setCacheObject(userKey, loginUser, expireTime, TimeUnit.MINUTES);
         if (!soloLogin) {
-            // 缓存用户唯一标识，防止同一帐号，同时登录
+            // 缓存用户唯一标识，防止同一账号，同时登录
             String userIdKey = getUserIdKey(loginUser.getUser().getUserId());
             cacheService.setCacheObject(userIdKey, userKey, expireTime, TimeUnit.MINUTES);
         }

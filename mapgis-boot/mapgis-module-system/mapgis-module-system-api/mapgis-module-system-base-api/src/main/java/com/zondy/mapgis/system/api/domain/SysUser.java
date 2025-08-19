@@ -109,10 +109,10 @@ public class SysUser extends TenantEntity {
     private String password;
 
     /**
-     * 帐号状态（0正常 1停用）
+     * 账号状态（0正常 1停用）
      */
-    @Schema(description = "帐号状态（0正常 1停用）")
-    @Excel(name = "帐号状态", readConverterExp = "0=正常,1=停用", prompt = "样例：填写正常或者停用")
+    @Schema(description = "账号状态（0正常 1停用）")
+    @Excel(name = "账号状态", readConverterExp = "0=正常,1=停用", prompt = "样例：填写正常或者停用")
     private String status;
 
     /**

@@ -1451,7 +1451,7 @@ COMMENT ON COLUMN "public"."sys_user"."phonenumber" IS '手机号码';
 COMMENT ON COLUMN "public"."sys_user"."sex" IS '用户性别（0男 1女 2未知）';
 COMMENT ON COLUMN "public"."sys_user"."avatar" IS '头像地址';
 COMMENT ON COLUMN "public"."sys_user"."password" IS '密码';
-COMMENT ON COLUMN "public"."sys_user"."status" IS '帐号状态（0正常 1停用）';
+COMMENT ON COLUMN "public"."sys_user"."status" IS '账号状态（0正常 1停用）';
 COMMENT ON COLUMN "public"."sys_user"."del_flag" IS '删除标志（0代表存在 2代表删除）';
 COMMENT ON COLUMN "public"."sys_user"."login_ip" IS '最后登录IP';
 COMMENT ON COLUMN "public"."sys_user"."login_date" IS '最后登录时间';
