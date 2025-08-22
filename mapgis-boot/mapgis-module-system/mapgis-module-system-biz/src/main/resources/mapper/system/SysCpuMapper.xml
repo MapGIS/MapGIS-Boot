@@ -6,12 +6,12 @@
 
     <resultMap type="SysCpu" id="SysCpuResult">
         <result property="cpuId" column="cpu_id"/>
-        <result property="percent" column="percent"/>
+        <result property="percent" column="percentage"/>
         <result property="time" column="time"/>
     </resultMap>
 
     <sql id="selectSysCpuVo">
-        select cpu_id, percent, time
+        select cpu_id, percentage, time
         from sys_cpu
     </sql>
 
@@ -40,7 +40,7 @@
         <include refid="selectSysCpuVo"/>
         <where>
             <if test="percent != null ">
-                and percent = #{percent}
+                and percentage = #{percent}
             </if>
             <if test="params.beginTime != null and params.beginTime != ''"><!-- 开始时间检索 -->
                 <choose>
@@ -76,7 +76,7 @@
     <insert id="insertSysCpu" parameterType="SysCpu" useGeneratedKeys="true" keyProperty="cpuId">
         insert into sys_cpu
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="percent != null">percent,</if>
+            <if test="percent != null">percentage,</if>
             <if test="time != null">time,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
