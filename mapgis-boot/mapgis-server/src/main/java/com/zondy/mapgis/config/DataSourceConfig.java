@@ -84,6 +84,11 @@ public class DataSourceConfig {
                 accessLogDataSource = createPostgreSQLDataSource(accessLogDbName);
                 hardwareMonitorDataSource = createPostgreSQLDataSource(hardwareMonitorDbName);
                 break;
+            case "dm":
+                masterDataSource = createDMDataSource(dbName);
+                accessLogDataSource = createDMDataSource(accessLogDbName);
+                hardwareMonitorDataSource = createDMDataSource(hardwareMonitorDbName);
+                break;
             default:
                 masterDataSource = createSQLiteDataSource(rootPath, dbName);
                 accessLogDataSource = createSQLiteDataSource(rootPath, accessLogDbName);
@@ -122,6 +127,18 @@ public class DataSourceConfig {
         String dbUrl = "jdbc:postgresql://" + dbHost + ":" + dbPort + "/" + db + "?useUnicode=true&characterEncoding=UTF-8&allowMultiQueries=true&serverTimezone=Asia/Shanghai";
 
         dataSourceProperty.setDriverClassName("org.postgresql.Driver");
+        dataSourceProperty.setUrl(dbUrl);
+        dataSourceProperty.setUsername(dbUser);
+        dataSourceProperty.setPassword(dbPwd);
+
+        return druidDataSourceCreator.createDataSource(dataSourceProperty);
+    }
+
+    DataSource createDMDataSource(String db) {
+        DataSourceProperty dataSourceProperty = new DataSourceProperty();
+        String dbUrl = "jdbc:dm://" + dbHost + ":" + dbPort + "/" + db;
+
+        dataSourceProperty.setDriverClassName("dm.jdbc.driver.DmDriver");
         dataSourceProperty.setUrl(dbUrl);
         dataSourceProperty.setUsername(dbUser);
         dataSourceProperty.setPassword(dbPwd);

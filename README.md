@@ -174,6 +174,7 @@ sentinel >= 1.6.0
 #### 后端项目导入
 
 后端工程`mapgis-boot`，将其导入到`IDEA`，通过右侧 maven 窗口下载依赖，单体模式下选择`Maven Profiles`为`local`，微服务模式下选择`Maven Profile`为`cloud`
+> 请确保执行mapgis-local-libs目录下的installjar.bat脚本，安装本地依赖
 
 #### 后端项目启动（单体模式）
 
@@ -199,7 +200,7 @@ sentinel >= 1.6.0
 `Edit Configurations->Configuration->Environment->Program arguments：`
 
 ```
-# 数据源类型（支持`mysql`、`sqlite`、`postgresql`，不设置默认为`sqlite`）
+# 数据源类型（支持`mysql`、`sqlite`、`postgresql`、`dm`，不设置默认为`sqlite`）
 xxx.storeType=mysql
 ```
 

@@ -80,6 +80,8 @@ public class MybatisPlusAutoConfig {
         properties.setProperty("MySQL", "mysql");
         properties.setProperty("SQLite", "sqlite");
         properties.setProperty("PostgreSQL", "postgresql");
+        properties.setProperty("DM", "dm");
+        properties.setProperty("DM DBMS", "dm");
         databaseIdProvider.setProperties(properties);
         return databaseIdProvider;
     }

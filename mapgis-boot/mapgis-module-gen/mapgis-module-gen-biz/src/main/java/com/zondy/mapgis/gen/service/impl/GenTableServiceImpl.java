@@ -9,6 +9,8 @@ import com.zondy.mapgis.common.core.constant.GenConstants;
 import com.zondy.mapgis.common.core.exception.ServiceException;
 import com.zondy.mapgis.common.core.utils.JsonUtils;
 import com.zondy.mapgis.common.core.utils.StringUtils;
+import com.zondy.mapgis.common.core.utils.spring.SpringUtils;
+import com.zondy.mapgis.gen.config.GenAutoConfiguration;
 import com.zondy.mapgis.gen.domain.GenTable;
 import com.zondy.mapgis.gen.domain.GenTableColumn;
 import com.zondy.mapgis.gen.mapper.GenTableColumnMapper;
@@ -32,6 +34,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -88,6 +91,10 @@ public class GenTableServiceImpl implements IGenTableService {
      */
     @Override
     public List<GenTable> selectDbTableList(GenTable genTable) {
+        if ("dm".equalsIgnoreCase(SpringUtils.getBean(GenAutoConfiguration.class).dbType)) {
+            return new ArrayList<>();
+        }
+
         return genTableMapper.selectDbTableList(genTable);
     }
 
