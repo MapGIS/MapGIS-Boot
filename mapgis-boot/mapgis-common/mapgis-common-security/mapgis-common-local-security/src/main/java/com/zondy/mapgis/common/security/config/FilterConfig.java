@@ -68,7 +68,7 @@ public class FilterConfig {
         return registration;
     }
 
-    @ConditionalOnProperty(value = "security.ssrf.enabled", havingValue = "true", matchIfMissing = true)
+    @ConditionalOnProperty(value = "security.ssrf.enabled", havingValue = "true")
     @Bean
     public FilterRegistrationBean<Filter> ssrfHeaderFilterRegistration() {
         FilterRegistrationBean<Filter> registration = new FilterRegistrationBean<>();
