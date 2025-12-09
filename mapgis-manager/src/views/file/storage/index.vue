@@ -82,9 +82,7 @@
           <a-divider v-if="canPreview(record)" type="vertical" />
           <a @click="$refs.detailForm.handleLook(record)"><a-icon type="eye" />{{ $t('details') }}</a>
           <a-divider type="vertical" />
-          <a :href="downloadUrl(record)" target="_blank" rel="noopener noreferrer">
-            <a-icon type="download" />{{ $t('download') }}
-          </a>
+          <a @click="handleDownload(record)"> <a-icon type="download" />{{ $t('download') }} </a>
           <a-divider type="vertical" v-hasPermi="['file:storage:remove']" />
           <a @click="handleDelete(record)" v-hasPermi="['file:storage:remove']">
             <a-icon type="delete" />{{ $t('delete') }}
@@ -116,6 +114,7 @@ import UploadFile from './modules/UploadFile'
 import PreviewVideo from './modules/PreviewVideo'
 import PreviewOffice from './modules/PreviewOffice'
 import { tableMixin } from '@/store/table-mixin'
+import { downloadBlobFile } from '@/utils/zipdownload'
 
 export default {
   name: 'Storage',
@@ -349,6 +348,10 @@ export default {
     },
     toggleAdvanced() {
       this.advanced = !this.advanced
+    },
+    /** 下载按钮操作 */
+    handleDownload(row) {
+      downloadBlobFile(this.downloadUrl(row), row.name)
     },
     /** 删除按钮操作 */
     handleDelete(row) {
