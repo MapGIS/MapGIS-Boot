@@ -41,6 +41,7 @@ nbdist/
 !*/build/*.java
 !*/build/*.html
 !*/build/*.xml
+.flattened-pom.xml
 
 /mapgis-server/src/main/resources/static/*
 /mapgis-module-system/mapgis-module-system-biz/src/main/resources/static/*

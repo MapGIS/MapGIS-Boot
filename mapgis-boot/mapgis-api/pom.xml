@@ -84,6 +84,34 @@
                     </execution>
                 </executions>
             </plugin>
+            <!-- 发布私有项目中某一个公开模块 -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <version>1.7.3</version>
+                <configuration>
+                    <!-- 生成 flattened POM 替代原始 POM 发布 -->
+                    <updatePomFile>true</updatePomFile>
+                    <!-- 可选：保留哪些元素，通常用默认即可 -->
+                    <flattenMode>defaults</flattenMode>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>flatten.clean</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 </project>
