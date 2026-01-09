@@ -60,6 +60,12 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- mapstruct -->
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+        </dependency>
+
         <!-- 全局前缀模块 -->
         <dependency>
             <groupId>com.zondy.mapgis</groupId>
