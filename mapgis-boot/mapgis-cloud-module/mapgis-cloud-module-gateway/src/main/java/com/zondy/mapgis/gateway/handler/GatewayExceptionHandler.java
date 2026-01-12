@@ -31,7 +31,7 @@ public class GatewayExceptionHandler implements ErrorWebExceptionHandler {
             return Mono.error(ex);
         }
 
-        HttpStatus status = HttpStatus.OK;
+        HttpStatus status;
         String msg;
 
         if (ex instanceof ResponseStatusException) {
@@ -39,6 +39,7 @@ public class GatewayExceptionHandler implements ErrorWebExceptionHandler {
             msg = ex.getMessage();
         } else {
             msg = "内部服务器错误";
+            status = HttpStatus.INTERNAL_SERVER_ERROR;
             log.error("[网关异常处理]请求路径:{}", exchange.getRequest().getPath(), ex);
         }
 

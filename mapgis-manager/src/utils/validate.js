@@ -94,3 +94,68 @@ export function isArray(arg) {
   }
   return Array.isArray(arg)
 }
+
+/**
+ * 验证IP地址格式（支持标准IP和localhost）
+ * @param {string} ip
+ * @returns {Boolean}
+ */
+export function validIP(ip) {
+  const ipRegex = /^(((2(5[0-5]|[0-4]\d))|[0-1]?\d{1,2})(\.((2(5[0-5]|[0-4]\d))|[0-1]?\d{1,2})){3})|localhost$/
+  return ipRegex.test(ip)
+}
+
+/**
+ * 验证Referer URL格式
+ * @param {string} url
+ * @returns {Boolean}
+ */
+export function validReferer(url) {
+  const urlRegex =
+    /^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_+.~#?&/=]*)$/
+  return urlRegex.test(url)
+}
+
+/**
+ * 验证多个IP地址（用逗号分割）
+ * @param {string} ipString
+ * @returns {Boolean}
+ */
+export function validMultipleIP(ipString) {
+  if (!ipString || !ipString.trim()) {
+    return false
+  }
+
+  const ips = ipString
+    .split(',')
+    .map(ip => ip.trim())
+    .filter(ip => ip.length > 0)
+
+  if (ips.length === 0) {
+    return false
+  }
+
+  return ips.every(ip => validIP(ip))
+}
+
+/**
+ * 验证多个Referer URL（用逗号分割）
+ * @param {string} refererString
+ * @returns {Boolean}
+ */
+export function validMultipleReferer(refererString) {
+  if (!refererString || !refererString.trim()) {
+    return false
+  }
+
+  const referers = refererString
+    .split(',')
+    .map(ref => ref.trim())
+    .filter(ref => ref.length > 0)
+
+  if (referers.length === 0) {
+    return false
+  }
+
+  return referers.every(referer => validReferer(referer))
+}

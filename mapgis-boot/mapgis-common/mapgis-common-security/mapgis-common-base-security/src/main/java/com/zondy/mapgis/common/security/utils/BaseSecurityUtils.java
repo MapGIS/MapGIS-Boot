@@ -28,6 +28,15 @@ public class BaseSecurityUtils {
     public static String getToken(HttpServletRequest request) {
         // 从header获取token标识
         String token = request.getHeader(TokenConstants.AUTHENTICATION);
+        if (StringUtils.isEmpty(token)) {
+            // 当不存在JWT时，从查询参数上获取服务令牌
+            token = request.getParameter(TokenConstants.TOKEN);
+            if (StringUtils.isEmpty(token)) {
+                // 如果获取不到，再从请求头上继续获取
+                token = request.getHeader(TokenConstants.TOKEN);
+            }
+        }
+
         return replaceTokenPrefix(token);
     }
 

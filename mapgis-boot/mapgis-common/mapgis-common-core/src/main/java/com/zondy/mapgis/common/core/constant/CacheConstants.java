@@ -71,4 +71,14 @@ public class CacheConstants {
      * 显示验证码登录账号密码错误次数 cache key
      */
     public static final String CAPTCHA_PWD_ERR_CNT_KEY = "captcha_pwd_err_cnt:";
+
+    /**
+     * 白黑名单 cache key
+     */
+    public static final String SYS_WHITE_BLACK_LIST_KEY = "sys_white_black_list:";
+
+    /**
+     * 服务令牌 cache key
+     */
+    public static final String SYS_SERVICE_TOKEN_KEY = "sys_service_token:";
 }

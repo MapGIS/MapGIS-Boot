@@ -71,6 +71,12 @@ public class SysUserOnlineServiceImpl implements ISysUserOnlineService {
         if (StringUtils.isNull(user) || StringUtils.isNull(user.getUser())) {
             return null;
         }
+
+        // 服务令牌认证的用户不显示在线用户列表
+        if (user.isServiceTokenAuth()) {
+            return null;
+        }
+
         SysUserOnline sysUserOnline = new SysUserOnline();
         sysUserOnline.setTokenId(user.getToken());
         sysUserOnline.setUserName(user.getUsername());

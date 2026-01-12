@@ -84,6 +84,13 @@ public class LoginUser implements UserDetails {
      */
     private String tenantKey;
 
+    /**
+     * 是否为服务令牌认证
+     * true: 服务令牌认证，不显示在线用户列表
+     * false: 普通JWT认证，显示在线用户列表
+     */
+    private boolean serviceTokenAuth = false;
+
     public LoginUser(SysUser user, Set<String> permissions) {
         this.user = user;
         this.permissions = permissions;

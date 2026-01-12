@@ -10,6 +10,7 @@ import cas from './security/cas'
 import ldap from './security/ldap'
 import tenant from './security/tenant'
 import tenantPackage from './security/tenantPackage'
+import accessControl from './security/accessControl'
 
 export default {
   ...config,
@@ -23,5 +24,6 @@ export default {
   ...cas,
   ...ldap,
   ...tenant,
-  ...tenantPackage
+  ...tenantPackage,
+  ...accessControl
 }

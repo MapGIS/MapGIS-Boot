@@ -6,6 +6,7 @@ import com.zondy.mapgis.common.core.config.ProductConfig;
 import com.zondy.mapgis.common.core.config.properties.ApiPathProperties;
 import com.zondy.mapgis.common.core.utils.spring.SpringUtils;
 import com.zondy.mapgis.common.security.config.PermitAllUrlProperties;
+import com.zondy.mapgis.common.security.filter.ApiAuthenticationTokenFilter;
 import com.zondy.mapgis.common.security.filter.JwtAuthenticationTokenFilter;
 import com.zondy.mapgis.common.security.handler.AuthenticationEntryPointImpl;
 import com.zondy.mapgis.common.security.handler.LogoutSuccessHandlerImpl;
@@ -190,6 +191,8 @@ public class CasSecurityConfig {
                 .addFilter(casAuthenticationFilter())
                 // 添加JWT filter
                 .addFilterBefore(new JwtAuthenticationTokenFilter(tokenService), CasAuthenticationFilter.class)
+                // 添加API Token filter
+                .addFilterBefore(new ApiAuthenticationTokenFilter(), JwtAuthenticationTokenFilter.class)
                 .addFilterBefore(singleSignOutFilter(), CasAuthenticationFilter.class).build();
     }
 

@@ -1,6 +1,7 @@
 package com.zondy.mapgis.common.security.config;
 
 import com.zondy.mapgis.common.core.config.properties.ApiPathProperties;
+import com.zondy.mapgis.common.security.interceptor.ApiAuthenticationTokenInterceptor;
 import com.zondy.mapgis.common.security.interceptor.HeaderInterceptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
@@ -34,6 +35,11 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(getApiAuthenticationTokenInterceptor())
+                .addPathPatterns("/**")
+                .excludePathPatterns(excludeUrls)
+                .order(-20);
+
         registry.addInterceptor(getHeaderInterceptor())
                 .addPathPatterns("/**")
                 .excludePathPatterns(excludeUrls)
@@ -45,5 +51,12 @@ public class WebMvcConfig implements WebMvcConfigurer {
      */
     public HeaderInterceptor getHeaderInterceptor() {
         return new HeaderInterceptor();
+    }
+
+    /**
+     * 拦截器，用于服务令牌认证
+     */
+    public ApiAuthenticationTokenInterceptor getApiAuthenticationTokenInterceptor() {
+        return new ApiAuthenticationTokenInterceptor();
     }
 }

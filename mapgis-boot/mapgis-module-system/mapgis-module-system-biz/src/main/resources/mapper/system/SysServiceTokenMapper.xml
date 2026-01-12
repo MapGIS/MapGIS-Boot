@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zondy.mapgis.system.mapper.SysServiceTokenMapper">
+
+    <resultMap type="SysServiceToken" id="SysServiceTokenResult">
+        <result property="serviceTokenId" column="service_token_id"/>
+        <result property="token" column="token"/>
+        <result property="userId" column="user_id"/>
+        <result property="expireTime" column="expire_time"/>
+        <result property="limitType" column="limit_type"/>
+        <result property="limitInfo" column="limit_info"/>
+        <result property="duration" column="duration"/>
+        <result property="disabled" column="disabled"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="tenantId" column="tenant_id"/>
+        <result property="totalCount" column="total_count"/>
+        <result property="visitCount" column="visit_count"/>
+    </resultMap>
+
+</mapper>

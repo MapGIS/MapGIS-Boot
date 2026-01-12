@@ -25,7 +25,9 @@ import org.springframework.util.AntPathMatcher;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
+import java.util.AbstractMap;
 import java.util.Arrays;
+import java.util.Map;
 
 /**
  * 网关鉴权
@@ -71,18 +73,20 @@ public class AuthFilter implements GlobalFilter, Ordered {
         if (Arrays.stream(getAuthPaths()).noneMatch(t -> antPathMatcher.match(t, url))) {
             return chain.filter(exchange);
         }
-        String token = getToken(request);
-        if (StringUtils.isEmpty(token)) {
+        Map.Entry<String, String> tokenEntry = getToken(request);
+        if (StringUtils.isEmpty(tokenEntry.getKey())) {
             return unauthorizedResponse(exchange, "令牌不能为空");
         }
-        Claims claims = JwtUtils.parseToken(token);
+        Claims claims = JwtUtils.parseToken(tokenEntry.getKey());
         if (claims == null) {
             return unauthorizedResponse(exchange, "令牌已过期或验证不正确！");
         }
         String userkey = JwtUtils.getUserKey(claims);
-        boolean islogin = cacheService.hasKey(getTokenKey(userkey));
-        if (!islogin) {
-            return unauthorizedResponse(exchange, "登录状态已过期");
+        if (StringUtils.equalsIgnoreCase(tokenEntry.getValue(), TokenConstants.AUTHENTICATION)) {
+            boolean islogin = cacheService.hasKey(getTokenKey(userkey));
+            if (!islogin) {
+                return unauthorizedResponse(exchange, "登录状态已过期");
+            }
         }
         String userid = JwtUtils.getUserId(claims);
         String username = JwtUtils.getUserName(claims);
@@ -127,13 +131,25 @@ public class AuthFilter implements GlobalFilter, Ordered {
     /**
      * 获取请求token
      */
-    private String getToken(ServerHttpRequest request) {
+    private Map.Entry<String, String> getToken(ServerHttpRequest request) {
         String token = request.getHeaders().getFirst(TokenConstants.AUTHENTICATION);
+        String tokenKey = TokenConstants.AUTHENTICATION;
+        if (StringUtils.isEmpty(token)) {
+            // 当不存在JWT时，从查询参数上获取服务令牌
+            token = request.getQueryParams().getFirst(TokenConstants.TOKEN);
+            tokenKey = TokenConstants.TOKEN;
+            if (StringUtils.isEmpty(token)) {
+                // 如果获取不到，再从请求头上继续获取
+                token = request.getHeaders().getFirst(TokenConstants.TOKEN);
+                tokenKey = TokenConstants.TOKEN;
+            }
+        }
+
         // 如果前端设置了令牌前缀，则裁剪掉前缀
         if (StringUtils.isNotEmpty(token) && token.startsWith(TokenConstants.PREFIX)) {
             token = token.replaceFirst(TokenConstants.PREFIX, StringUtils.EMPTY);
         }
-        return token;
+        return new AbstractMap.SimpleEntry<>(token, tokenKey);
     }
 
     @Override

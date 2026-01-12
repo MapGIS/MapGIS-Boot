@@ -469,11 +469,11 @@ export default {
       row.status = row.status === '0' ? '1' : '0'
       changeUserStatus(row.userId, row.status)
         .then(() => {
-          const successMessage = row.status === '1' ? this.$t('enable.success') : this.$t('disable.success')
+          const successMessage = row.status === '0' ? this.$t('enable.success') : this.$t('disable.success')
           this.$message.success(successMessage, 3)
         })
         .catch(function () {
-          const exceptionMessage = row.status === '1' ? this.$t('enable.exception') : this.$t('disable.exception')
+          const exceptionMessage = row.status === '0' ? this.$t('enable.exception') : this.$t('disable.exception')
           this.$message.error(exceptionMessage, 3)
         })
     },
