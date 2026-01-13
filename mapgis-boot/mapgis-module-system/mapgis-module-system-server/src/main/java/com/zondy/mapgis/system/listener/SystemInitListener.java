@@ -3,6 +3,7 @@ package com.zondy.mapgis.system.listener;
 import com.zondy.mapgis.common.cache.service.ICacheService;
 import com.zondy.mapgis.common.core.constant.Constants;
 import com.zondy.mapgis.system.service.ISysGatewayRouteService;
+import com.zondy.mapgis.system.service.ISysServiceTokenService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationListener;
@@ -23,6 +24,9 @@ public class SystemInitListener implements ApplicationListener<ApplicationReadyE
     private ISysGatewayRouteService sysGatewayRouteService;
 
     @Autowired
+    private ISysServiceTokenService sysServiceTokenService;
+
+    @Autowired
     private ICacheService cacheService;
 
     @Override
@@ -31,6 +35,8 @@ public class SystemInitListener implements ApplicationListener<ApplicationReadyE
 
         if (applicationReadyEvent.getApplicationContext().getDisplayName().contains(context)) {
             sysGatewayRouteService.refreshRoutesCache();
+
+            sysServiceTokenService.loadingServiceTokenCache();
 
             HashMap<String, Object> message = new HashMap<>();
 
