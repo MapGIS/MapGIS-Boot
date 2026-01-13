@@ -42,3 +42,11 @@ export function delToken(serviceTokenId) {
     method: 'delete'
   })
 }
+
+// 刷新服务令牌缓存
+export function refreshTokenCache() {
+  return request({
+    url: `${window._CONFIG['apiPathManagerPrefix']}/system/token/refreshCache`,
+    method: 'post'
+  })
+}

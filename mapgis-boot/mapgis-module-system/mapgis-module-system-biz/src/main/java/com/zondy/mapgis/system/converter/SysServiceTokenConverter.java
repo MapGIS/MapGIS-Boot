@@ -17,8 +17,10 @@ import org.mapstruct.factory.Mappers;
 public interface SysServiceTokenConverter {
     SysServiceTokenConverter INSTANCE = Mappers.getMapper(SysServiceTokenConverter.class);
 
+    @Mapping(source = "token", target = "tokenValue")
     SysServiceTokenRespDTO doToDto(SysServiceToken sysServiceToken);
 
     @Mapping(target = "userId", ignore = true)
+    @Mapping(source = "tokenValue", target = "token")
     SysServiceToken dtoToDo(SysServiceTokenReqDTO sysServiceTokenReqDTO);
 }

@@ -149,7 +149,7 @@ public class SysServiceTokenServiceImpl extends ServiceImpl<SysServiceTokenMappe
         final List<SysServiceTokenRespDTO> sysServiceTokenRespDTOS = selectSysServiceTokenList(new SysServiceTokenReqDTO());
 
         for (SysServiceTokenRespDTO sysServiceTokenRespDTO : sysServiceTokenRespDTOS) {
-            cacheService.setCacheObject(getCacheKey(sysServiceTokenRespDTO.getToken()), JsonUtils.toJsonString(sysServiceTokenRespDTO));
+            cacheService.setCacheObject(getCacheKey(sysServiceTokenRespDTO.getTokenValue()), JsonUtils.toJsonString(sysServiceTokenRespDTO));
         }
     }
 
@@ -158,7 +158,7 @@ public class SysServiceTokenServiceImpl extends ServiceImpl<SysServiceTokenMappe
         wrapper.selectAll(SysServiceToken.class)
                 .selectAs("u.user_name", SysServiceToken::getUserName)
                 .leftJoin("sys_userdef u on u.user_id = s.user_id")
-                .like(StringUtils.isNotBlank(query.getToken()), SysServiceToken::getToken, query.getToken())
+                .like(StringUtils.isNotBlank(query.getTokenValue()), SysServiceToken::getToken, query.getTokenValue())
                 .like(StringUtils.isNotBlank(query.getUserName()), "u.user_name", query.getUserName())
                 .eq(StringUtils.isNotNull(query.getServiceTokenId()) && query.getServiceTokenId() != 0L, SysServiceToken::getServiceTokenId, query.getServiceTokenId())
                 .orderByDesc(SysServiceToken::getCreateTime);
@@ -167,7 +167,7 @@ public class SysServiceTokenServiceImpl extends ServiceImpl<SysServiceTokenMappe
     }
 
     private void refreshServiceTokenCache(SysServiceTokenRespDTO sysServiceTokenRespDTO) {
-        cacheService.setCacheObject(getCacheKey(sysServiceTokenRespDTO.getToken()), JsonUtils.toJsonString(sysServiceTokenRespDTO));
+        cacheService.setCacheObject(getCacheKey(sysServiceTokenRespDTO.getTokenValue()), JsonUtils.toJsonString(sysServiceTokenRespDTO));
     }
 
     private void removeServiceTokenCache(List<Long> serviceTokenIds) {

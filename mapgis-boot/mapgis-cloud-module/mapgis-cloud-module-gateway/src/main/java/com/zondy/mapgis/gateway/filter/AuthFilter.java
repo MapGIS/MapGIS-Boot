@@ -77,7 +77,12 @@ public class AuthFilter implements GlobalFilter, Ordered {
         if (StringUtils.isEmpty(tokenEntry.getKey())) {
             return unauthorizedResponse(exchange, "令牌不能为空");
         }
-        Claims claims = JwtUtils.parseToken(tokenEntry.getKey());
+        Claims claims = null;
+        try {
+            claims = JwtUtils.parseToken(tokenEntry.getKey());
+        } catch (Exception e) {
+            return unauthorizedResponse(exchange, "令牌已过期或验证不正确！");
+        }
         if (claims == null) {
             return unauthorizedResponse(exchange, "令牌已过期或验证不正确！");
         }

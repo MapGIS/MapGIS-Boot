@@ -20,5 +20,7 @@ export default {
   'security.accessControl.service.token': '服务令牌',
   'security.accessControl.token.confirm.switch.state': '确认{operation}{username}的令牌吗?',
   'security.accessControl.rule.ip.format.error': 'IP地址格式不正确',
-  'security.accessControl.rule.referer.format.error': 'Referer格式不正确'
+  'security.accessControl.rule.referer.format.error': 'Referer格式不正确',
+  'security.accessControl.token.refresh': '刷新令牌缓存',
+  'security.accessControl.token.refresh.tip': '当令牌所属用户权限发生变化后，需要刷新令牌缓存，才能正常访问服务'
 }

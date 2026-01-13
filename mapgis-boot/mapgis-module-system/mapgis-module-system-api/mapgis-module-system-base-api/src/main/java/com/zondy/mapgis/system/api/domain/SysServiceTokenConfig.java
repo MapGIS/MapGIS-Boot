@@ -20,7 +20,7 @@ public class SysServiceTokenConfig {
     /**
      * 令牌值
      */
-    private String token;
+    private String tokenValue;
 
     /**
      * 令牌所属用户名称

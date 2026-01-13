@@ -5,9 +5,9 @@
       <a-form layout="inline">
         <a-row :gutter="48">
           <a-col :md="8" :sm="24">
-            <a-form-item :label="$t('security.accessControl.token.value')" prop="token">
+            <a-form-item :label="$t('security.accessControl.token.value')" prop="tokenValue">
               <a-input
-                v-model="queryParam.token"
+                v-model="queryParam.tokenValue"
                 :placeholder="$t('please.prefix.input', { content: $t('security.accessControl.token.value') })"
                 allow-clear
               />
@@ -55,6 +55,14 @@
       <a-button type="primary" @click="handleExport" v-hasPermi="['system:serviceToken:export']">
         <a-icon type="download" />{{ $t('export') }}
       </a-button>
+      <a-tooltip placement="top">
+        <template slot="title">
+          <span>{{ $t('security.accessControl.token.refresh.tip') }}</span>
+        </template>
+        <a-button @click="handleRefresh" v-hasPermi="['system:serviceToken:edit']">
+          <a-icon type="sync" />{{ $t('security.accessControl.token.refresh') }}
+        </a-button>
+      </a-tooltip>
       <table-setting
         :style="{ float: 'right' }"
         :table-size.sync="tableSize"
@@ -128,7 +136,7 @@
 </template>
 
 <script>
-import { listToken, delToken, updateToken } from '@/api/system/token'
+import { listToken, delToken, updateToken, refreshTokenCache } from '@/api/system/token'
 import CreateForm from './modules/TokenCreateForm'
 import { tableMixin } from '@/store/table-mixin'
 
@@ -154,7 +162,7 @@ export default {
       total: 0,
       // 查询参数
       queryParam: {
-        token: null,
+        tokenValue: null,
         pageNum: 1,
         pageSize: 10
       },
@@ -169,7 +177,7 @@ export default {
         },
         {
           title: this.$t('security.accessControl.token.value'),
-          dataIndex: 'token',
+          dataIndex: 'tokenValue',
           ellipsis: true,
           align: 'left'
         },
@@ -289,7 +297,7 @@ export default {
     /** 重置按钮操作 */
     resetQuery() {
       this.queryParam = {
-        token: undefined,
+        tokenValue: undefined,
         pageNum: 1,
         pageSize: 10
       }
@@ -330,7 +338,7 @@ export default {
     },
     /** 复制令牌 */
     handleCopy(row) {
-      this.$copyText(row.token)
+      this.$copyText(row.tokenValue)
         .then(message => {
           this.$message.success('复制完毕')
         })
@@ -372,6 +380,12 @@ export default {
           )
         },
         onCancel() {}
+      })
+    },
+    /** 刷新令牌缓存按钮操作 */
+    handleRefresh() {
+      refreshTokenCache().then(() => {
+        this.$message.success(this.$t('refresh.success'), 3)
       })
     }
   }

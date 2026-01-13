@@ -1,8 +1,11 @@
 package com.zondy.mapgis.system.controller;
 
+import com.zondy.mapgis.common.cache.service.ICacheService;
 import com.zondy.mapgis.common.controllerprefix.annotation.ManagerRestController;
+import com.zondy.mapgis.common.core.constant.CacheConstants;
 import com.zondy.mapgis.common.core.constant.SecurityConstants;
 import com.zondy.mapgis.common.core.domain.R;
+import com.zondy.mapgis.common.core.utils.StringUtils;
 import com.zondy.mapgis.common.core.utils.poi.ExcelUtil;
 import com.zondy.mapgis.common.core.web.controller.BaseController;
 import com.zondy.mapgis.common.core.web.domain.AjaxResult;
@@ -17,15 +20,18 @@ import com.zondy.mapgis.system.api.model.LoginUser;
 import com.zondy.mapgis.system.dto.SysServiceTokenReqDTO;
 import com.zondy.mapgis.system.dto.SysServiceTokenRespDTO;
 import com.zondy.mapgis.system.service.ISysServiceTokenService;
+import com.zondy.mapgis.system.service.ISysUserOnlineService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ServerWebInputException;
 
 import javax.servlet.http.HttpServletResponse;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -41,7 +47,19 @@ public class SysServiceTokenController extends BaseController {
     private ISysServiceTokenService sysServiceTokenService;
 
     @Autowired
+    private ISysUserOnlineService userOnlineService;
+
+    @Autowired
     private ISysServiceApi sysServiceApi;
+
+    @Autowired
+    private ICacheService cacheService;
+
+    /**
+     * 产品名称
+     */
+    @Value("${mapgis.product.full-name}")
+    public String name;
 
     /**
      * 查询服务令牌列表
@@ -128,5 +146,21 @@ public class SysServiceTokenController extends BaseController {
     @DeleteMapping("/{serviceTokenIds}")
     public AjaxResult remove(@PathVariable Long[] serviceTokenIds) {
         return toAjax(sysServiceTokenService.removeSysServiceTokenByIds(Arrays.asList(serviceTokenIds)));
+    }
+
+    @Operation(summary = "刷新服务令牌缓存")
+    @PreAuthorize("@ss.hasPermi('system:serviceToken:edit')")
+    @RequiresPermissions("system:serviceToken:edit")
+    @Log(title = "服务令牌", businessType = BusinessType.UPDATE)
+    @PostMapping("/refreshCache")
+    public AjaxResult refreshCache() {
+        Collection<String> keys = cacheService.keys(CacheConstants.LOGIN_TOKEN_KEY + "*");
+        for (String key : keys) {
+            LoginUser user = cacheService.getCacheObject(key.replace(name + ":", ""));
+            if (StringUtils.isNotNull(user) && user.isServiceTokenAuth()) {
+                cacheService.deleteObject(key.replace(name + ":", ""));
+            }
+        }
+        return success();
     }
 }

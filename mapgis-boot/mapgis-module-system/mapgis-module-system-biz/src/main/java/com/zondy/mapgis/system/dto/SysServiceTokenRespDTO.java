@@ -30,7 +30,7 @@ public class SysServiceTokenRespDTO extends BaseRespDTO {
      */
     @Schema(description = "令牌值")
     @Excel(name = "令牌值")
-    private String token;
+    private String tokenValue;
 
     /**
      * 令牌所属用户名称

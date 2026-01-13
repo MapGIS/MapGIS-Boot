@@ -22,5 +22,8 @@ export default {
   'security.accessControl.service.token': 'Service Token',
   'security.accessControl.token.confirm.switch.state': 'Confirm to {operation} token for {username}?',
   'security.accessControl.rule.ip.format.error': 'Invalid IP address format',
-  'security.accessControl.rule.referer.format.error': 'Invalid Referer format'
+  'security.accessControl.rule.referer.format.error': 'Invalid Referer format',
+  'security.accessControl.token.refresh': 'Refresh Token Cache',
+  'security.accessControl.token.refresh.tip':
+    'When the user permissions of the token owner change, the token cache needs to be refreshed, so that the user can access the service normally'
 }
